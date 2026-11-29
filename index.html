@@ -174,7 +174,7 @@
     <details id="koledarOkno">
       <summary>Koledar razvoja trte, bolezni in opravila po mesecih</summary>
     <div style="overflow-x:auto; background:#fff; border-radius:6px; padding:.6rem">
-      <svg id="koledar" viewBox="0 0 720 292" style="min-width:640px; display:block; font-family:inherit"
+      <svg id="koledar" viewBox="0 0 720 392" style="min-width:640px; display:block; font-family:inherit"
            role="img" aria-label="Koledar razvojnih faz trte in nevarnosti bolezni po mesecih"></svg>
     </div>
     <p class="namig" id="koledarOpis" style="font-weight:600; color:inherit"></p>
@@ -204,49 +204,51 @@
         { ime: 'Siva plesen',   barva: '#5a2444', t: [[5.3, 0], [5.6, .4], [6.0, .15], [6.6, .5], [7.5, .8], [8.5, 1], [9.3, .6], [9.7, 0]] }
       ];
       const X = m => m * 60;
-      const vrh = 30, visFaze = 28, zacetekB = 76, visVrste = 50, visKrivulje = 34;
+      const vrh = 30, visFaze = 128, zacetekB = 176, visVrste = 50, visKrivulje = 34;
       let s = '';
 
       // meseci
       MESECI.forEach((m, i) => {
-        s += `<line x1="${X(i)}" y1="22" x2="${X(i)}" y2="276" stroke="#c5d2ce" stroke-width="1"/>
+        s += `<line x1="${X(i)}" y1="22" x2="${X(i)}" y2="376" stroke="#c5d2ce" stroke-width="1"/>
               <text x="${X(i) + 30}" y="15" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2a26">${m}</text>`;
       });
 
       // trak: mirovanje, faze, trgatev
       s += `<rect x="0" y="${vrh}" width="720" height="${visFaze}" fill="#e3e9e6"/>
-            <text x="100" y="${vrh + 19}" text-anchor="middle" font-size="12" fill="#55605c">mirovanje</text>
-            <text x="655" y="${vrh + 19}" text-anchor="middle" font-size="12" fill="#55605c">mirovanje</text>
+            <text x="100" y="${vrh + visFaze / 2 + 4}" text-anchor="middle" font-size="12" fill="#55605c">mirovanje</text>
+            <text x="655" y="${vrh + visFaze / 2 + 4}" text-anchor="middle" font-size="12" fill="#55605c">mirovanje</text>
             <rect x="${X(8.7)}" y="${vrh}" width="${X(1.1)}" height="${visFaze}" fill="#d9c56a"/>
-            <text x="${X(9.25)}" y="${vrh + 19}" text-anchor="middle" font-size="12" fill="#2b2a26">trgatev</text>`;
+            <text x="${X(9.25)}" y="${vrh + visFaze / 2 + 4}" text-anchor="middle" font-size="12" fill="#2b2a26">trgatev</text>`;
       FAZE_K.forEach((f, i) => {
         s += `<g class="kf" data-id="${f.id}" style="cursor:pointer">
                 <title>${f.id}. ${f.ime}: ${f.cas}</title>
                 <rect x="${X(f.a)}" y="${vrh}" width="${X(f.b - f.a)}" height="${visFaze}" fill="#5e7f2e" fill-opacity="${.4 + i * .1}" stroke="#fff" stroke-width="1"/>
-                <text x="${X((f.a + f.b) / 2)}" y="${vrh + 19}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${f.id}</text>
+                <text transform="rotate(-90 ${X((f.a + f.b) / 2)} ${vrh + visFaze / 2})" x="${X((f.a + f.b) / 2)}" y="${vrh + visFaze / 2 + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${f.id}. ${f.ime}</text>
               </g>`;
       });
 
       // krivulje bolezni
       BOLEZNI_K.forEach((b, i) => {
         const dno = zacetekB + i * visVrste + visVrste - 8;
+        const vrhK = b.t.reduce((a, t) => t[1] > a[1] ? t : a); // točka največje nevarnosti
         const tocke = b.t.map(([m, r]) => `${X(m)},${dno - r * visKrivulje}`).join(' ');
         s += `<line x1="0" y1="${dno}" x2="720" y2="${dno}" stroke="#c5d2ce" stroke-width="1"/>
               <polygon points="${tocke}" fill="${b.barva}" fill-opacity=".85"/>
-              <text x="6" y="${dno - 8}" font-size="13" font-weight="700" fill="${b.barva}">${b.ime}</text>`;
+              <text x="6" y="${dno - 8}" font-size="13" font-weight="700" fill="${b.barva}">${b.ime}</text>
+              <text x="${X(vrhK[0])}" y="${dno - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" stroke="${b.barva}" stroke-width="3" paint-order="stroke">${b.ime}</text>`;
       });
 
       // označba izbrane faze in današnji dan
-      s += `<rect id="kOznaka" y="24" height="252" fill="#1b7a8c" fill-opacity=".14" stroke="#1b7a8c" stroke-width="1.5" pointer-events="none"/>`;
+      s += `<rect id="kOznaka" y="24" height="352" fill="#1b7a8c" fill-opacity=".14" stroke="#1b7a8c" stroke-width="1.5" pointer-events="none"/>`;
       const d = new Date(), danes = d.getMonth() + (d.getDate() - 1) / 31;
-      s += `<line x1="${X(danes)}" y1="24" x2="${X(danes)}" y2="276" stroke="#5a2444" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <text x="${Math.min(Math.max(X(danes), 18), 702)}" y="289" text-anchor="middle" font-size="11" fill="#5a2444">danes</text>`;
+      s += `<line x1="${X(danes)}" y1="24" x2="${X(danes)}" y2="376" stroke="#5a2444" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="${Math.min(Math.max(X(danes), 18), 702)}" y="389" text-anchor="middle" font-size="11" fill="#5a2444">danes</text>`;
 
       // izbrani mesec za opravila in nevidna polja za klik na mesec (nad trakom faz in pod njim)
-      s += `<rect id="kMesec" y="22" width="60" height="254" fill="none" stroke="#5a2444" stroke-width="2" pointer-events="none"/>`;
+      s += `<rect id="kMesec" y="22" width="60" height="354" fill="none" stroke="#5a2444" stroke-width="2" pointer-events="none"/>`;
       MESECI.forEach((m, i) => {
         s += `<rect class="km" data-m="${i}" x="${X(i)}" y="0" width="60" height="${vrh}" fill="transparent" style="cursor:pointer"/>
-              <rect class="km" data-m="${i}" x="${X(i)}" y="${vrh + visFaze}" width="60" height="${292 - vrh - visFaze}" fill="transparent" style="cursor:pointer"><title>${m}: opravila</title></rect>`;
+              <rect class="km" data-m="${i}" x="${X(i)}" y="${vrh + visFaze}" width="60" height="${392 - vrh - visFaze}" fill="transparent" style="cursor:pointer"><title>${m}: opravila</title></rect>`;
       });
 
       const svg = document.getElementById('koledar');
