@@ -56,7 +56,7 @@
     background: #fff; border: 2px solid var(--crta); border-radius: 6px; cursor: pointer;
   }
   .faza i { display: block; width: 60%; background: var(--list); border-radius: 3px 3px 0 0; margin-bottom: .35rem; opacity: .45; }
-  .faza input:checked + span { border-color: var(--galica); background: var(--galica-t); font-weight: 700; }
+  .faza input:checked + span { border-color: var(--list); background: #e1ecd3; font-weight: 700; }
   .faza input:checked + span i { opacity: 1; }
   .faza input:focus-visible + span { outline: 3px solid var(--grozd); outline-offset: 2px; }
 
@@ -74,6 +74,7 @@
   #seznam li { display: grid; grid-template-columns: 4.2rem 1fr auto; gap: .8rem; align-items: center; padding: .7rem 0; border-top: 1px solid var(--crta); }
   #seznam li:first-child { border-top: 0; }
   .frac { background: var(--galica); color: #fff; font-weight: 700; text-align: center; padding: .35rem .2rem; border-radius: 4px; font-size: .9rem; }
+  .naj .frac { background: var(--list); }
   .ista .frac { background: var(--grozd); }
   .ime { font-weight: 700; }
   #seznam details { margin: 0; }
@@ -314,7 +315,7 @@
   <section>
     <h2>Primerne aktivne snovi</h2>
     <ul id="seznam"></ul>
-    <p class="namig">Številka na levi je skupina FRAC. Menjavajte skupine, da preprečite odpornost. Kliknite ime snovi za primer sredstva, karenco in število škropljenj (vir: Tehnološka navodila za integrirano pridelavo grozdja 2026, MKGP). Druga sredstva s to snovjo poiščite v registru FFS (povezava na dnu strani).</p>
+    <p class="namig">Številka na levi je skupina FRAC. <strong style="color:var(--list)">Zeleno okence</strong> pomeni snov, ki jo škropilni program priporoča za izbrano fazo; te so na vrhu seznama. Menjavajte skupine, da preprečite odpornost. Kliknite ime snovi za primer sredstva, karenco in število škropljenj (vir: Tehnološka navodila za integrirano pridelavo grozdja 2026, MKGP). Druga sredstva s to snovjo poiščite v registru FFS (povezava na dnu strani).</p>
   </section>
 
   <section>
@@ -380,7 +381,7 @@ const PROGRAM = {
   2: { ukrep: '2. škropljenje',
        cas: 'Rast mladik, mladike dolge 20–40 cm',
        cilj: 'Peronospora (prve okužbe), oidij, črna pegavost',
-       sredstva: 'Kontaktno sredstvo proti peronospori (folpet, ditianon ali baker) in žveplo, meptildinokap ali spiroksamin proti oidiju',
+       sredstva: 'Kontaktno sredstvo proti peronospori (folpet, ditianon ali baker) in žveplo ali spiroksamin proti oidiju',
        opomba: 'Varstvo pred peronosporo začnemo po obvestilu opazovalno-napovedovalne službe. Razmik med škropljenji 8–12 dni, v deževnem vremenu krajši.' },
   3: { ukrep: '3. škropljenje',
        cas: 'Tik pred cvetenjem, kabrniki ločeni',
@@ -407,6 +408,17 @@ const PROGRAM = {
        cilj: 'Siva plesen, pozna peronospora na vršičkih',
        sredstva: 'Bakrov pripravek; botriticid s kratko karenco; kalijev hidrogenkarbonat',
        opomba: 'Strogo upoštevamo karenco do trgatve. Pri zgodnjih sortah to škropljenje pogosto odpade.' }
+};
+
+/* Snovi, ki jih škropilni program zgoraj priporoča za posamezno fazo (v seznamu zeleno okence). */
+const NAJ = {
+  1: ['Žveplo', 'Folpet', 'Ditianon', 'Bakrovi pripravki'],
+  2: ['Folpet', 'Ditianon', 'Bakrovi pripravki', 'Žveplo', 'Spiroksamin'],
+  3: ['Kalijevi fosfonati', 'Fosetil-Al', 'Mandipropamid', 'Fluopikolid', 'Oksatiapiprolin', 'Folpet', 'Penkonazol', 'Tebukonazol', 'Metrafenon'],
+  4: ['Kalijevi fosfonati', 'Fosetil-Al', 'Oksatiapiprolin', 'Fluksapiroksad', 'Ciflufenamid', 'Prokinazid', 'Fenheksamid', 'Ciprodinil + fludioksonil'],
+  5: ['Ametoktradin', 'Zoksamid', 'Ciazofamid', 'Mandipropamid', 'Folpet', 'Metrafenon', 'Penkonazol', 'Tebukonazol', 'Difenokonazol', 'Tetrakonazol', 'Žveplo'],
+  6: ['Fenheksamid', 'Pirimetanil', 'Boskalid', 'Ciprodinil + fludioksonil', 'Bakrovi pripravki', 'Folpet', 'Zoksamid', 'Žveplo', 'Metrafenon'],
+  7: ['Bakrovi pripravki', 'Fenheksamid', 'Kalijev hidrogenkarbonat']
 };
 
 const BOLEZNI = { pero: 'Peronospora', oidij: 'Oidij (pepelovka)', botr: 'Siva plesen (botritis)', pega: 'Črna pegavost', skrz: 'Ameriški škržatek (zlata trsna rumenica)' };
@@ -483,6 +495,30 @@ const FFS = {
   'Pirimetanil': ['Scala', '21 dni', '1-krat'],
   'Boskalid': ['Cantus', '28 dni', '1-krat']
 };
+/* Druga sredstva z isto snovjo (skupaj s prvim največ pet), isti vir. */
+const DRUGA = {
+  'Bakrovi pripravki': 'Cuprablau Z 35 WP, Cuprablau Z 50 WP, Kocide 2000, Nordox 75 WG',
+  'Žveplo': 'Kumulus DF, Microthiol special, Vindex 80 WG, Cosan',
+  'Folpet': 'Follow 80 WG, Universalis, Videryo F, Mikal Flash',
+  'Ditianon': 'Pergado D',
+  'Kalijevi fosfonati': 'Soriale LX, Foshield, Delan pro, Enervin pro',
+  'Fosetil-Al': 'Profiler, Mikal Flash, Magma triple WG, Alfil trio WG',
+  'Cimoksanil': 'Reboot, Magma triple WG, Alfil trio WG',
+  'Mandipropamid': 'Pergado SC, Pergado F, Pergado C, Ampexio',
+  'Zoksamid': 'Ampexio, Zorvec vinabel',
+  'Oksatiapiprolin': 'Zorvec Zelavin, Zorvec vinabel, Orondis ultra, Orondis forte',
+  'Ciazofamid': 'Daimyo F, Vincya F, Mildicut',
+  'Tebukonazol': 'Orius 25 EW, Tebusha 25% EW, Luna experience, Nativo 75 WG',
+  'Difenokonazol': 'Mavita 250 EC, Difcor 250 EC, Dynali, Spirox D',
+  'Tetrakonazol': 'Talendo Extra',
+  'Spiroksamin': 'Spirox, Luna max, Spirox D',
+  'Prokinazid': 'Talendo Extra',
+  'Meptildinokap': 'Karathane gold EC',
+  'Kalijev hidrogenkarbonat': 'Vitisan',
+  'Fenheksamid': 'Libreto',
+  'Pirimetanil': 'Pyrus 400 SC',
+  'Boskalid': 'Collis'
+};
 /* Zaporedoma: enomestne snovi največ 2-krat, nato menjava skupine FRAC (splošno priporočilo, npr. UC IPM).
    SBI (FRAC 3 in 5) skupaj največ 3-krat v rastni dobi (MKGP 2026). */
 function zaporedoma(s) {
@@ -536,7 +572,7 @@ function prikaziSeznam() {
   const ista = s => zadnja && !veckratna(s.f) && s.f.split('+').includes(zadnja);
   const izbor = SNOVI
     .filter(s => s.b.includes(b) && s.faze.includes(f.id) && (!eko || s.eko))
-    .sort((x, y) => ista(x) - ista(y));
+    .sort((x, y) => ista(x) - ista(y) || NAJ[f.id].includes(y.n) - NAJ[f.id].includes(x.n));
   const ul = $('seznam');
   ul.innerHTML = '';
   if (b === 'skrz') {
@@ -550,10 +586,12 @@ function prikaziSeznam() {
   izbor.forEach(s => {
     const li = document.createElement('li');
     if (ista(s)) li.className = 'ista';
+    else if (NAJ[f.id].includes(s.n)) li.className = 'naj';
     li.innerHTML = `<div class="frac">${s.f}</div>
       <div><details><summary class="ime">${s.n}</summary>${FFS[s.n] ? `<dl class="ffs">
-        <dt>Sredstvo (primer)</dt><dd>${FFS[s.n][0]}</dd><dt>Karenca</dt><dd>${FFS[s.n][1]}</dd>
-        <dt>Na sezono</dt><dd>${FFS[s.n][2]}</dd><dt>Zaporedoma</dt><dd>${zaporedoma(s)}</dd>
+        <dt>Sredstva s to snovjo</dt><dd>${FFS[s.n][0]}${DRUGA[s.n] ? ', ' + DRUGA[s.n] : ''}</dd>
+        <dt>Karenca (${FFS[s.n][0].split(' (')[0]})</dt><dd>${FFS[s.n][1]}</dd>
+        <dt>Na sezono (${FFS[s.n][0].split(' (')[0]})</dt><dd>${FFS[s.n][2]}</dd><dt>Zaporedoma</dt><dd>${zaporedoma(s)}</dd>
         ${FFS[s.n][3] ? `<dt>Opomba</dt><dd>${FFS[s.n][3]}</dd>` : ''}</dl>` : ''}</details>
       <div class="opis">${ista(s) ? 'Ista skupina kot zadnjič. Raje izberite drugo.' : s.t + (s.eko ? ', dovoljeno v ekološki pridelavi' : '')}</div></div>`;
     const g = document.createElement('button');
