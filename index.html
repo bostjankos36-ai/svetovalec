@@ -76,6 +76,11 @@
   .frac { background: var(--galica); color: #fff; font-weight: 700; text-align: center; padding: .35rem .2rem; border-radius: 4px; font-size: .9rem; }
   .ista .frac { background: var(--grozd); }
   .ime { font-weight: 700; }
+  #seznam details { margin: 0; }
+  #seznam summary { font-size: 1rem; padding: 0; color: inherit; }
+  .ffs { margin: .4rem 0; font-size: .88rem; }
+  .ffs dt { color: #55605c; }
+  .ffs dd { margin: 0 0 .3rem; font-weight: 600; }
   .opis { font-size: .88rem; color: #55605c; }
   .ista .opis { color: var(--grozd); font-weight: 600; }
   button {
@@ -175,7 +180,7 @@
     <p class="namig">Višina krivulje pomeni nevarnost okužbe. Termini so okvirni in se razlikujejo po legi, sorti in letu. Črtkana črta označuje današnji dan. <strong>Kliknite mesec ali fazo v koledarju za opravila.</strong></p>
 
     <div class="izid" id="opravila" style="margin-top:.6rem"></div>
-    <p class="namig" style="margin-bottom:1.2rem">Puščica → pomeni količino za vašo površino.Gnojite po analizi tal (vsaj vsakih 5 let). Na leto največ 60 kg dušika na ha, naenkrat največ 50 kg, vključno z organskimi gnojili (vir: Tehnološka navodila za integrirano pridelavo grozdja, MKGP). Količine so za dobro založena tla (razred C) in pridelek 5–10 t/ha. Vsebnost hranil preverite na embalaži gnojila.</p>
+    <p class="namig" style="margin-bottom:1.2rem">Puščica → pomeni količino za vašo površino. Gnojite po analizi tal (vsaj vsakih 5 let). Na leto največ 60 kg dušika na ha, naenkrat največ 50 kg, vključno z organskimi gnojili (vir: Tehnološka navodila za integrirano pridelavo grozdja, MKGP). Količine so za dobro založena tla (razred C) in pridelek 5–10 t/ha. Vsebnost hranil preverite na embalaži gnojila.</p>
 
     <script>
     (function () {
@@ -309,7 +314,7 @@
   <section>
     <h2>Primerne aktivne snovi</h2>
     <ul id="seznam"></ul>
-    <p class="namig">Številka na levi je skupina FRAC. Menjavajte skupine, da preprečite odpornost. Sredstvo s to aktivno snovjo poiščite v registru FFS (povezava na dnu strani).</p>
+    <p class="namig">Številka na levi je skupina FRAC. Menjavajte skupine, da preprečite odpornost. Kliknite ime snovi za primer sredstva, karenco in število škropljenj (vir: Tehnološka navodila za integrirano pridelavo grozdja 2026, MKGP). Druga sredstva s to snovjo poiščite v registru FFS (povezava na dnu strani).</p>
   </section>
 
   <section>
@@ -442,6 +447,50 @@ const SNOVI = [
   { n: 'Boskalid',           f: '7',   b: ['botr'],          faze: [4,6],           eko: false, t: 'sistemično' }
 ];
 
+/* Primer sredstva za vsako snov: [sredstvo, karenca, največ na sezono, opomba].
+   Vir: Tehnološka navodila za integrirano pridelavo grozdja 2026, seznam FFS (MKGP, IPG_FFS_2026). */
+const KZ = 'Kandidat za zamenjavo (v IP ga je treba vsaj 3-krat nadomestiti).';
+const FFS = {
+  'Bakrovi pripravki': ['Cuprablau Z 35 WG', '21 dni', 'največ 3-krat', 'Skupaj največ 4 kg čistega bakra na ha na leto.'],
+  'Žveplo': ['Thiovit Jet', '28 dni', 'glejte etiketo'],
+  'Folpet': ['Folpan 80 WDG', 'vinsko grozdje 35 dni, namizno 56 dni', 'glejte etiketo'],
+  'Ditianon': ['Delan pro (ditianon + kalijevi fosfonati)', '42 dni', 'največ 4-krat', 'Samo za vinsko grozdje.'],
+  'Kalijevi fosfonati': ['LBG-01F34', '45 dni', 'največ 5-krat'],
+  'Fosetil-Al': ['Allum', '28 dni', 'največ 3-krat'],
+  'Cimoksanil': ['Cymbal', '7 dni', 'največ 7-krat', 'Priporočljivo skupaj z drugim preventivnim fungicidom.'],
+  'Mandipropamid': ['Revus', '21 dni', 'največ 4-krat'],
+  'Ametoktradin': ['Enervin pro (ametoktradin + kalijev fosfonat)', '35 dni', 'največ 2-krat'],
+  'Zoksamid': ['Reboot (zoksamid + cimoksanil)', '28 dni', 'največ 3-krat'],
+  'Fluopikolid': ['Profiler (fluopikolid + fosetil-Al)', '21 dni', 'največ 2-krat', 'Če isto leto uporabite tudi Luna experience, vsako samo 1-krat. ' + KZ],
+  'Oksatiapiprolin': ['Orondis', '14 dni', 'največ 2-krat'],
+  'Ciazofamid': ['Videryo F (ciazofamid + folpet)', '28 dni', 'največ 6-krat', 'Samo za vinsko grozdje.'],
+  'Amisulbrom': ['Orondis forte (amisulbrom + oksatiapiprolin)', '28 dni', 'največ 1-krat'],
+  'Penkonazol': ['Topas 100 EC', '28 dni', 'največ 3-krat'],
+  'Tebukonazol': ['Folicur EW 250', '14 dni', 'največ 2-krat', KZ],
+  'Difenokonazol': ['Score 250 EC', '21 dni', 'največ 2-krat', KZ],
+  'Tetrakonazol': ['Domark 100 EC', '30 dni', 'največ 2-krat'],
+  'Spiroksamin': ['Prosper CS 300', '35 dni', 'največ 2-krat', 'Samo za vinsko grozdje.'],
+  'Fluksapiroksad': ['Sercadis', '35 dni', 'največ 3-krat'],
+  'Prokinazid': ['Talendo', '28 dni', 'največ 4-krat'],
+  'Meptildinokap': ['Karathane gold 350 EC', '21 dni', 'največ 4-krat', 'Poraba zalog je bila dovoljena do 30. 9. 2026.'],
+  'Metrafenon': ['Vivando', '28 dni', 'največ 3-krat'],
+  'Piriofenon': ['Kusabi 300 SC', '28 dni', 'največ 3-krat'],
+  'Ciflufenamid': ['Dynali (ciflufenamid + difenokonazol)', '21 dni', 'največ 2-krat', 'Difenokonazol je kandidat za zamenjavo.'],
+  'Kalijev hidrogenkarbonat': ['Karbicure', '1 dan', 'največ 8-krat'],
+  'Fenheksamid': ['Teldor SC 500', '14 dni', 'največ 2-krat'],
+  'Fenpirazamin': ['Prolectus', '14 dni', '1-krat', 'Poraba zalog je bila dovoljena do 15. 7. 2026.'],
+  'Ciprodinil + fludioksonil': ['Switch 62,5 WG', '21 dni', 'največ 2-krat', 'Obe snovi sta kandidatki za zamenjavo.'],
+  'Pirimetanil': ['Scala', '21 dni', '1-krat'],
+  'Boskalid': ['Cantus', '28 dni', '1-krat']
+};
+/* Zaporedoma: enomestne snovi največ 2-krat, nato menjava skupine FRAC (splošno priporočilo, npr. UC IPM).
+   SBI (FRAC 3 in 5) skupaj največ 3-krat v rastni dobi (MKGP 2026). */
+function zaporedoma(s) {
+  if (veckratna(s.f)) return 'Ni omejeno, upoštevajte število na sezono.';
+  return 'Največ 2-krat, nato zamenjajte skupino FRAC.' +
+    (['3', '5'].includes(s.f) ? ' Vsi triazoli in spiroksamin skupaj največ 3-krat v sezoni.' : '');
+}
+
 const $ = id => document.getElementById(id);
 const st = n => n.toLocaleString('sl-SI', { maximumFractionDigits: 2 });
 const KLJUC = 'trta-dnevnik';
@@ -502,7 +551,10 @@ function prikaziSeznam() {
     const li = document.createElement('li');
     if (ista(s)) li.className = 'ista';
     li.innerHTML = `<div class="frac">${s.f}</div>
-      <div><div class="ime">${s.n}</div>
+      <div><details><summary class="ime">${s.n}</summary>${FFS[s.n] ? `<dl class="ffs">
+        <dt>Sredstvo (primer)</dt><dd>${FFS[s.n][0]}</dd><dt>Karenca</dt><dd>${FFS[s.n][1]}</dd>
+        <dt>Na sezono</dt><dd>${FFS[s.n][2]}</dd><dt>Zaporedoma</dt><dd>${zaporedoma(s)}</dd>
+        ${FFS[s.n][3] ? `<dt>Opomba</dt><dd>${FFS[s.n][3]}</dd>` : ''}</dl>` : ''}</details>
       <div class="opis">${ista(s) ? 'Ista skupina kot zadnjič. Raje izberite drugo.' : s.t + (s.eko ? ', dovoljeno v ekološki pridelavi' : '')}</div></div>`;
     const g = document.createElement('button');
     g.textContent = 'Zabeleži škropljenje';
