@@ -408,7 +408,7 @@ const PROGRAM = {
   7: { ukrep: '7. škropljenje',
        cas: 'Začetek zorenja (mehčanje in barvanje jagod)',
        cilj: 'Siva plesen, pozna peronospora na vršičkih',
-       sredstva: 'Bakrov pripravek; botriticid s kratko karenco; kalijev hidrogenkarbonat',
+       sredstva: 'Bakrov pripravek; botriticid s kratko karenco; kalijev hidrogenkarbonat ali mikrobni pripravek proti sivi plesni (Bacillus, Aureobasidium)',
        opomba: 'Strogo upoštevamo karenco do trgatve. Pri zgodnjih sortah to škropljenje pogosto odpade.' }
 };
 
@@ -420,7 +420,7 @@ const NAJ = {
   4: ['Kalijevi fosfonati', 'Fosetil-Al', 'Oksatiapiprolin', 'Fluksapiroksad', 'Ciflufenamid', 'Prokinazid', 'Fenheksamid', 'Ciprodinil + fludioksonil'],
   5: ['Ametoktradin', 'Zoksamid', 'Ciazofamid', 'Mandipropamid', 'Folpet', 'Metrafenon', 'Penkonazol', 'Tebukonazol', 'Difenokonazol', 'Tetrakonazol', 'Žveplo'],
   6: ['Fenheksamid', 'Pirimetanil', 'Boskalid', 'Ciprodinil + fludioksonil', 'Bakrovi pripravki', 'Folpet', 'Zoksamid', 'Žveplo', 'Metrafenon'],
-  7: ['Bakrovi pripravki', 'Fenheksamid', 'Kalijev hidrogenkarbonat']
+  7: ['Bakrovi pripravki', 'Fenheksamid', 'Kalijev hidrogenkarbonat', 'Bacillus amyloliquefaciens', 'Aureobasidium pullulans']
 };
 
 const BOLEZNI = { pero: 'Peronospora', oidij: 'Oidij (pepelovka)', botr: 'Siva plesen (botritis)', pega: 'Črna pegavost', skrz: 'Ameriški škržatek (zlata trsna rumenica)' };
@@ -458,7 +458,12 @@ const SNOVI = [
   { n: 'Fenpirazamin',       f: '17',  b: ['botr'],          faze: [4,6,7],         eko: false, t: 'kontaktno' },
   { n: 'Ciprodinil + fludioksonil', f: '9+12', b: ['botr'],  faze: [4,6,7],         eko: false, t: 'sistemično + kontaktno' },
   { n: 'Pirimetanil',        f: '9',   b: ['botr'],          faze: [4,6,7],         eko: false, t: 'sistemično' },
-  { n: 'Boskalid',           f: '7',   b: ['botr'],          faze: [4,6],           eko: false, t: 'sistemično' }
+  { n: 'Boskalid',           f: '7',   b: ['botr'],          faze: [4,6],           eko: false, t: 'sistemično' },
+  /* mikroorganizmi: delujejo samo preventivno, učinek je odvisen od vremena */
+  { n: 'Bacillus amyloliquefaciens', f: 'BM02', b: ['oidij', 'botr'], faze: [2,3,4,5,6,7], eko: true, t: 'bakterija, preventivno' },
+  { n: 'Aureobasidium pullulans',    f: 'BM02', b: ['botr'],          faze: [4,6,7],       eko: true, t: 'kvasovka, preventivno' },
+  { n: 'Pythium oligandrum',         f: 'BM02', b: ['botr'],          faze: [4,6,7],       eko: true, t: 'mikroorganizem, preventivno' },
+  { n: 'Ampelomyces quisqualis',     f: 'BM02', b: ['oidij'],         faze: [2,3,7],       eko: true, t: 'gliva zajedavka oidija, preventivno' }
 ];
 
 /* Primer sredstva za vsako snov: [sredstvo, karenca, največ na sezono, opomba].
@@ -495,7 +500,11 @@ const FFS = {
   'Fenpirazamin': ['Prolectus', '14 dni', '1-krat', 'Poraba zalog je bila dovoljena do 15. 7. 2026.'],
   'Ciprodinil + fludioksonil': ['Switch 62,5 WG', '21 dni', 'največ 2-krat', 'Obe snovi sta kandidatki za zamenjavo.'],
   'Pirimetanil': ['Scala', '21 dni', '1-krat'],
-  'Boskalid': ['Cantus', '28 dni', '1-krat']
+  'Boskalid': ['Cantus', '28 dni', '1-krat'],
+  'Bacillus amyloliquefaciens': ['Taegro', '1 dan', 'največ 10-krat', 'Amylo-X samo proti sivi plesni (največ 6-krat, brez karence). Serenade ASO proti oidiju samo za namizno grozdje.'],
+  'Aureobasidium pullulans': ['Botector', '1 dan', 'največ 4-krat', 'Kvasovka zasede jagode, preden jih okuži siva plesen.'],
+  'Pythium oligandrum': ['Polyversum', '1 dan', 'največ 4-krat'],
+  'Ampelomyces quisqualis': ['AQ-10', '1 dan', 'največ 2-krat', 'Potrebuje vlago: škropite zgodaj zjutraj ali zvečer. Najbolje deluje na začetku in koncu sezone; jesensko škropljenje zmanjša oidij naslednje leto.']
 };
 /* Druga sredstva z isto snovjo (skupaj s prvim največ pet), isti vir. */
 const DRUGA = {
@@ -519,7 +528,8 @@ const DRUGA = {
   'Kalijev hidrogenkarbonat': 'Vitisan',
   'Fenheksamid': 'Libreto',
   'Pirimetanil': 'Pyrus 400 SC',
-  'Boskalid': 'Collis'
+  'Boskalid': 'Collis',
+  'Bacillus amyloliquefaciens': 'Amylo-X, Serenade ASO'
 };
 /* Zaporedoma: enomestne snovi največ 2-krat, nato menjava skupine FRAC (splošno priporočilo, npr. UC IPM).
    SBI (FRAC 3 in 5) skupaj največ 3-krat v rastni dobi (MKGP 2026). */
@@ -547,7 +557,7 @@ FAZE.forEach((f, i) => {
 Object.entries(BOLEZNI).forEach(([k, v]) => $('bolezen').add(new Option(v, k)));
 
 const faza = () => FAZE.find(f => f.id === +document.querySelector('input[name=faza]:checked').value);
-const veckratna = f => f.startsWith('M') || f === 'NC';   // večmestno delovanje, majhno tveganje odpornosti
+const veckratna = f => f.startsWith('M') || f === 'NC' || f.startsWith('BM');   // večmestno ali biološko, majhno tveganje odpornosti
 
 /* --- škropilni program za izbrano fazo --- */
 function prikaziProgram() {
