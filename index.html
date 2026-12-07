@@ -20,12 +20,13 @@
     font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
     font-size: 17px; line-height: 1.5;
   }
-  header { background: var(--galica); color: #fff; padding: 2rem 1.25rem 1.5rem; }
-  header h1 { margin: 0 0 .4rem; font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+  header { background: var(--galica); color: #fff; padding: 1.2rem 1.25rem 1.1rem; }
+  header h1 { margin: 0 0 .4rem; font-size: clamp(1.5rem, 5vw, 2.6rem); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
   header p { margin: 0; max-width: 40rem; }
   header, main, footer { padding-left: max(1.25rem, calc((100vw - 52rem) / 2)); padding-right: max(1.25rem, calc((100vw - 52rem) / 2)); }
   main { padding-top: 1.5rem; padding-bottom: 1rem; }
   section { padding: 1.5rem 0; border-bottom: 2px solid var(--crta); }
+  main > section:first-child { padding-top: 0; }
   h2 { margin: 0 0 1rem; font-size: 1.35rem; font-weight: 800; }
   h3 { margin: 1.4rem 0 .6rem; font-size: 1.1rem; font-weight: 800; }
   label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .3rem; }
@@ -46,13 +47,13 @@
   .povezave a:hover { background: var(--galica-t); }
 
   /* izbirnik razvojne faze: stolpec raste z listno steno */
-  .faze { min-width: 0; display: flex; gap: .4rem; overflow-x: auto; padding: 0 0 .5rem; margin: 0 0 .3rem; border: 0; }
+  .faze { min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(4.8rem, 1fr)); gap: .4rem; padding: 0; margin: 0 0 .3rem; border: 0; }
   .faze legend { font-weight: 600; font-size: .95rem; padding: 0; margin-bottom: .5rem; }
-  .faza { flex: 1 0 5.2rem; position: relative; }
+  .faza { position: relative; }
   .faza input { position: absolute; opacity: 0; inset: 0; }
   .faza span {
     display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
-    height: 6.5rem; padding: .4rem .2rem; text-align: center; font-size: .82rem; line-height: 1.2;
+    height: 5.6rem; padding: .4rem .2rem; text-align: center; font-size: .82rem; line-height: 1.2;
     background: #fff; border: 2px solid var(--crta); border-radius: 6px; cursor: pointer;
   }
   .faza i { display: block; width: 60%; background: var(--list); border-radius: 3px 3px 0 0; margin-bottom: .35rem; opacity: .45; }
@@ -101,13 +102,24 @@
   footer { padding-top: 1.2rem; padding-bottom: 2.5rem; font-size: .9rem; }
   footer strong { color: var(--grozd); }
   /* zavihka trta / vrt */
-  .zavihki { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
+  .zavihki { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .5rem; margin-top: 1rem; max-width: 44rem; }
+  /* za začetnike: kaj je zdaj, legenda barv, napredne nastavitve */
+  .zdaj { background: #fff; border: 2px solid var(--list); border-radius: 6px; padding: .9rem 1rem; margin: 0 0 1.4rem; }
+  .zdaj h2 { font-size: 1.15rem; margin-bottom: .4rem; color: var(--list); }
+  .zdaj p { margin: .4rem 0 0; }
+  .legenda { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 0 0 .8rem; padding: 0; list-style: none; font-size: .88rem; }
+  .legenda span { display: inline-block; width: .9rem; height: .9rem; border-radius: 2px; vertical-align: -2px; margin-right: .3rem; }
+  details.napredno { margin-top: 1rem; background: #fff; border-radius: 6px; padding: 0 1rem; }
+  details.napredno summary { font-size: 1rem; }
+  details.napredno[open] { padding-bottom: 1rem; }
+  .izrazi dt { font-weight: 700; }
+  .izrazi dd { margin: 0 0 .6rem; }
   /* skice rezi */
   .slike { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin: 0 0 1.2rem; }
   .slika { margin: 0; background: #fff; border-radius: 6px; padding: .6rem; }
   .slika svg { width: 100%; height: auto; display: block; font-family: inherit; }
   .slika figcaption { font-size: .9rem; font-weight: 700; margin-top: .3rem; }
-  .zavihki button { background: transparent; color: #fff; border-color: #fff; font-size: 1rem; padding: .55rem 1.1rem; }
+  .zavihki button { background: transparent; color: #fff; border-color: #fff; font-size: 1rem; padding: .5rem .6rem; }
   .zavihki button[aria-selected=true] { background: #fff; color: var(--galica); }
   .meseci { display: flex; gap: .35rem; overflow-x: auto; padding-bottom: .4rem; margin: 1rem 0 0; }
   .meseci button { flex: 0 0 auto; padding: .45rem .6rem; }
@@ -122,9 +134,9 @@
 
 <header>
   <h1 id="naslov">Škropilni svetovalec za vinsko trto</h1>
-  <p id="podnaslov">Izberite razvojno fazo in bolezen. Dobite škropilni program, primerne aktivne snovi, okvirno porabo vode in količino sredstva na rezervoar.</p>
+  <p id="podnaslov">Pet korakov: faza trte, kaj škropiti, katero sredstvo, koliko in zapis v dnevnik.</p>
   <div class="zavihki" role="tablist">
-    <button role="tab" id="tabTrta" aria-controls="trta" aria-selected="true">Vinska trta</button>
+    <button role="tab" id="tabTrta" aria-controls="trta" aria-selected="true">Škropljenje</button>
     <button role="tab" id="tabVrt" aria-controls="vrt" aria-selected="false">Vrt</button>
     <button role="tab" id="tabRez" aria-controls="rez" aria-selected="false">Rez trte</button>
     <button role="tab" id="tabObnova" aria-controls="obnova" aria-selected="false">Obnova trsov</button>
@@ -410,23 +422,88 @@
 
 <main id="trta" role="tabpanel">
   <section>
-    <h2>Kaj škropite</h2>
-
-    <fieldset class="faze" id="faze"><legend>Razvojna faza trte (kliknite okence)</legend></fieldset>
+    <div class="zdaj" id="zdaj"></div>
+    <h2>1. Izberite fazo trte</h2>
+    <fieldset class="faze" id="faze"><legend>Kliknite okence, ki ustreza trti v vašem vinogradu</legend></fieldset>
     <p class="namig" id="fazaOpis"></p>
+  </section>
 
-    <h2 style="margin-top:1.4rem">Škropilni program</h2>
+  <section>
+    <h2>2. Kaj škropiti v tej fazi</h2>
     <div class="izid karta" id="program" style="margin-top:0"></div>
+  </section>
 
-    <div class="mreza" style="margin-top:1.4rem">
+  <section>
+    <h2>3. Izberite sredstvo</h2>
+    <div class="mreza">
       <div><label for="bolezen">Bolezen ali škodljivec</label><select id="bolezen"></select></div>
       <div><label for="pridelava">Način pridelave</label>
         <select id="pridelava"><option value="int">Integrirana</option><option value="eko">Ekološka</option></select></div>
-      <div><label for="zadnja">Skupina FRAC pri zadnjem škropljenju</label><select id="zadnja"></select></div>
     </div>
+    <details class="napredno">
+      <summary>Napredno: skupina pri zadnjem škropljenju</summary>
+      <label for="zadnja">Skupina FRAC pri zadnjem škropljenju</label><select id="zadnja"></select>
+      <p class="namig">Če škropljenje zabeležite v dnevnik (korak 5), se to izpolni samo. Snovi iz iste skupine se umaknejo na dno seznama.</p>
+    </details>
+    <h3>Primerne aktivne snovi</h3>
+    <ul class="legenda">
+      <li><span style="background:var(--list)"></span>priporočeno za to fazo</li>
+      <li><span style="background:var(--galica)"></span>tudi primerno</li>
+      <li><span style="background:var(--grozd)"></span>ista skupina kot zadnjič</li>
+    </ul>
+    <ul id="seznam"></ul>
+    <p class="namig">Kliknite ime snovi za primer sredstva, karenco in število škropljenj (vir: Tehnološka navodila za integrirano pridelavo grozdja 2026, MKGP). Številka v okencu je skupina FRAC: menjavajte skupine, da preprečite odpornost. Druga sredstva poiščite v registru FFS (povezava na dnu strani).</p>
+    <details class="napredno">
+      <summary>Razlaga izrazov</summary>
+      <dl class="izrazi">
+        <dt>Aktivna snov in sredstvo</dt><dd>Aktivna snov je tisto, kar deluje (npr. folpet). Sredstvo je izdelek s trgovskim imenom, ki to snov vsebuje (npr. Folpan 80 WDG).</dd>
+        <dt>Karenca</dt><dd>Najmanjše število dni od zadnjega škropljenja s sredstvom do trgatve.</dd>
+        <dt>Skupina FRAC</dt><dd>Oznaka načina delovanja fungicida. Če zaporedoma škropite z isto skupino, glive postanejo odporne. Skupine z M (npr. baker, žveplo) delujejo na več mestih in je nevarnost odpornosti majhna.</dd>
+        <dt>Kontaktno, sistemično</dt><dd>Kontaktno sredstvo ostane na površini lista in ga ščiti pred okužbo; dež ga lahko spere. Sistemično sredstvo rastlina sprejme in razporedi po sebi. Lokalno sistemično prodre v list, a se ne razširi po celi rastlini.</dd>
+        <dt>Integrirana in ekološka pridelava</dt><dd>V ekološki pridelavi so dovoljena le nekatera sredstva, npr. baker, žveplo in mikroorganizmi. Izbira »Ekološka« pokaže samo te.</dd>
+        <dt>BBCH</dt><dd>Mednarodna številčna lestvica razvojnih faz rastlin.</dd>
+        <dt>Odmerek na ha</dt><dd>Količina sredstva za 1 hektar (10 000 m²), zapisana na etiketi.</dd>
+      </dl>
+    </details>
+  </section>
 
+  <section>
+    <h2>4. Koliko vode in sredstva</h2>
+    <p class="namig" style="margin:0 0 1rem">Vpišite podatke in odmerek z etikete sredstva. Rezultat je pod obrazcem.</p>
+    <div class="mreza">
+      <div><label for="pov">Površina vinograda (ha)</label><input type="number" id="pov" min="0" step="0.01" value="0.5"><p class="namig">1 ha = 10 000 m², npr. 1 000 m² = 0,1 ha</p></div>
+      <div><label for="voda">Poraba vode (l/ha)</label><input type="number" id="voda" min="0" step="10"><p class="namig" id="vodaNamig"></p></div>
+      <div><label for="rezervoar">Rezervoar škropilnice (l)</label><input type="number" id="rezervoar" min="0" step="10" value="200"></div>
+      <div><label for="odm">Odmerek z etikete (na ha)</label><input type="number" id="odm" min="0" step="0.01" placeholder="npr. 2"></div>
+      <div><label for="enota">Enota odmerka</label>
+        <select id="enota"><option>l</option><option>kg</option><option>ml</option><option>g</option></select></div>
+    </div>
+    <details class="napredno">
+      <summary>Napredno: površina listne stene</summary>
+      <div class="mreza">
+        <div><label for="vrsta">Medvrstna razdalja (m)</label><input type="number" id="vrsta" min="0" step="0.1" value="2.4"></div>
+        <div><label for="visina">Višina listne stene (m)</label><input type="number" id="visina" min="0" step="0.1" value="1.2"></div>
+      </div>
+      <p class="namig">Odmerek je lahko izražen tudi na površino listne stene (LWA). Rezultat je v zadnji vrstici izračuna.</p>
+    </details>
+    <div class="izid" id="izid"></div>
+  </section>
+
+  <section>
+    <h2>5. Dnevnik škropljenj</h2>
+    <div id="dnevnik"></div>
+    <div class="gumbi">
+      <button id="izvozi">Shrani kopijo dnevnika</button>
+      <button id="uvozi">Naloži kopijo</button>
+      <input type="file" id="datoteka" accept=".json,application/json" hidden>
+    </div>
+    <p class="namig">Dnevnik je shranjen samo v tem brskalniku. Kopija je datoteka, ki jo lahko shranite ali prenesete na drug telefon.</p>
+  </section>
+
+  <section>
+    <h2>Koledar in opravila po mesecih</h2>
     <details id="koledarOkno">
-      <summary>Koledar razvoja trte, bolezni in opravila po mesecih</summary>
+      <summary>Pokaži koledar razvoja trte, bolezni in opravil</summary>
     <div style="overflow-x:auto; background:#fff; border-radius:6px; padding:.6rem">
       <svg id="koledar" viewBox="0 0 720 392" style="min-width:640px; display:block; font-family:inherit"
            role="img" aria-label="Koledar razvojnih faz trte in nevarnosti bolezni po mesecih"></svg>
@@ -438,10 +515,8 @@
     <p class="namig" style="margin-bottom:1.2rem">Puščica → pomeni količino za vašo površino. Gnojite po analizi tal (vsaj vsakih 5 let). Na leto največ 60 kg dušika na ha, naenkrat največ 50 kg, vključno z organskimi gnojili (vir: Tehnološka navodila za integrirano pridelavo grozdja, MKGP). Količine so za dobro založena tla (razred C) in pridelek 5–10 t/ha. Vsebnost hranil preverite na embalaži gnojila.</p>
 
     <script>
-    (function () {
-      const MESECI = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'avg', 'sep', 'okt', 'nov', 'dec'];
-      /* a in b: začetek in konec faze v mesecih (0 = 1. januar, 12 = 31. december) */
-      const FAZE_K = [
+    /* a in b: začetek in konec faze v mesecih (0 = 1. januar, 12 = 31. december); uporablja tudi okence »Kaj je zdaj« */
+    const FAZE_K = [
         { id: 1, a: 3.3, b: 4.0, ime: 'Brstenje',          cas: 'sredina do konca aprila' },
         { id: 2, a: 4.0, b: 4.8, ime: 'Rast mladik',       cas: 'maj' },
         { id: 3, a: 4.8, b: 5.2, ime: 'Pred cvetenjem',    cas: 'konec maja do začetka junija' },
@@ -450,6 +525,8 @@
         { id: 6, a: 6.5, b: 7.2, ime: 'Zapiranje grozdov', cas: 'druga polovica julija' },
         { id: 7, a: 7.2, b: 8.7, ime: 'Zorenje',           cas: 'avgust do sredine septembra' }
       ];
+    (function () {
+      const MESECI = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'avg', 'sep', 'okt', 'nov', 'dec'];
       /* t: točke krivulje [mesec, nevarnost od 0 do 1] */
       const BOLEZNI_K = [
         { ime: 'Črna pegavost', barva: '#8a7440', t: [[3.2, 0], [3.6, 1], [4.3, .8], [5.0, .2], [5.5, 0]] },
@@ -566,38 +643,6 @@
     })();
     </script>
     </details>
-  </section>
-
-  <section>
-    <h2>Primerne aktivne snovi</h2>
-    <ul id="seznam"></ul>
-    <p class="namig">Številka na levi je skupina FRAC. <strong style="color:var(--list)">Zeleno okence</strong> pomeni snov, ki jo škropilni program priporoča za izbrano fazo; te so na vrhu seznama. Menjavajte skupine, da preprečite odpornost. Kliknite ime snovi za primer sredstva, karenco in število škropljenj (vir: Tehnološka navodila za integrirano pridelavo grozdja 2026, MKGP). Druga sredstva s to snovjo poiščite v registru FFS (povezava na dnu strani).</p>
-  </section>
-
-  <section>
-    <h2>Voda in količina sredstva</h2>
-    <div class="mreza">
-      <div><label for="pov">Površina vinograda (ha)</label><input type="number" id="pov" min="0" step="0.01" value="0.5"></div>
-      <div><label for="voda">Poraba vode (l/ha)</label><input type="number" id="voda" min="0" step="10"><p class="namig" id="vodaNamig"></p></div>
-      <div><label for="rez">Rezervoar škropilnice (l)</label><input type="number" id="rez" min="0" step="10" value="200"></div>
-      <div><label for="odm">Odmerek z etikete (na ha)</label><input type="number" id="odm" min="0" step="0.01" placeholder="npr. 2"></div>
-      <div><label for="enota">Enota odmerka</label>
-        <select id="enota"><option>l</option><option>kg</option><option>ml</option><option>g</option></select></div>
-      <div><label for="vrsta">Medvrstna razdalja (m)</label><input type="number" id="vrsta" min="0" step="0.1" value="2.4"></div>
-      <div><label for="visina">Višina listne stene (m)</label><input type="number" id="visina" min="0" step="0.1" value="1.2"></div>
-    </div>
-    <div class="izid" id="izid"></div>
-  </section>
-
-  <section>
-    <h2>Dnevnik škropljenj</h2>
-    <div id="dnevnik"></div>
-    <div class="gumbi">
-      <button id="izvozi">Shrani kopijo dnevnika</button>
-      <button id="uvozi">Naloži kopijo</button>
-      <input type="file" id="datoteka" accept=".json,application/json" hidden>
-    </div>
-    <p class="namig">Dnevnik je shranjen samo v tem brskalniku. Kopija je datoteka, ki jo lahko shranite ali prenesete na drug telefon.</p>
   </section>
 
   <section>
@@ -863,7 +908,7 @@ function prikaziSeznam() {
     const g = document.createElement('button');
     g.textContent = 'Zabeleži škropljenje';
     g.onclick = () => {
-      dnevnik.unshift({ d: new Date().toISOString().slice(0, 10), faza: f.kratko, b, n: s.n, f: s.f });
+      dnevnik.unshift({ d: isoDanes(), faza: f.kratko, b, n: s.n, f: s.f });
       shrani(); prikaziDnevnik(); napolniZadnjo(); prikaziSeznam();
     };
     li.appendChild(g);
@@ -908,7 +953,7 @@ function nastaviVodo() {
 }
 
 function izracun() {
-  const pov = +$('pov').value, voda = +$('voda').value, rez = +$('rez').value;
+  const pov = +$('pov').value, voda = +$('voda').value, rez = +$('rezervoar').value;
   const odm = +$('odm').value, en = $('enota').value, r = +$('vrsta').value, h = +$('visina').value;
   if (!(pov > 0 && voda > 0 && rez > 0)) {
     $('izid').textContent = 'Vnesite površino, porabo vode in velikost rezervoarja.';
@@ -918,7 +963,7 @@ function izracun() {
   const polni = Math.floor(skupaj / rez + 1e-9);
   const ostanek = Math.max(0, skupaj - polni * rez);
   let v = `<dt>Skupna količina vode</dt><dd>${st(skupaj)} l</dd>
-           <dt>Število rezervoarjev</dt><dd>${polni} polnih${ostanek > 0.5 ? ' + ' + st(ostanek) + ' l' : ''}</dd>`;
+           <dt>Število rezervoarjev</dt><dd>${polni ? polni + ' polnih' + (ostanek > 0.5 ? ' + ' + st(ostanek) + ' l' : '') : 'manj kot en rezervoar'}</dd>`;
   if (odm > 0) {
     v += `<dt>Skupna količina sredstva</dt><dd>${st(odm * pov)} ${en}</dd>`;
     if (polni > 0) v += `<dt>Sredstvo na poln rezervoar (${st(rez)} l)</dt><dd>${st(odm * rez / voda)} ${en}</dd>`;
@@ -933,9 +978,12 @@ function izracun() {
 /* --- dnevnik --- */
 /* Razmiki med škropljenji po Tehnoloških navodilih za integrirano pridelavo grozdja (MKGP):
    peronospora 7–10 dni (brez dežja do 12), oidij z žveplom 5–6 dni, sicer največ 12 dni. */
-const datum = (iso, dni) => { const d = new Date(iso); d.setDate(d.getDate() + dni); return d; };
+/* Datumi v lokalnem času (opolnoči), da premik ure ali UTC ne zamakneta dneva. */
+const lokalno = iso => { const [l, m, d] = iso.split('-').map(Number); return new Date(l, m - 1, d); };
+const isoDanes = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
+const datum = (iso, dni) => { const d = lokalno(iso); d.setDate(d.getDate() + dni); return d; };
 function naslednje() {
-  const danes = new Date(new Date().toISOString().slice(0, 10));
+  const danes = lokalno(isoDanes());
   return Object.keys(BOLEZNI).map(b => {
     const z = dnevnik.find(x => x.b === b);
     if (!z) return '';
@@ -954,7 +1002,7 @@ function naslednje() {
 
 function prikaziDnevnik() {
   if (!dnevnik.length) {
-    $('dnevnik').innerHTML = '<p class="namig">Dnevnik je prazen. Pri izbrani snovi pritisnite »Zabeleži škropljenje«. Nato se tu pokaže priporočen datum naslednjega škropljenja.</p>';
+    $('dnevnik').innerHTML = '<p class="namig">Dnevnik je prazen. Ko poškropite, v koraku 3 pri uporabljeni snovi pritisnite »Zabeleži škropljenje«. Nato se tu pokaže priporočen datum naslednjega škropljenja.</p>';
     return;
   }
   $('dnevnik').innerHTML = `<div class="izid" style="margin:0 0 1rem"><h3 style="margin-top:0">Priporočeno naslednje škropljenje</h3>
@@ -973,7 +1021,7 @@ $('dnevnik').addEventListener('click', e => {
 $('izvozi').onclick = () => {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(dnevnik, null, 1)], { type: 'application/json' }));
-  a.download = `dnevnik-skropljenj-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `dnevnik-skropljenj-${isoDanes()}.json`;
   a.click();
   URL.revokeObjectURL(a.href);
 };
@@ -981,7 +1029,7 @@ $('uvozi').onclick = () => $('datoteka').click();
 $('datoteka').onchange = async e => {
   try {
     const vnosi = JSON.parse(await e.target.files[0].text());
-    if (!Array.isArray(vnosi) || !vnosi.every(z => z.d && BOLEZNI[z.b] && z.n)) throw 0;
+    if (!Array.isArray(vnosi) || !vnosi.every(z => /^\d{4}-\d{2}-\d{2}$/.test(z.d) && BOLEZNI[z.b] && z.n)) throw 0;
     if (dnevnik.length && !confirm(`Zamenjam ${dnevnik.length} vnosov v dnevniku z ${vnosi.length} vnosi iz kopije?`)) return;
     dnevnik = vnosi;
     shrani(); prikaziDnevnik(); napolniZadnjo(); prikaziSeznam();
@@ -996,10 +1044,27 @@ $('faze').addEventListener('change', () => { prikaziProgram(); prikaziSeznam(); 
 $('bolezen').addEventListener('change', () => { napolniZadnjo(); prikaziSeznam(); });
 $('pridelava').addEventListener('change', prikaziSeznam);
 $('zadnja').addEventListener('change', prikaziSeznam);
-['pov', 'voda', 'rez', 'odm', 'enota', 'vrsta', 'visina'].forEach(id => $(id).addEventListener('input', izracun));
+['pov', 'voda', 'rezervoar', 'odm', 'enota', 'vrsta', 'visina'].forEach(id => $(id).addEventListener('input', izracun));
 $('pov').addEventListener('input', prikaziOpravila);
 
-prikaziOpravila(); prikaziProgram(); napolniZadnjo(); prikaziSeznam(); nastaviVodo(); prikaziDnevnik(); izracun();
+/* --- kaj je zdaj: faza po današnjem datumu (okvirno, po koledarju) --- */
+function prikaziZdaj() {
+  const d = new Date(), m = d.getMonth() + (d.getDate() - 1) / 31;
+  const f = FAZE_K.find(x => m >= x.a && m < x.b);
+  let t;
+  if (f) {
+    document.querySelector(`input[name=faza][value="${f.id}"]`).checked = true;
+    t = `Okvirno je zdaj faza ${f.id}. ${f.ime} (${f.cas}). Spodaj je že izbrana. Če je trta v vašem vinogradu drugače razvita, kliknite drugo okence.`;
+  } else if (m >= 8.7 && m < 9.8) {
+    t = 'Čas trgatve. Pred trgatvijo strogo upoštevajte karence sredstev (glejte dnevnik v koraku 5).';
+  } else {
+    t = `Trta miruje, škropljenje ni potrebno. Prvo škropljenje bo ob brstenju (okvirno ${FAZE_K[0].cas}). Spodaj si lahko ogledate program za vse faze.`;
+  }
+  $('zdaj').innerHTML = `<h2>Kaj je zdaj (${d.toLocaleDateString('sl-SI')})</h2><p>${t}</p>
+    <p><strong>V vinogradu ta mesec:</strong> ${OPRAVILA[d.getMonth()][0]}</p>`;
+}
+
+prikaziZdaj(); prikaziOpravila(); prikaziProgram(); napolniZadnjo(); prikaziSeznam(); nastaviVodo(); prikaziDnevnik(); izracun();
 
 /* ===== VRT: rastlinjak in visoka greda ===== */
 /* Na mesec: notri = setev sadik v hiši (okenska polica), rast = pokrit rastlinjak, greda = visoka greda,
