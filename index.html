@@ -30,7 +30,7 @@
   h2 { margin: 0 0 1rem; font-size: 1.35rem; font-weight: 800; }
   h3 { margin: 1.4rem 0 .6rem; font-size: 1.1rem; font-weight: 800; }
   label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .3rem; }
-  select, input[type=number] {
+  select, input[type=number], input[type=date] {
     width: 100%; font: inherit; padding: .65rem .7rem; background: #fff;
     border: 2px solid var(--crta); border-radius: 6px; color: inherit;
   }
@@ -451,6 +451,7 @@
       <li><span style="background:var(--galica)"></span>tudi primerno</li>
       <li><span style="background:var(--grozd)"></span>ista skupina kot zadnjič</li>
     </ul>
+    <div style="max-width:16rem; margin-bottom:1rem"><label for="datumSkr">Datum škropljenja za dnevnik</label><input type="date" id="datumSkr"></div>
     <ul id="seznam"></ul>
     <p class="namig">Kliknite ime snovi za primer sredstva, karenco in število škropljenj (vir: Tehnološka navodila za integrirano pridelavo grozdja 2026, MKGP). Številka v okencu je skupina FRAC: menjavajte skupine, da preprečite odpornost. Druga sredstva poiščite v registru FFS (povezava na dnu strani).</p>
     <details class="napredno">
@@ -748,13 +749,11 @@ const SNOVI = [
   { n: 'Spiroksamin',        f: '5',   b: ['oidij'],         faze: [2,3,4,5],       eko: false, t: 'sistemično' },
   { n: 'Fluksapiroksad',     f: '7',   b: ['oidij'],         faze: [3,4,5,6],       eko: false, t: 'sistemično' },
   { n: 'Prokinazid',         f: '13',  b: ['oidij'],         faze: [2,3,4,5],       eko: false, t: 'kontaktno' },
-  { n: 'Meptildinokap',      f: '29',  b: ['oidij'],         faze: [2,3,4,5,6],     eko: false, t: 'kontaktno' },
   { n: 'Metrafenon',         f: '50',  b: ['oidij'],         faze: [3,4,5,6],       eko: false, t: 'kontaktno' },
   { n: 'Piriofenon',         f: '50',  b: ['oidij'],         faze: [3,4,5,6],       eko: false, t: 'kontaktno' },
   { n: 'Ciflufenamid',       f: 'U06', b: ['oidij'],         faze: [3,4,5,6],       eko: false, t: 'kontaktno' },
   { n: 'Kalijev hidrogenkarbonat', f: 'NC', b: ['oidij', 'botr'], faze: [2,3,4,5,6,7], eko: true, t: 'kontaktno' },
   { n: 'Fenheksamid',        f: '17',  b: ['botr'],          faze: [4,6,7],         eko: false, t: 'kontaktno' },
-  { n: 'Fenpirazamin',       f: '17',  b: ['botr'],          faze: [4,6,7],         eko: false, t: 'kontaktno' },
   { n: 'Ciprodinil + fludioksonil', f: '9+12', b: ['botr'],  faze: [4,6,7],         eko: false, t: 'sistemično + kontaktno' },
   { n: 'Pirimetanil',        f: '9',   b: ['botr'],          faze: [4,6,7],         eko: false, t: 'sistemično' },
   { n: 'Boskalid',           f: '7',   b: ['botr'],          faze: [4,6],           eko: false, t: 'sistemično' },
@@ -790,13 +789,11 @@ const FFS = {
   'Spiroksamin': ['Prosper CS 300', '35 dni', 'največ 2-krat', 'Samo za vinsko grozdje.'],
   'Fluksapiroksad': ['Sercadis', '35 dni', 'največ 3-krat'],
   'Prokinazid': ['Talendo', '28 dni', 'največ 4-krat'],
-  'Meptildinokap': ['Karathane gold 350 EC', '21 dni', 'največ 4-krat', 'Poraba zalog je bila dovoljena le do 30. 9. 2026, zato sredstva ni več dovoljeno uporabljati.'],
   'Metrafenon': ['Vivando', '28 dni', 'največ 3-krat'],
   'Piriofenon': ['Kusabi 300 SC', '28 dni', 'največ 3-krat'],
   'Ciflufenamid': ['Dynali (ciflufenamid + difenokonazol)', '21 dni', 'največ 2-krat', 'Difenokonazol je kandidat za zamenjavo.'],
   'Kalijev hidrogenkarbonat': ['Karbicure', '1 dan', 'največ 8-krat'],
   'Fenheksamid': ['Teldor SC 500', '14 dni', 'največ 2-krat'],
-  'Fenpirazamin': ['Prolectus', '14 dni', '1-krat', 'Poraba zalog je bila dovoljena le do 15. 7. 2026, zato sredstva ni več dovoljeno uporabljati.'],
   'Ciprodinil + fludioksonil': ['Switch 62,5 WG', '21 dni', 'največ 2-krat', 'Obe snovi sta kandidatki za zamenjavo.'],
   'Pirimetanil': ['Scala', '21 dni', '1-krat'],
   'Boskalid': ['Cantus', '28 dni', '1-krat'],
@@ -823,7 +820,6 @@ const DRUGA = {
   'Tetrakonazol': 'Talendo Extra',
   'Spiroksamin': 'Spirox, Luna max, Spirox D',
   'Prokinazid': 'Talendo Extra',
-  'Meptildinokap': 'Karathane gold EC',
   'Kalijev hidrogenkarbonat': 'Vitisan',
   'Fenheksamid': 'Libreto',
   'Pirimetanil': 'Pyrus 400 SC',
@@ -908,7 +904,9 @@ function prikaziSeznam() {
     const g = document.createElement('button');
     g.textContent = 'Zabeleži škropljenje';
     g.onclick = () => {
-      dnevnik.unshift({ d: isoDanes(), faza: f.kratko, b, n: s.n, f: s.f });
+      const d = /^\d{4}-\d{2}-\d{2}$/.test($('datumSkr').value) ? $('datumSkr').value : isoDanes();
+      dnevnik.unshift({ d, faza: f.kratko, b, n: s.n, f: s.f });
+      dnevnik.sort((x, y) => y.d.localeCompare(x.d));   // najnovejše škropljenje prvo
       shrani(); prikaziDnevnik(); napolniZadnjo(); prikaziSeznam();
     };
     li.appendChild(g);
@@ -986,7 +984,7 @@ function naslednje() {
   const danes = lokalno(isoDanes());
   return Object.keys(BOLEZNI).map(b => {
     const z = dnevnik.find(x => x.b === b);
-    if (!z) return '';
+    if (!z || datum(z.d, 30) < danes) return '';   // starejše od 30 dni ni več opomnik
     let kdaj, opomba = '';
     if (b === 'pero') { kdaj = [7, 10]; opomba = 'Če ni dežja, do 12 dni. Po več kot 30 mm dežja prej. Škropljenja končamo okoli sredine avgusta.'; }
     else if (b === 'oidij' && z.n === 'Žveplo') kdaj = [5, 6];
@@ -1000,16 +998,26 @@ function naslednje() {
   }).join('');
 }
 
+/* Karenca primera sredstva iz FFS: vsak »N dni« zamenja z datumom najzgodnejše trgatve. Prazno, ko je karenca že potekla. */
+function trgatev(z) {
+  const k = FFS[z.n];
+  if (!k) return '';
+  let zadnji = 0;
+  const t = k[1].replace(/(\d+) (dni|dan)/g, (_, n) => { zadnji = Math.max(zadnji, +n); return datum(z.d, +n).toLocaleDateString('sl-SI'); });
+  if (datum(z.d, zadnji) < lokalno(isoDanes())) return '';
+  return `<br><span class="opis">Trgatev najprej: <strong>${t}</strong> (karenca za ${k[0].split(' (')[0]}; pri drugem sredstvu glejte etiketo)</span>`;
+}
+
 function prikaziDnevnik() {
   if (!dnevnik.length) {
     $('dnevnik').innerHTML = '<p class="namig">Dnevnik je prazen. Ko poškropite, v koraku 3 pri uporabljeni snovi pritisnite »Zabeleži škropljenje«. Nato se tu pokaže priporočen datum naslednjega škropljenja.</p>';
     return;
   }
   $('dnevnik').innerHTML = `<div class="izid" style="margin:0 0 1rem"><h3 style="margin-top:0">Priporočeno naslednje škropljenje</h3>
-    <ul style="margin:0; padding-left:1.1rem">${naslednje()}</ul>
+    <ul style="margin:0; padding-left:1.1rem">${naslednje() || '<li>V zadnjih 30 dneh ni zabeleženih škropljenj.</li>'}</ul>
     <p class="namig">Okvirno. Upoštevajte obvestila opazovalno-napovedovalne službe in razmik z etikete sredstva.</p></div><ul id="vnosi">` +
     dnevnik.map((z, i) => `<li><div><strong>${z.d.split('-').reverse().join('. ')}</strong> · ${z.faza}<br>
-      ${BOLEZNI[z.b]}: ${z.n} <span class="opis">(FRAC ${z.f})</span></div><button data-i="${i}">Odstrani</button></li>`).join('') + `</ul>`;
+      ${BOLEZNI[z.b]}: ${z.n} <span class="opis">(FRAC ${z.f})</span>${trgatev(z)}</div><button data-i="${i}">Odstrani</button></li>`).join('') + `</ul>`;
 }
 $('dnevnik').addEventListener('click', e => {
   if (e.target.dataset.i === undefined) return;
@@ -1029,7 +1037,7 @@ $('uvozi').onclick = () => $('datoteka').click();
 $('datoteka').onchange = async e => {
   try {
     const vnosi = JSON.parse(await e.target.files[0].text());
-    if (!Array.isArray(vnosi) || !vnosi.every(z => /^\d{4}-\d{2}-\d{2}$/.test(z.d) && BOLEZNI[z.b] && z.n)) throw 0;
+    if (!Array.isArray(vnosi) || !vnosi.every(z => /^\d{4}-\d{2}-\d{2}$/.test(z.d) && BOLEZNI[z.b] && z.n && typeof z.f === 'string')) throw 0;
     if (dnevnik.length && !confirm(`Zamenjam ${dnevnik.length} vnosov v dnevniku z ${vnosi.length} vnosi iz kopije?`)) return;
     dnevnik = vnosi;
     shrani(); prikaziDnevnik(); napolniZadnjo(); prikaziSeznam();
@@ -1064,6 +1072,7 @@ function prikaziZdaj() {
     <p><strong>V vinogradu ta mesec:</strong> ${OPRAVILA[d.getMonth()][0]}</p>`;
 }
 
+$('datumSkr').value = $('datumSkr').max = isoDanes();
 prikaziZdaj(); prikaziOpravila(); prikaziProgram(); napolniZadnjo(); prikaziSeznam(); nastaviVodo(); prikaziDnevnik(); izracun();
 
 /* ===== VRT: rastlinjak in visoka greda ===== */
@@ -1206,6 +1215,7 @@ function zavihek(t) {
 }
 TABI.forEach(b => b.onclick = () => zavihek(b.getAttribute('aria-controls')));
 if (NASLOVI[location.hash.slice(1)]) zavihek(location.hash.slice(1));
+else if ([11, 0, 1].includes(new Date().getMonth())) zavihek('rez');   // pozimi (dec–feb) je čas rezi
 </script>
 </body>
 </html>
