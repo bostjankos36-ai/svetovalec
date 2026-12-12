@@ -1222,7 +1222,15 @@ function prikaziZdaj() {
 $('datumSkr').value = $('datumSkr').max = isoDanes();
 prikaziZdaj(); prikaziOpravila(); prikaziProgram(); napolniZadnjo(); prikaziSeznam(); nastaviVodo(); prikaziDnevnik(); izracun();
 
-/* --- koraki 1–5: razširi in skrči, stanje si zapomni telefon --- */
+/* --- vsak razdelek z naslovom (h2) se razširi in skrči s tapom na naslov; stanje si zapomni telefon --- */
+document.querySelectorAll('main > section').forEach((sec, i) => {
+  const h = [...sec.children].find(e => e.tagName === 'H2');
+  if (!h) return;   // razdelki brez stalnega naslova (npr. domača stran) ostanejo odprti
+  const d = document.createElement('details'), sum = document.createElement('summary');
+  d.className = 'korak'; d.open = true; d.dataset.k = sec.closest('main').id + '-' + i;
+  h.before(d); sum.appendChild(h); d.appendChild(sum);
+  while (d.nextSibling) d.appendChild(d.nextSibling);
+});
 const KORAKI = document.querySelectorAll('details.korak');
 try { (JSON.parse(localStorage.getItem('koraki-zaprti')) || []).forEach(k => document.querySelector(`details.korak[data-k="${k}"]`)?.removeAttribute('open')); } catch (e) {}
 const korakiShrani = () => { try { localStorage.setItem('koraki-zaprti', JSON.stringify([...KORAKI].filter(d => !d.open).map(d => d.dataset.k))); } catch (e) {} };
