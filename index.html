@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Škropilni svetovalec za vinsko trto</title>
+<title>Svetovalec za vinograd, sadovnjak in vrt</title>
 <style>
   :root {
     --galica: #1b7a8c;   /* modra galica */
@@ -119,6 +119,12 @@
   .slika { margin: 0; background: #fff; border-radius: 6px; padding: .6rem; }
   .slika svg { width: 100%; height: auto; display: block; font-family: inherit; }
   .slika figcaption { font-size: .9rem; font-weight: 700; margin-top: .3rem; }
+  .glavni { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .5rem; margin-top: 1rem; max-width: 44rem; }
+  .glavni button { background: rgba(255,255,255,.15); color: #fff; border-color: #fff; font-size: 1.05rem; font-weight: 800; padding: .65rem .3rem; }
+  .glavni button[aria-pressed=true] { background: #fff; color: var(--galica); }
+  .glavni + .zavihki { margin-top: .7rem; padding-top: .7rem; border-top: 1px solid rgba(255,255,255,.4); }
+  .zavihki button[hidden], .zavihki[hidden] { display: none; }
+  .kol-skupina h3 a { font-size: .85rem; font-weight: 600; margin-left: .4rem; color: var(--galica); }
   .zavihki button { background: transparent; color: #fff; border-color: #fff; font-size: 1rem; padding: .5rem .6rem; }
   .zavihki button[aria-selected=true] { background: #fff; color: var(--galica); }
   .meseci { display: flex; gap: .35rem; overflow-x: auto; padding-bottom: .4rem; margin: 1rem 0 0; }
@@ -147,12 +153,19 @@
 <header>
   <h1 id="naslov">Škropilni svetovalec za vinsko trto</h1>
   <p id="podnaslov">Pet korakov: faza trte, kaj škropiti, katero sredstvo, koliko in zapis v dnevnik.</p>
+  <nav class="glavni" id="glavni" aria-label="Glavni meni">
+    <button data-g="mesec" aria-pressed="true">Ta mesec</button>
+    <button data-g="trta" aria-pressed="false">Vinska trta</button>
+    <button data-g="sad" aria-pressed="false">Sadovnjak</button>
+    <button data-g="vrt" aria-pressed="false">Vrt</button>
+  </nav>
   <div class="zavihki" role="tablist">
-    <button role="tab" id="tabTrta" aria-controls="trta" aria-selected="true">Škropljenje</button>
-    <button role="tab" id="tabVrt" aria-controls="vrt" aria-selected="false">Vrt</button>
-    <button role="tab" id="tabRez" aria-controls="rez" aria-selected="false">Rez trte</button>
-    <button role="tab" id="tabObnova" aria-controls="obnova" aria-selected="false">Obnova trsov</button>
-    <button role="tab" id="tabKoledar" aria-controls="sezona" aria-selected="false">Koledar opravil</button>
+    <button role="tab" data-g="trta" aria-controls="trta" aria-selected="true">Škropljenje</button>
+    <button role="tab" data-g="trta" aria-controls="rez" aria-selected="false">Rez trte</button>
+    <button role="tab" data-g="trta" aria-controls="obnova" aria-selected="false">Obnova trsov</button>
+    <button role="tab" data-g="sad" aria-controls="sadovnjak" aria-selected="false">Sadovnjak</button>
+    <button role="tab" data-g="vrt" aria-controls="vrt" aria-selected="false">Vrt</button>
+    <button role="tab" data-g="mesec" aria-controls="sezona" aria-selected="false">Koledar opravil</button>
   </div>
 </header>
 
@@ -670,6 +683,15 @@
   </section>
 </main>
 
+<main id="sadovnjak" role="tabpanel" hidden>
+  <section>
+    <h2>Kaj delati ta mesec</h2>
+    <div class="meseci" id="sadMeseci"></div>
+    <div class="izid" id="sadMesec"></div>
+    <p class="namig">Okvirno za pečkarje (jablane, hruške) in koščičarje (češnje, marelice, slive, breskve) v nižinah severovzhodne Slovenije. Pri varstvu s sredstvi upoštevajte etiketo in obvestila opazovalno-napovedovalne službe.</p>
+  </section>
+</main>
+
 <main id="sezona" role="tabpanel" hidden>
   <section>
     <h2>Opravila v mesecu</h2>
@@ -1101,7 +1123,7 @@ function prikaziZdaj() {
   }
   $('zdaj').innerHTML = `<h2>Kaj je zdaj (${d.toLocaleDateString('sl-SI')})</h2><p>${t}</p>
     <p><strong>V vinogradu ta mesec:</strong> ${OPRAVILA[d.getMonth()][0]}</p>
-    <p><a href="#sezona">Vsa opravila meseca s kljukicami (koledar) →</a></p>`;
+    <p><a href="#sezona">Vsa opravila tega meseca s kljukicami (Ta mesec) →</a></p>`;
 }
 
 $('datumSkr').value = $('datumSkr').max = isoDanes();
@@ -1242,6 +1264,7 @@ const SADOVNJAK = [
   'Sajenje sadik. Pobelite debla z apnom proti pokanju lubja. Debla mladih dreves zaščitite pred zajci.',
   'Mirovanje. Preglejte shranjene plodove in odstranite gnile. Načrtujte rez.'
 ];
+const KOL_VEC = { vin: 'trta', sad: 'sadovnjak', rast: 'vrt', greda: 'vrt', notri: 'vrt', zel: 'vrt' };
 const KOL_IME = { vin: 'Vinograd', sad: 'Sadovnjak', rast: 'Rastlinjak', greda: 'Visoka greda', notri: 'Sadike v hiši', zel: 'Zelišča' };
 const VRT_STOLPCI = ['Sejemo', 'Sadimo', 'Pobiramo', 'Opravila'];
 const KOL_KLJUC = 'koledar-opravil';
@@ -1291,7 +1314,7 @@ function prikaziKoledar() {
   kol.izbor.forEach(k => {
     const o = kolOpravila(k, m);
     if (!o.length) return;
-    html += `<div class="kol-skupina"><h3>${KOL_IME[k]}</h3><ul>` + o.map(([n, t], i) => {
+    html += `<div class="kol-skupina"><h3>${KOL_IME[k]}<a href="#${KOL_VEC[k]}">več →</a></h3><ul>` + o.map(([n, t], i) => {
       const id = `${leto}-${m}-${k}-${i}`, ok = !!kol.kljukice[id];
       vse++; narejeno += ok;
       return `<li><label><input type="checkbox" data-id="${id}"${ok ? ' checked' : ''}><span>${n ? `<b>${n}</b>` : ''}${t}</span></label></li>`;
@@ -1302,16 +1325,46 @@ function prikaziKoledar() {
 }
 prikaziKoledar();
 
-/* --- zavihka --- */
+/* --- sadovnjak: opravila po mesecih --- */
+let sadMesec = new Date().getMonth();
+MESEC.forEach((m, i) => {
+  const b = document.createElement('button');
+  b.textContent = m.slice(0, 3);
+  b.dataset.m = i;
+  $('sadMeseci').appendChild(b);
+});
+$('sadMeseci').addEventListener('click', e => {
+  if (e.target.dataset.m === undefined) return;
+  sadMesec = +e.target.dataset.m;
+  prikaziSad();
+});
+function prikaziSad() {
+  $('sadMeseci').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === sadMesec));
+  $('sadMesec').innerHTML = `<h3 style="margin-top:0">${MESEC[sadMesec]}${sadMesec === new Date().getMonth() ? ' (ta mesec)' : ''}</h3><p style="margin:0">${SADOVNJAK[sadMesec]}</p>`;
+}
+prikaziSad();
+
+/* --- glavni meni (vinska trta, sadovnjak, vrt) in zavihki --- */
 const NASLOVI = {
   trta: ['Škropilni svetovalec za vinsko trto', $('podnaslov').textContent],
   vrt: ['Svetovalec za vrt', 'Setev, sajenje, pobiranje in opravila po mesecih za pokrit rastlinjak in visoko gredo.'],
   rez: ['Zimska rez trte', 'Rez po Guyotu korak za korakom, s skicami.'],
-  sezona: ['Sezonski koledar opravil', 'Vinograd, sadovnjak, rastlinjak in visoka greda: vsa opravila meseca na enem seznamu, z odkljukanjem.'],
+  sadovnjak: ['Svetovalec za sadovnjak', 'Rez, sajenje, redčenje in obiranje sadnega drevja po mesecih.'],
+  sezona: ['Svetovalec za vinograd, sadovnjak in vrt', 'Vsa opravila tega meseca na enem seznamu. Odkljukajte, kar ste naredili.'],
   obnova: ['Pomlajevanje in nadomeščanje trsov', 'Študija: kdaj trs pomladimo, kdaj ga zamenjamo in kako nadomestimo trse po zlati trsni rumenici.']
 };
-const TABI = document.querySelectorAll('[role=tab]');
+const TABI = document.querySelectorAll('[role=tab]'), GLAVNI = document.querySelectorAll('#glavni button');
+let skupina = 'trta';
+function meni(g) {
+  skupina = g;
+  GLAVNI.forEach(b => b.setAttribute('aria-pressed', b.dataset.g === g));
+  TABI.forEach(b => b.hidden = b.dataset.g !== g);
+  document.querySelector('.zavihki').hidden = [...TABI].filter(b => !b.hidden).length < 2;   // podmeni samo, če ima več zavihkov
+}
+GLAVNI.forEach(b => b.onclick = () => { meni(b.dataset.g); zavihek(document.querySelector(`[role=tab][data-g="${b.dataset.g}"]`).getAttribute('aria-controls')); });
 function zavihek(t) {
+  const g = document.querySelector(`[role=tab][aria-controls="${t}"]`).dataset.g;
+  if (g !== skupina) meni(g);
   TABI.forEach(b => {
     const x = b.getAttribute('aria-controls');
     $(x).hidden = x !== t;
@@ -1320,12 +1373,11 @@ function zavihek(t) {
   $('nogaTrta').hidden = t !== 'trta';
   [$('naslov').textContent, $('podnaslov').textContent] = NASLOVI[t];
   document.title = NASLOVI[t][0];
-  history.replaceState(null, '', t === 'trta' ? location.pathname + location.search : '#' + t);
+  history.replaceState(null, '', t === 'sezona' ? location.pathname + location.search : '#' + t);
 }
 TABI.forEach(b => b.onclick = () => zavihek(b.getAttribute('aria-controls')));
 onhashchange = () => NASLOVI[location.hash.slice(1)] && zavihek(location.hash.slice(1));
-if (NASLOVI[location.hash.slice(1)]) zavihek(location.hash.slice(1));
-else if ([11, 0, 1].includes(new Date().getMonth())) zavihek('rez');   // pozimi (dec–feb) je čas rezi
+zavihek(NASLOVI[location.hash.slice(1)] ? location.hash.slice(1) : 'sezona');   // brez oznake: začetna stran »Ta mesec«
 </script>
 </body>
 </html>
