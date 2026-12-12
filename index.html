@@ -102,7 +102,6 @@
   footer { padding-top: 1.2rem; padding-bottom: 2.5rem; font-size: .9rem; }
   footer strong { color: var(--grozd); }
   /* zavihka trta / vrt */
-  .zavihki { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .5rem; margin-top: 1rem; max-width: 44rem; }
   /* za začetnike: kaj je zdaj, legenda barv, napredne nastavitve */
   .zdaj { background: #fff; border: 2px solid var(--list); border-radius: 6px; padding: .9rem 1rem; margin: 0 0 1.4rem; }
   .zdaj h2 { font-size: 1.15rem; margin-bottom: .4rem; color: var(--list); }
@@ -119,14 +118,37 @@
   .slika { margin: 0; background: #fff; border-radius: 6px; padding: .6rem; }
   .slika svg { width: 100%; height: auto; display: block; font-family: inherit; }
   .slika figcaption { font-size: .9rem; font-weight: 700; margin-top: .3rem; }
-  .glavni { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .5rem; margin-top: 1rem; max-width: 44rem; }
-  .glavni button { background: rgba(255,255,255,.15); color: #fff; border-color: #fff; font-size: 1.05rem; font-weight: 800; padding: .65rem .3rem; }
-  .glavni button[aria-pressed=true] { background: #fff; color: var(--galica); }
-  .glavni + .zavihki { margin-top: .7rem; padding-top: .7rem; border-top: 1px solid rgba(255,255,255,.4); }
-  .zavihki button[hidden], .zavihki[hidden] { display: none; }
+  /* meni: ikone, klik na glavni meni odpre podmeni */
+  header { position: relative; }
+  header h1 { padding-right: 3rem; }
+  .ik svg { width: 100%; height: 100%; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .domov-g { position: absolute; top: 1rem; right: max(1.25rem, calc((100vw - 52rem) / 2)); width: 2.6rem; height: 2.6rem; padding: .45rem; background: rgba(255,255,255,.15); color: #fff; border-color: #fff; }
+  .glavni { display: grid; grid-template-columns: repeat(4, 1fr); gap: .45rem; margin-top: 1rem; max-width: 44rem; }
+  .glavni button { display: flex; flex-direction: column; align-items: center; gap: .25rem; background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.7); font-size: .9rem; font-weight: 800; padding: .55rem .2rem .45rem; }
+  .glavni .ik { width: 2rem; height: 2rem; }
+  .glavni button.aktiven { background: #fff; color: var(--galica); border-color: #fff; }
+  .glavni button[aria-expanded=true] { box-shadow: 0 0 0 3px var(--grozd); }
+  .zavihki { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .4rem; margin-top: .6rem; max-width: 44rem; background: #fff; border-radius: 8px; padding: .5rem; }
+  .zavihki button { display: grid; grid-template-columns: 2.4rem 1fr; gap: .7rem; align-items: center; text-align: left; border: 0; border-left: 4px solid transparent; border-radius: 6px; padding: .55rem .6rem; color: var(--zemlja); font-weight: 400; }
+  .zavihki button:hover { background: var(--apno); }
+  .zavihki button[aria-selected=true] { border-left-color: var(--list); background: #e1ecd3; }
+  .zavihki .ik { width: 2.4rem; height: 2.4rem; padding: .45rem; border-radius: 50%; background: var(--galica-t); color: var(--galica); }
+  .zavihki b { display: block; font-size: 1rem; }
+  .zavihki small { display: block; font-size: .82rem; color: #55605c; line-height: 1.3; }
+  /* domača stran in povezane strani */
+  .ploscice { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .ploscica { background: #fff; border-radius: 8px; border-top: 6px solid var(--b); padding: .9rem 1rem 1rem; }
+  .ploscica > button { display: flex; gap: .7rem; align-items: center; width: 100%; padding: 0; border: 0; background: none; color: var(--zemlja); font-size: 1.25rem; font-weight: 800; text-align: left; }
+  .ploscica > button .ik { width: 2.8rem; height: 2.8rem; padding: .5rem; border-radius: 50%; background: var(--b); color: #fff; }
+  .ploscica p { margin: .6rem 0; font-size: .95rem; }
+  .ploscica .stevec { font-size: 2rem; font-weight: 800; color: var(--b); line-height: 1; }
+  .cipi { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+  .cipi button { display: inline-flex; gap: .35rem; align-items: center; font-size: .85rem; padding: .35rem .6rem; }
+  .cipi .ik { width: 1.1rem; height: 1.1rem; }
+  .sorodne { padding: 1.2rem 0 .4rem; }
+  .sorodne h2 { font-size: 1rem; margin-bottom: .6rem; }
+  .zavihki[hidden] { display: none; }
   .kol-skupina h3 a { font-size: .85rem; font-weight: 600; margin-left: .4rem; color: var(--galica); }
-  .zavihki button { background: transparent; color: #fff; border-color: #fff; font-size: 1rem; padding: .5rem .6rem; }
-  .zavihki button[aria-selected=true] { background: #fff; color: var(--galica); }
   .meseci { display: flex; gap: .35rem; overflow-x: auto; padding-bottom: .4rem; margin: 1rem 0 0; }
   .meseci button { flex: 0 0 auto; padding: .45rem .6rem; }
   .meseci button[aria-pressed=true] { background: var(--galica); color: #fff; }
@@ -179,33 +201,11 @@
 <body>
 
 <header>
+  <button class="domov-g" id="domovGumb" aria-label="Domov"></button>
   <h1 id="naslov">Škropilni svetovalec za vinsko trto</h1>
   <p id="podnaslov">Pet korakov: faza trte, kaj škropiti, katero sredstvo, koliko in zapis v dnevnik.</p>
-  <nav class="glavni" id="glavni" aria-label="Glavni meni">
-    <button data-g="vin" aria-pressed="true">Vinograd</button>
-    <button data-g="sad" aria-pressed="false">Sadovnjak</button>
-    <button data-g="vrt" aria-pressed="false">Vrt</button>
-    <button data-g="njiva" aria-pressed="false">Njiva</button>
-  </nav>
-  <div class="zavihki" role="tablist">
-    <button role="tab" data-g="vin" data-t="vin-kol" data-p="vin" aria-controls="sezona">Koledar opravil</button>
-    <button role="tab" data-g="vin" data-t="trta" aria-controls="trta">Škropilni svetovalec</button>
-    <button role="tab" data-g="vin" data-t="vin-gnoj" data-p="vin" aria-controls="gnoj">Gnojenje</button>
-    <button role="tab" data-g="vin" data-t="rez" aria-controls="rez">Rez trte</button>
-    <button role="tab" data-g="vin" data-t="obnova" aria-controls="obnova">Prenova vinograda</button>
-    <button role="tab" data-g="sad" data-t="sad-kol" data-p="sad" aria-controls="sezona">Koledar opravil</button>
-    <button role="tab" data-g="sad" data-t="sad-bol" data-p="sad" aria-controls="bolezni">Škropljenje in bolezni</button>
-    <button role="tab" data-g="sad" data-t="sad-gnoj" data-p="sad" aria-controls="gnoj">Gnojenje</button>
-    <button role="tab" data-g="sad" data-t="sad-baza" data-p="sad" aria-controls="baza">Sadne vrste</button>
-    <button role="tab" data-g="vrt" data-t="vrt-kol" data-p="vrt" aria-controls="sezona">Koledar opravil</button>
-    <button role="tab" data-g="vrt" data-t="vrt-bol" data-p="vrt" aria-controls="bolezni">Škropljenje in bolezni</button>
-    <button role="tab" data-g="vrt" data-t="vrt-gnoj" data-p="vrt" aria-controls="gnoj">Gnojenje</button>
-    <button role="tab" data-g="vrt" data-t="vrt" aria-controls="vrt">Vrtnine</button>
-    <button role="tab" data-g="njiva" data-t="njiva-kol" data-p="njiva" aria-controls="sezona">Koledar opravil</button>
-    <button role="tab" data-g="njiva" data-t="njiva-bol" data-p="njiva" aria-controls="bolezni">Škropljenje in bolezni</button>
-    <button role="tab" data-g="njiva" data-t="njiva-gnoj" data-p="njiva" aria-controls="gnoj">Gnojenje</button>
-    <button role="tab" data-g="njiva" data-t="njiva-baza" data-p="njiva" aria-controls="baza">Poljščine</button>
-  </div>
+  <nav class="glavni" id="glavni" aria-label="Glavni meni"></nav>
+  <div class="zavihki" id="podmeni" role="tablist" hidden></div>
 </header>
 
 <main id="vrt" role="tabpanel" hidden>
@@ -475,7 +475,7 @@
   </section>
 </main>
 
-<main id="trta" role="tabpanel">
+<main id="trta" role="tabpanel" hidden>
   <section>
     <div class="zdaj" id="zdaj"></div>
     <h2>1. Izberite fazo trte</h2>
@@ -734,6 +734,12 @@
   </section>
 </main>
 
+<main id="domov" role="tabpanel" hidden>
+  <section>
+    <div class="ploscice" id="ploscice"></div>
+  </section>
+</main>
+
 <main id="baza" role="tabpanel" hidden>
   <section>
     <label for="bazaIzbor" id="bazaLabel">Izberite</label>
@@ -779,6 +785,7 @@
 </main>
 
 <footer>
+  <nav class="sorodne" id="sorodne" aria-label="Povezane strani"></nav>
   <p id="nogaTrta"><strong>Podatki so okvirni in služijo kot primer.</strong> Registracije sredstev se spreminjajo. Pred uporabo preverite register FFS in upoštevajte etiketo sredstva: odmerek, karenco, največje število škropljenj in dovoljene razvojne faze. Roke škropljenj uskladite z obvestili opazovalno-napovedovalne službe.</p>
   <p>Zadnja posodobitev strani: december 2026.</p>
 </footer>
@@ -1575,34 +1582,111 @@ const NASLOVI = {
 };
 /* stare povezave */
 const STARE = { sezona: 'vin-kol', 'k-vin': 'vin-kol', 'k-sad': 'sad-kol', sadovnjak: 'sad-kol', 'k-vrt': 'vrt-kol', 'k-njiva': 'njiva-kol' };
-const TABI = document.querySelectorAll('[role=tab]'), GLAVNI = document.querySelectorAll('#glavni button');
-let skupina = '';
-function meni(g) {
-  skupina = g;
-  GLAVNI.forEach(b => b.setAttribute('aria-pressed', b.dataset.g === g));
-  TABI.forEach(b => b.hidden = b.dataset.g !== g);
-  document.querySelector('.zavihki').hidden = [...TABI].filter(b => !b.hidden).length < 2;   // podmeni samo, če ima več zavihkov
+/* ikone (preproste črte, 24 × 24) */
+const IK = {
+  domov: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
+  vin: 'M12 3v3M12 5c2-2 4-2 6-1M8 9.5a2.4 2.4 0 1 0 .01 0M13.5 9.5a2.4 2.4 0 1 0 .01 0M10.8 13.8a2.4 2.4 0 1 0 .01 0M16 13.8a2.4 2.4 0 1 0 .01 0M13.3 18a2.4 2.4 0 1 0 .01 0',
+  sad: 'M12 7c-3-2-8-1-8 5 0 5 4 9 6 9 1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 6-4 6-9 0-6-5-7-8-5zM12 7c0-2 1-4 3-4',
+  vrt: 'M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3 3-6 7-6 0 4-3 6-7 6zM6 21h12',
+  njiva: 'M12 21V4M12 8c-3 0-4-2-4-4 3 0 4 2 4 4zM12 8c3 0 4-2 4-4-3 0-4 2-4 4zM12 13c-3 0-4-2-4-4 3 0 4 2 4 4zM12 13c3 0 4-2 4-4-3 0-4 2-4 4zM12 18c-3 0-4-2-4-4 3 0 4 2 4 4zM12 18c3 0 4-2 4-4-3 0-4 2-4 4z',
+  kol: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M8 13h2M12 13h2M16 13h1M8 16h2M12 16h2',
+  skr: 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11zM9.5 14.5a2.5 2.5 0 0 0 2.5 2.5',
+  bol: 'M9 9a3 3 0 1 1 6 0v6a3 3 0 1 1-6 0zM9 11H5M9 15H5M15 11h4M15 15h4M10 6 8 3M14 6l2-3',
+  gnoj: 'M6 8h12l-1 12H7zM8 8V6a4 4 0 0 1 8 0v2M10 13c0 2 1 3 2 4 1-1 2-2 2-4-1-1-3-1-4 0z',
+  rez: 'M6 6m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M6 18m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M8 8l12 10M8 16 20 6',
+  obnova: 'M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5',
+  baza: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01'
+};
+const ikona = k => `<span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${IK[k]}"/></svg></span>`;
+
+/* glavni meniji in podstrani: [ključ, glavni meni, ikona, ime v podmeniju, kratek opis, plošča, področje] */
+const MENIJI = { vin: ['Vinograd', '#5a2444'], sad: ['Sadovnjak', '#b5452b'], vrt: ['Vrt', '#5e7f2e'], njiva: ['Njiva', '#a07a1c'] };
+const STRANI = [
+  ['vin-kol', 'vin', 'kol', 'Koledar opravil', 'Delo in gnojenje po mesecih, s kljukicami', 'sezona', 'vin'],
+  ['trta', 'vin', 'skr', 'Škropilni svetovalec', 'Faza trte, sredstva, odmerki, dnevnik, koledar bolezni', 'trta'],
+  ['vin-gnoj', 'vin', 'gnoj', 'Gnojenje', 'Kdaj in koliko gnojil za vašo površino', 'gnoj', 'vin'],
+  ['rez', 'vin', 'rez', 'Rez trte', 'Zimska rez po Guyotu s skicami', 'rez'],
+  ['obnova', 'vin', 'obnova', 'Prenova vinograda', 'Pomlajevanje in nadomeščanje trsov', 'obnova'],
+  ['sad-kol', 'sad', 'kol', 'Koledar opravil', 'Delo, sajenje, obiranje, varstvo, gnojenje', 'sezona', 'sad'],
+  ['sad-bol', 'sad', 'bol', 'Škropljenje in bolezni', 'Kdaj je nevarnost največja in kaj narediti', 'bolezni', 'sad'],
+  ['sad-gnoj', 'sad', 'gnoj', 'Gnojenje', 'Kdaj in kako gnojiti sadno drevje', 'gnoj', 'sad'],
+  ['sad-baza', 'sad', 'baza', 'Sadne vrste', 'Sajenje, obiranje, razdalje, nasveti', 'baza', 'sad'],
+  ['vrt-kol', 'vrt', 'kol', 'Koledar opravil', 'Setev, sajenje, pobiranje, varstvo, gnojenje', 'sezona', 'vrt'],
+  ['vrt-bol', 'vrt', 'bol', 'Škropljenje in bolezni', 'Kdaj je nevarnost največja in kaj narediti', 'bolezni', 'vrt'],
+  ['vrt-gnoj', 'vrt', 'gnoj', 'Gnojenje', 'Kompost, porabniki hranil, kolobar', 'gnoj', 'vrt'],
+  ['vrt', 'vrt', 'baza', 'Vrtnine in zelišča', 'Setev, sajenje in razdalje', 'vrt'],
+  ['njiva-kol', 'njiva', 'kol', 'Koledar opravil', 'Delo, setev, spravilo, varstvo, gnojenje', 'sezona', 'njiva'],
+  ['njiva-bol', 'njiva', 'bol', 'Škropljenje in bolezni', 'Kdaj je nevarnost največja in kaj narediti', 'bolezni', 'njiva'],
+  ['njiva-gnoj', 'njiva', 'gnoj', 'Gnojenje', 'Hlevski gnoj, dušik, kolobar', 'gnoj', 'njiva'],
+  ['njiva-baza', 'njiva', 'baza', 'Poljščine', 'Setev, spravilo, razdalje, nasveti', 'baza', 'njiva']
+];
+NASLOVI.domov = ['Svetovalec za vinograd, sadovnjak, vrt in njivo', 'Kaj je na vrsti ta mesec. Tapnite meni za podrobnosti.'];
+const STRAN = Object.fromEntries(STRANI.map(r => [r[0], r]));
+const gumbStrani = (t, cel) => { const [, , ik, ime, opis] = STRAN[t];
+  return `<button data-t="${t}"${cel ? ' role="tab"' : ''}>${ikona(ik)}${cel ? `<span><b>${ime}</b><small>${opis}</small></span>` : ime}</button>`; };
+
+$('domovGumb').innerHTML = ikona('domov');
+$('domovGumb').onclick = () => zavihek('domov');
+$('glavni').innerHTML = Object.entries(MENIJI).map(([g, [ime]]) => `<button data-g="${g}" aria-expanded="false" aria-controls="podmeni">${ikona(g)}<b>${ime}</b></button>`).join('');
+let odprt = '';
+function podmeni(g) {   // odpre podmeni glavnega menija g ali ga zapre ('')
+  odprt = g;
+  $('glavni').querySelectorAll('button').forEach(b => b.setAttribute('aria-expanded', b.dataset.g === g));
+  $('podmeni').hidden = !g;
+  if (g) $('podmeni').innerHTML = STRANI.filter(r => r[1] === g).map(r => gumbStrani(r[0], true)).join('');
+  $('podmeni').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === trenutna));
 }
-GLAVNI.forEach(b => b.onclick = () => { meni(b.dataset.g); zavihek(document.querySelector(`[role=tab][data-g="${b.dataset.g}"]`).dataset.t); });
+$('glavni').onclick = e => { const b = e.target.closest('button'); if (b) podmeni(odprt === b.dataset.g ? '' : b.dataset.g); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && odprt) podmeni(''); });
+/* vsak gumb z data-t (podmeni, domača stran, povezane strani) odpre to stran */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-t]');
+  if (b) { zavihek(b.dataset.t); if (!b.closest('header')) scrollTo(0, 0); }
+});
+
+/* domača stran: ploščica za vsak glavni meni */
+function prikaziDomov() {
+  const m = new Date().getMonth();
+  $('ploscice').innerHTML = Object.entries(MENIJI).map(([g, [ime, barva]]) => {
+    const n = (g === 'vrt' ? [...KOL_VRT, 'vrtvar'] : [g]).reduce((v, k) => v + kolOpravila(k, m).length, 0);
+    let t;
+    if (g === 'vin') {
+      const x = m + (new Date().getDate() - 1) / 31, f = FAZE_K.find(f => x >= f.a && x < f.b);
+      t = f ? `Faza trte: <strong>${f.ime}</strong>.` : 'Trta miruje, škropljenje ni potrebno.';
+    } else {
+      const nev = BOL[g].filter(b => b[2][m] > 0).map(b => b[0]);
+      t = nev.length ? `Pazite na: <strong>${nev.slice(0, 3).join(', ')}</strong>${nev.length > 3 ? ' …' : ''}.` : 'Ni večje nevarnosti bolezni in škodljivcev.';
+    }
+    return `<article class="ploscica" style="--b:${barva}"><button data-t="${g}-kol">${ikona(g)}${ime}</button>
+      <p><span class="stevec">${n}</span> ${['opravil', 'opravilo', 'opravili', 'opravila', 'opravila'][n % 100] || 'opravil'} v mesecu ${MESEC[m]}</p><p>${t}</p>
+      <ul class="cipi">${STRANI.filter(r => r[1] === g).map(r => `<li>${gumbStrani(r[0])}</li>`).join('')}</ul></article>`;
+  }).join('');
+}
+
+let trenutna = '';
 function zavihek(t) {
   t = STARE[t] || t;
-  const tab = document.querySelector(`[role=tab][data-t="${t}"]`), plosca = tab.getAttribute('aria-controls');
-  if (tab.dataset.g !== skupina) meni(tab.dataset.g);
-  document.querySelectorAll('[role=tabpanel]').forEach(p => p.hidden = p.id !== plosca);
-  TABI.forEach(b => b.setAttribute('aria-selected', b === tab));
-  if (plosca === 'sezona') { kolPodrocje = tab.dataset.p; prikaziKoledar(); }
-  if (plosca === 'bolezni') prikaziBolezni(tab.dataset.p);
-  if (plosca === 'gnoj') prikaziGnoj(tab.dataset.p);
-  if (plosca === 'baza') prikaziBazo(tab.dataset.p);
+  if (t !== 'domov' && !STRAN[t]) t = 'domov';
+  trenutna = t;
+  const [, g, , , , plosca, p] = STRAN[t] || ['domov', '', '', '', '', 'domov'];
+  document.querySelectorAll('[role=tabpanel]').forEach(x => x.hidden = x.id !== plosca);
+  $('glavni').querySelectorAll('button').forEach(b => b.classList.toggle('aktiven', b.dataset.g === g));
+  podmeni('');
+  if (plosca === 'sezona') { kolPodrocje = p; prikaziKoledar(); }
+  if (plosca === 'bolezni') prikaziBolezni(p);
+  if (plosca === 'gnoj') prikaziGnoj(p);
+  if (plosca === 'baza') prikaziBazo(p);
+  if (plosca === 'domov') prikaziDomov();
+  /* povezane strani: ostale strani istega menija in domov */
+  $('sorodne').innerHTML = g ? `<h2>Še v meniju ${MENIJI[g][0]}</h2><ul class="cipi">${STRANI.filter(r => r[1] === g && r[0] !== t).map(r => `<li>${gumbStrani(r[0])}</li>`).join('')}<li><button data-t="domov">${ikona('domov')}Domov</button></li></ul>` : '';
   $('nogaTrta').hidden = t !== 'trta';
   [$('naslov').textContent, $('podnaslov').textContent] = NASLOVI[t];
   document.title = NASLOVI[t][0];
-  history.replaceState(null, '', t === 'vin-kol' ? location.pathname + location.search : '#' + t);
+  history.replaceState(null, '', t === 'domov' ? location.pathname + location.search : '#' + t);
 }
-TABI.forEach(b => b.onclick = () => zavihek(b.dataset.t));
-const oznaka = () => { const h = location.hash.slice(1); return NASLOVI[STARE[h] || h] ? h : 'vin-kol'; };
+const oznaka = () => location.hash.slice(1) || 'domov';
 onhashchange = () => zavihek(oznaka());
-zavihek(oznaka());   // brez oznake: koledar opravil v vinogradu
+zavihek(oznaka());   // brez oznake: domača stran
 </script>
 </body>
 </html>
