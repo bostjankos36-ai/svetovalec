@@ -183,6 +183,8 @@
   .graf .glava span { background: none; border: 0; cursor: pointer; font-weight: 700; color: var(--zemlja); }
   .graf .trak .izbran { outline: 2px solid var(--zemlja); outline-offset: 0; }
   .graf .g { background: #c9b27a; border-color: #c9b27a; color: var(--zemlja); }
+  #rastGraf g.izbrana text { font-weight: 800; fill: var(--galica); }
+  #rastGraf g.izbrana rect:first-child { fill: var(--galica-t); fill-opacity: 1; }
   .gnoj-m { padding: .7rem 0; border-top: 1px solid var(--crta); }
   .gnoj-m:first-child { border-top: 0; }
   /* koraki škropilnega svetovalca: razširi in skrči */
@@ -223,6 +225,13 @@
     <select id="vrtRastlina"></select>
     <div class="izid karta" id="vrtKarta"></div>
     <p class="namig">Razdalja: prva številka je razmik v vrsti, druga med vrstami. V visoki gredi lahko sadite nekoliko gosteje.</p>
+  </section>
+
+  <section>
+    <h2>Koledar setve, sajenja in pobiranja</h2>
+    <ul class="legenda"><li><span style="background:#a9c48a"></span>setev v hiši</li><li><span style="background:var(--list)"></span>setev ali sajenje zunaj, v rastlinjak</li><li><span style="background:var(--grozd)"></span>pobiranje</li></ul>
+    <div class="graf" id="rastGraf"></div>
+    <p class="namig">Rastline s podobnimi roki so združene. Tapnite skupino za podrobnosti zgoraj, posamezno rastlino izberete v seznamu. Rastlinjak je spomladi in jeseni okoli 3–4 tedne pred prostim.</p>
   </section>
 
   <section>
@@ -1323,9 +1332,72 @@ const RASTLINE = [
 ];
 
 RASTLINE.forEach((r, i) => $('vrtRastlina').add(new Option(r[0], i)));
+/* koledar rastlin: [setev v hiši, setev ali sajenje zunaj ali v rastlinjak, pobiranje] (meseci 0–11), v istem vrstnem redu kot RASTLINE */
+const r = (a, b) => [...Array(b - a + 1).keys()].map(i => a + i);
+const RAST_KOL = [
+  [[1, 2], [3, 4], r(6, 9)], [[1], [4], r(7, 9)], [[1, 2], [4], [7, 8]], [[3], [4], r(5, 8)], [[3], [4], r(5, 8)], [[3], [4], [7, 8]],
+  [[2], r(2, 8), r(3, 10)], [[], [7, 8, 9], [0, 1, 2, 9, 10, 11]], [[], [2, 3, 7, 8, 9], [2, 3, 4, 9, 10]], [[], r(2, 8), r(3, 9)],
+  [[], r(2, 8), r(3, 9)], [[], r(2, 6), r(5, 10)], [[], r(3, 6), r(6, 9)], [[], r(3, 7), r(5, 10)], [[], [4, 5, 6], [6, 7, 8]],
+  [[], [2, 3], [4, 5]], [r(2, 6), r(3, 7), r(4, 9)], [[2, 5], [3, 4, 6], r(6, 10)], [[2], [4, 5, 6], [8, 9, 10, 11, 0, 1]],
+  [[], [2, 3, 8, 9], [5, 6, 7]], [[], [9, 10], [5, 6]], [[3], [4], r(5, 8)], [[], r(2, 7), r(4, 10)], [[], r(2, 6), r(4, 8)],
+  [[], [2, 3, 4, 8], r(2, 9)], [[], [3, 4, 8], r(4, 8)], [[2], [3, 4], r(4, 9)], [[], [4], r(3, 9)]
+];
+/* celica meseca: ena barva ali diagonalno razdeljena, če se v mesecu prekriva več opravil */
+const BARVE_RAST = ['#a9c48a', 'var(--list)', 'var(--grozd)'];
+const rastTrak = k => [...'JFMAMJJASOND'].map((c, m) => {
+  const b = k.map((x, i) => x.includes(m) ? BARVE_RAST[i] : '').filter(Boolean);
+  const bg = !b.length ? '' : b.length === 1 ? b[0] : `linear-gradient(135deg, ${b.map((x, i) => `${x} ${i * 100 / b.length}% ${(i + 1) * 100 / b.length}%`).join(', ')})`;
+  return `<span${bg ? ` style="background:${bg}; border-color:transparent; color:#fff; font-weight:700"` : ''}>${c}</span>`;
+}).join('');
+/* gantogram po skupinah rastlin s podobnimi roki: [ime, kratko o članih, indeksi v RASTLINE]; trakovi so unija članov */
+const RAST_SKUP = [
+  ['Plodovke', 'paradižnik, paprika, jajčevec', [0, 1, 2]],
+  ['Bučnice', 'kumare, bučke, melone', [3, 4, 5]],
+  ['Solatnice', 'solata, rukola, redkvica', [6, 9, 10]],
+  ['Zimske listnate', 'špinača, motovilec', [7, 8]],
+  ['Korenovke', 'korenje, pesa, blitva', [11, 12, 13]],
+  ['Stročnice', 'fižol, grah', [14, 15]],
+  ['Kapusnice', 'zelje, brokoli, cvetača, koleraba', [16, 17]],
+  ['Čebulnice', 'čebula, česen, por', [18, 19, 20]],
+  ['Zelišča enoletna', 'bazilika, koper, peteršilj', [21, 22, 23]],
+  ['Zelišča trajna', 'drobnjak, meta, timijan, rožmarin …', [24, 25, 26, 27]]
+];
+function rastGantogram() {
+  const L = 112, W = 248, mw = W / 12, vr = 24, vrh = 16, zdaj = new Date().getMonth(), H = vrh + RAST_SKUP.length * vr;
+  const odseki = ms => [...ms].sort((a, b) => a - b).reduce((o, m) => {   // zaporedni meseci v en trak
+    const z = o[o.length - 1];
+    if (z && z[1] === m - 1) z[1] = m; else o.push([m, m]);
+    return o;
+  }, []);
+  let g = `<rect x="${L + zdaj * mw}" y="0" width="${mw}" height="${H}" fill="#e1ecd3"/>`;
+  [...'JFMAMJJASOND'].forEach((c, m) => {
+    g += `<text x="${L + m * mw + mw / 2}" y="11" text-anchor="middle" font-size="9" font-weight="700" fill="#2b2a26">${c}</text>`;
+    if (m) g += `<line x1="${L + m * mw}" y1="${vrh - 2}" x2="${L + m * mw}" y2="${H}" stroke="#e3e9e6"/>`;
+  });
+  RAST_SKUP.forEach(([ime, clani, ix], i) => {
+    const y = vrh + i * vr;
+    g += `<g data-i="${ix[0]}" data-s="${i}" style="cursor:pointer"><rect x="0" y="${y}" width="${L + W}" height="${vr}" fill="#f6f8f7" fill-opacity="${i % 2 ? .9 : 0}"/>
+      <text x="0" y="${y + 10.5}" font-size="10.5" font-weight="700" fill="#2b2a26">${ime}</text>
+      <text x="0" y="${y + 20}" font-size="7.5" fill="#55605c">${clani}</text>`;
+    [0, 1, 2].forEach(k => odseki(new Set(ix.flatMap(x => RAST_KOL[x][k]))).forEach(([a, b]) =>
+      g += `<rect x="${L + a * mw + 1.5}" y="${y + 5 + k * 5}" width="${(b - a + 1) * mw - 3}" height="4" rx="2" fill="${['#a9c48a', '#5e7f2e', '#5a2444'][k]}"/>`));
+    g += '</g>';
+  });
+  $('rastGraf').innerHTML = `<svg viewBox="0 0 ${L + W} ${H}" role="img" aria-label="Koledar setve, sajenja in pobiranja po skupinah vrtnin" style="width:100%; height:auto; display:block; font-family:inherit">${g}</svg>`;
+}
+rastGantogram();
+$('rastGraf').addEventListener('click', e => {
+  const v = e.target.closest('[data-i]');
+  if (!v) return;
+  $('vrtRastlina').value = v.dataset.i;
+  prikaziRastlino();
+  $('vrtRastlina').scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
 function prikaziRastlino() {
-  const [ime, setev, sajenje, razdalja, opomba] = RASTLINE[$('vrtRastlina').value];
-  $('vrtKarta').innerHTML = `<h3 style="margin-top:0">${ime}</h3><dl>
+  const i = $('vrtRastlina').value, [ime, setev, sajenje, razdalja, opomba] = RASTLINE[i];
+  $('rastGraf').querySelectorAll('[data-s]').forEach(v => v.classList.toggle('izbrana', RAST_SKUP[v.dataset.s][2].includes(+i)));   // skupina izbrane rastline
+  $('vrtKarta').innerHTML = `<h3 style="margin-top:0">${ime}</h3><div class="trak" style="margin-bottom:.8rem">${rastTrak(RAST_KOL[i])}</div><dl>
     <dt>Setev</dt><dd>${setev}</dd><dt>Sajenje ali presajanje</dt><dd>${sajenje}</dd>
     <dt>Razdalja (cm)</dt><dd>${razdalja}</dd><dt>Nasvet</dt><dd>${opomba}</dd></dl>`;
 }
