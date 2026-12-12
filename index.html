@@ -185,6 +185,14 @@
   .graf .g { background: #c9b27a; border-color: #c9b27a; color: var(--zemlja); }
   .gnoj-m { padding: .7rem 0; border-top: 1px solid var(--crta); }
   .gnoj-m:first-child { border-top: 0; }
+  /* koraki škropilnega svetovalca: razširi in skrči */
+  details.korak { margin: 0; }
+  details.korak > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: 0; color: inherit; }
+  details.korak > summary::-webkit-details-marker { display: none; }
+  details.korak > summary h2 { margin: 0; }
+  details.korak > summary::after { content: "−"; flex: 0 0 2rem; height: 2rem; line-height: 1.8rem; text-align: center; border: 2px solid var(--galica); border-radius: 50%; color: var(--galica); font-weight: 800; font-size: 1.2rem; }
+  details.korak:not([open]) > summary::after { content: "+"; }
+  details.korak[open] > summary { margin-bottom: 1rem; }
   .izbor[hidden], .izbor label[hidden] { display: none; }
   .izbor label { display: flex; gap: .35rem; align-items: center; font-weight: 400; margin: 0; }
   .napredek { font-weight: 700; color: var(--list); margin: .2rem 0 .6rem; }
@@ -478,18 +486,23 @@
 <main id="trta" role="tabpanel" hidden>
   <section>
     <div class="zdaj" id="zdaj"></div>
-    <h2>1. Izberite fazo trte</h2>
+    <details class="korak" open data-k="1">
+    <summary><h2>1. Izberite fazo trte</h2></summary>
     <fieldset class="faze" id="faze"><legend>Kliknite okence, ki ustreza trti v vašem vinogradu</legend></fieldset>
     <p class="namig" id="fazaOpis"></p>
+  </details>
   </section>
 
   <section>
-    <h2>2. Kaj škropiti v tej fazi</h2>
+    <details class="korak" open data-k="2">
+    <summary><h2>2. Kaj škropiti v tej fazi</h2></summary>
     <div class="izid karta" id="program" style="margin-top:0"></div>
+  </details>
   </section>
 
   <section>
-    <h2>3. Izberite sredstvo</h2>
+    <details class="korak" open data-k="3">
+    <summary><h2>3. Izberite sredstvo</h2></summary>
     <div class="mreza">
       <div><label for="bolezen">Bolezen ali škodljivec</label><select id="bolezen"></select></div>
       <div><label for="pridelava">Način pridelave</label>
@@ -521,10 +534,12 @@
         <dt>Odmerek na ha</dt><dd>Količina sredstva za 1 hektar (10 000 m²), zapisana na etiketi.</dd>
       </dl>
     </details>
+  </details>
   </section>
 
   <section>
-    <h2>4. Koliko vode in sredstva</h2>
+    <details class="korak" open data-k="4">
+    <summary><h2>4. Koliko vode in sredstva</h2></summary>
     <p class="namig" style="margin:0 0 1rem">Vpišite podatke in odmerek z etikete sredstva. Rezultat je pod obrazcem.</p>
     <div class="mreza">
       <div><label for="pov">Površina vinograda (ha)</label><input type="number" id="pov" min="0" step="0.01" value="0.5"><p class="namig">1 ha = 10 000 m², npr. 1 000 m² = 0,1 ha</p></div>
@@ -543,10 +558,12 @@
       <p class="namig">Odmerek je lahko izražen tudi na površino listne stene (LWA). Rezultat je v zadnji vrstici izračuna.</p>
     </details>
     <div class="izid" id="izid"></div>
+  </details>
   </section>
 
   <section>
-    <h2>5. Dnevnik škropljenj</h2>
+    <details class="korak" open data-k="5">
+    <summary><h2>5. Dnevnik škropljenj</h2></summary>
     <div id="dnevnik"></div>
     <div class="gumbi">
       <button id="izvozi">Shrani kopijo dnevnika</button>
@@ -554,6 +571,7 @@
       <input type="file" id="datoteka" accept=".json,application/json" hidden>
     </div>
     <p class="namig">Dnevnik je shranjen samo v tem brskalniku. Kopija je datoteka, ki jo lahko shranite ali prenesete na drug telefon.</p>
+  </details>
   </section>
 
   <section>
@@ -1203,6 +1221,12 @@ function prikaziZdaj() {
 
 $('datumSkr').value = $('datumSkr').max = isoDanes();
 prikaziZdaj(); prikaziOpravila(); prikaziProgram(); napolniZadnjo(); prikaziSeznam(); nastaviVodo(); prikaziDnevnik(); izracun();
+
+/* --- koraki 1–5: razširi in skrči, stanje si zapomni telefon --- */
+const KORAKI = document.querySelectorAll('details.korak');
+try { (JSON.parse(localStorage.getItem('koraki-zaprti')) || []).forEach(k => document.querySelector(`details.korak[data-k="${k}"]`)?.removeAttribute('open')); } catch (e) {}
+const korakiShrani = () => { try { localStorage.setItem('koraki-zaprti', JSON.stringify([...KORAKI].filter(d => !d.open).map(d => d.dataset.k))); } catch (e) {} };
+KORAKI.forEach(d => d.addEventListener('toggle', korakiShrani));
 
 /* ===== VRT: rastlinjak in visoka greda ===== */
 /* Na mesec: notri = setev sadik v hiši (okenska polica), rast = pokrit rastlinjak, greda = visoka greda,
