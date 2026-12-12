@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Svetovalec za vinograd, sadovnjak in vrt</title>
+<title>Svetovalec za vinograd, sadovnjak, vrt in njivo</title>
 <style>
   :root {
     --galica: #1b7a8c;   /* modra galica */
@@ -136,6 +136,19 @@
   /* sezonski koledar: seznam opravil s kljukicami */
   .izbor { display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin: 0 0 .8rem; padding: 0; border: 0; }
   .izbor legend { font-weight: 600; font-size: .95rem; padding: 0; margin-bottom: .4rem; }
+  .bol { padding: .8rem 0; border-top: 1px solid var(--crta); }
+  .bol:first-child { border-top: 0; }
+  .bol h3 { margin: 0 0 .1rem; font-size: 1rem; }
+  .bol .kje { font-size: .85rem; color: #55605c; margin: 0 0 .4rem; }
+  .bol p { margin: .4rem 0 0; font-size: .92rem; }
+  .trak { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; font-size: .7rem; text-align: center; }
+  .trak span { padding: .2rem 0; border-radius: 2px; background: #fff; border: 1px solid var(--crta); color: #55605c; }
+  .trak .n1 { background: #e7c9b4; border-color: #e7c9b4; color: var(--zemlja); }
+  .trak .n2 { background: var(--grozd); border-color: var(--grozd); color: #fff; font-weight: 700; }
+  .trak .zdaj-m { outline: 2px solid var(--zemlja); outline-offset: 1px; }
+  .gnoj-m { padding: .7rem 0; border-top: 1px solid var(--crta); }
+  .gnoj-m:first-child { border-top: 0; }
+  .izbor[hidden], .izbor label[hidden] { display: none; }
   .izbor label { display: flex; gap: .35rem; align-items: center; font-weight: 400; margin: 0; }
   .napredek { font-weight: 700; color: var(--list); margin: .2rem 0 .6rem; }
   .kol-skupina { margin: 0 0 1rem; }
@@ -154,32 +167,31 @@
   <h1 id="naslov">Škropilni svetovalec za vinsko trto</h1>
   <p id="podnaslov">Pet korakov: faza trte, kaj škropiti, katero sredstvo, koliko in zapis v dnevnik.</p>
   <nav class="glavni" id="glavni" aria-label="Glavni meni">
-    <button data-g="mesec" aria-pressed="true">Ta mesec</button>
-    <button data-g="trta" aria-pressed="false">Vinska trta</button>
+    <button data-g="vin" aria-pressed="true">Vinograd</button>
     <button data-g="sad" aria-pressed="false">Sadovnjak</button>
     <button data-g="vrt" aria-pressed="false">Vrt</button>
+    <button data-g="njiva" aria-pressed="false">Njiva</button>
   </nav>
   <div class="zavihki" role="tablist">
-    <button role="tab" data-g="trta" aria-controls="trta" aria-selected="true">Škropljenje</button>
-    <button role="tab" data-g="trta" aria-controls="rez" aria-selected="false">Rez trte</button>
-    <button role="tab" data-g="trta" aria-controls="obnova" aria-selected="false">Obnova trsov</button>
-    <button role="tab" data-g="sad" aria-controls="sadovnjak" aria-selected="false">Sadovnjak</button>
-    <button role="tab" data-g="vrt" aria-controls="vrt" aria-selected="false">Vrt</button>
-    <button role="tab" data-g="mesec" aria-controls="sezona" aria-selected="false">Koledar opravil</button>
+    <button role="tab" data-g="vin" data-t="vin-kol" data-p="vin" aria-controls="sezona">Koledar opravil</button>
+    <button role="tab" data-g="vin" data-t="trta" aria-controls="trta">Škropilni svetovalec</button>
+    <button role="tab" data-g="vin" data-t="vin-gnoj" data-p="vin" aria-controls="gnoj">Gnojenje</button>
+    <button role="tab" data-g="vin" data-t="rez" aria-controls="rez">Rez trte</button>
+    <button role="tab" data-g="vin" data-t="obnova" aria-controls="obnova">Prenova vinograda</button>
+    <button role="tab" data-g="sad" data-t="sad-kol" data-p="sad" aria-controls="sezona">Koledar opravil</button>
+    <button role="tab" data-g="sad" data-t="sad-bol" data-p="sad" aria-controls="bolezni">Škropljenje in bolezni</button>
+    <button role="tab" data-g="sad" data-t="sad-gnoj" data-p="sad" aria-controls="gnoj">Gnojenje</button>
+    <button role="tab" data-g="vrt" data-t="vrt-kol" data-p="vrt" aria-controls="sezona">Koledar opravil</button>
+    <button role="tab" data-g="vrt" data-t="vrt-bol" data-p="vrt" aria-controls="bolezni">Škropljenje in bolezni</button>
+    <button role="tab" data-g="vrt" data-t="vrt-gnoj" data-p="vrt" aria-controls="gnoj">Gnojenje</button>
+    <button role="tab" data-g="vrt" data-t="vrt" aria-controls="vrt">Vrtnine</button>
+    <button role="tab" data-g="njiva" data-t="njiva-kol" data-p="njiva" aria-controls="sezona">Koledar opravil</button>
+    <button role="tab" data-g="njiva" data-t="njiva-bol" data-p="njiva" aria-controls="bolezni">Škropljenje in bolezni</button>
+    <button role="tab" data-g="njiva" data-t="njiva-gnoj" data-p="njiva" aria-controls="gnoj">Gnojenje</button>
   </div>
 </header>
 
 <main id="vrt" role="tabpanel" hidden>
-  <section>
-    <h2>Kaj delati ta mesec</h2>
-    <div class="mreza">
-      <div><label for="vrtKje">Kje</label>
-        <select id="vrtKje"><option value="rast">Pokrit rastlinjak (neogrevan)</option><option value="greda">Visoka greda (na prostem)</option></select></div>
-    </div>
-    <div class="meseci" id="vrtMeseci"></div>
-    <div class="izid karta" id="vrtMesec"></div>
-  </section>
-
   <section>
     <h2>Vrtnine in zelišča</h2>
     <label for="vrtRastlina">Izberite rastlino</label>
@@ -528,7 +540,7 @@
   </section>
 
   <section>
-    <h2>Koledar in opravila po mesecih</h2>
+    <h2>Koledar bolezni in opravila po mesecih</h2>
     <details id="koledarOkno">
       <summary>Pokaži koledar razvoja trte, bolezni in opravil</summary>
     <div style="overflow-x:auto; background:#fff; border-radius:6px; padding:.6rem">
@@ -683,22 +695,46 @@
   </section>
 </main>
 
-<main id="sadovnjak" role="tabpanel" hidden>
+<main id="bolezni" role="tabpanel" hidden>
   <section>
-    <h2>Kaj delati ta mesec</h2>
-    <div class="meseci" id="sadMeseci"></div>
-    <div class="izid" id="sadMesec"></div>
-    <p class="namig">Okvirno za pečkarje (jablane, hruške) in koščičarje (češnje, marelice, slive, breskve) v nižinah severovzhodne Slovenije. Pri varstvu s sredstvi upoštevajte etiketo in obvestila opazovalno-napovedovalne službe.</p>
+    <div class="zdaj" id="bolZdaj"></div>
+    <h2>Koledar bolezni in škodljivcev</h2>
+    <ul class="legenda"><li><span style="background:#e7c9b4"></span>možna nevarnost</li><li><span style="background:var(--grozd)"></span>največja nevarnost</li><li><span style="outline:2px solid var(--zemlja); background:#fff"></span>ta mesec</li></ul>
+    <div id="bolSeznam"></div>
+    <p class="namig">Termini so okvirni za nižine severovzhodne Slovenije in se razlikujejo po letu in vremenu. Najprej preprečujte (sorte, kolobar, higiena, mreže), sredstva uporabite le ob dejanski nevarnosti.</p>
+  </section>
+  <section>
+    <h2>Preden škropite</h2>
+    <ul style="margin:0 0 1rem; padding-left:1.1rem">
+      <li>Uporabite samo sredstvo, ki je v registru FFS dovoljeno za to rastlino in ta namen. Natančno upoštevajte etiketo: odmerek, karenco in število škropljenj.</li>
+      <li>Roke uskladite s prognostičnimi obvestili. Ne škropite cvetočih rastlin s sredstvi, nevarnimi čebelam.</li>
+    </ul>
+    <ul class="povezave">
+      <li><a href="https://spletni2.furs.gov.si/FFS/REGSR/" target="_blank" rel="noopener">Register FFS</a></li>
+      <li><a href="https://agromet.mkgp.gov.si/APP2/Prognostika/Index" target="_blank" rel="noopener">Prognostična obvestila</a></li>
+      <li><a href="https://www.gov.si/teme/integrirana-pridelava/" target="_blank" rel="noopener">Tehnološka navodila (IP)</a></li>
+    </ul>
+  </section>
+</main>
+
+<main id="gnoj" role="tabpanel" hidden>
+  <section>
+    <div id="gnojVsebina"></div>
+  </section>
+  <section>
+    <h2>Viri</h2>
+    <ul class="povezave">
+      <li><a href="https://www.gov.si/teme/integrirana-pridelava/" target="_blank" rel="noopener">Tehnološka navodila za integrirano pridelavo</a></li>
+    </ul>
+    <p class="namig">Količine so okvirne. Za natančno gnojenje naredite analizo tal (vsakih 5 let) in gnojite po njej. Pozimi je gnojenje prepovedano; pri vinogradu so roki navedeni pri posameznem mesecu.</p>
   </section>
 </main>
 
 <main id="sezona" role="tabpanel" hidden>
   <section>
-    <h2>Opravila v mesecu</h2>
+    <h2 id="kolNaslov">Opravila v mesecu</h2>
     <fieldset class="izbor" id="kolIzbor">
-      <legend>Kaj imate</legend>
-      <label><input type="checkbox" value="vin" checked> Vinograd</label>
-      <label><input type="checkbox" value="sad" checked> Sadovnjak</label>
+      <legend>Kaj imate na vrtu</legend>
       <label><input type="checkbox" value="rast" checked> Rastlinjak</label>
       <label><input type="checkbox" value="greda" checked> Visoka greda</label>
       <label><input type="checkbox" value="notri" checked> Sadike v hiši</label>
@@ -706,7 +742,7 @@
     </fieldset>
     <div class="meseci" id="kolMeseci"></div>
     <div class="izid" id="kolSeznam"></div>
-    <p class="namig">Odkljukana opravila si zapomni ta telefon (za vsako leto posebej). Termini so okvirni za nižine severovzhodne Slovenije; v toplejših legah je vse nekoliko prej, v višjih kasneje. Podrobnosti o škropljenju trte so v zavihku Škropljenje, o vrtninah v zavihku Vrt.</p>
+    <p class="namig">Odkljukana opravila si zapomni ta telefon (za vsako leto posebej). Termini so okvirni za nižine severovzhodne Slovenije; v toplejših legah je vse nekoliko prej, v višjih kasneje.</p>
   </section>
 </main>
 
@@ -980,7 +1016,7 @@ const OPRAVILA = [
   ['Odstranjevanje zalistnikov in odvečnih mladik, vezanje mladik, košnja medvrstnega prostora.', 'Če ste zamudili aprila, 1. del dušika do začetka maja.', [['KAN', 110]]],
   ['Cvetenje: pred insekticidi pokosite cvetočo podrast. Vršičkanje, vezanje.', 'Do konca junija 2. del dušika (okoli 20 kg N/ha). Ob znakih pomanjkanja magnezija foliarno.', [['KAN', 75]]],
   ['Razlistanje v območju grozdja, vršičkanje, redčenje grozdja.', 'V suši foliarno kalij.'],
-  ['Konec škropljenj proti peronospori okoli sredine avgusta. Spremljanje zrelosti, upoštevanje karenc. Preglejte trse na znamenja zlate trsne rumenice (najbolje vidna od avgusta) in bolne takoj odrežite (zavihek Obnova trsov).', '—'],
+  ['Konec škropljenj proti peronospori okoli sredine avgusta. Spremljanje zrelosti, upoštevanje karenc. Preglejte trse na znamenja zlate trsne rumenice (najbolje vidna od avgusta) in bolne takoj odrežite (Vinograd → Prenova vinograda).', '—'],
   ['Trgatev. Pred trgatvijo strogo upoštevajte karence.', '—'],
   ['Po trgatvi vrnite tropine in zmulčen les v vinograd. Rahljanje tal.', 'Najboljši čas za fosfor in kalij.', PK],
   ['Pospravljanje, priprava na rez. Izkop korenin trsov, odstranjenih zaradi zlate trsne rumenice.', 'Fosfor in kalij do zamrznitve tal. Od 30. 11. je gnojenje prepovedano.', PK],
@@ -1123,7 +1159,7 @@ function prikaziZdaj() {
   }
   $('zdaj').innerHTML = `<h2>Kaj je zdaj (${d.toLocaleDateString('sl-SI')})</h2><p>${t}</p>
     <p><strong>V vinogradu ta mesec:</strong> ${OPRAVILA[d.getMonth()][0]}</p>
-    <p><a href="#sezona">Vsa opravila tega meseca s kljukicami (Ta mesec) →</a></p>`;
+    <p><a href="#vin-kol">Opravila tega meseca s kljukicami (Koledar opravil) →</a></p>`;
 }
 
 $('datumSkr').value = $('datumSkr').max = isoDanes();
@@ -1215,28 +1251,6 @@ const RASTLINE = [
   ['Rožmarin', '—', 'Maj, najbolje v lonec', '40 × 40', 'Pozimi na zaščitenem, svetlem in hladnem mestu.']
 ];
 
-let vrtMesec = new Date().getMonth();
-MESEC.forEach((m, i) => {
-  const b = document.createElement('button');
-  b.textContent = m.slice(0, 3);
-  b.dataset.m = i;
-  $('vrtMeseci').appendChild(b);
-});
-$('vrtMeseci').addEventListener('click', e => {
-  if (e.target.dataset.m === undefined) return;
-  vrtMesec = +e.target.dataset.m;
-  prikaziVrt();
-});
-
-function prikaziVrt() {
-  const v = VRT[vrtMesec], [sej, sad, pob, op] = v[$('vrtKje').value];
-  $('vrtMeseci').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === vrtMesec));
-  const blok = (n, t) => `<div class="vrt-blok"><b>${n}</b>${t}</div>`;
-  $('vrtMesec').innerHTML = `<h3 style="margin-top:0">${MESEC[vrtMesec]}${vrtMesec === new Date().getMonth() ? ' (ta mesec)' : ''}</h3>` +
-    blok('Sejemo', sej) + blok('Sadimo', sad) + blok('Pobiramo', pob) + blok('Opravila', op) +
-    blok('Sadike v hiši (okenska polica)', v.notri) + blok('Zelišča', v.zel);
-}
-
 RASTLINE.forEach((r, i) => $('vrtRastlina').add(new Option(r[0], i)));
 function prikaziRastlino() {
   const [ime, setev, sajenje, razdalja, opomba] = RASTLINE[$('vrtRastlina').value];
@@ -1244,9 +1258,8 @@ function prikaziRastlino() {
     <dt>Setev</dt><dd>${setev}</dd><dt>Sajenje ali presajanje</dt><dd>${sajenje}</dd>
     <dt>Razdalja (cm)</dt><dd>${razdalja}</dd><dt>Nasvet</dt><dd>${opomba}</dd></dl>`;
 }
-$('vrtKje').addEventListener('change', prikaziVrt);
 $('vrtRastlina').addEventListener('change', prikaziRastlino);
-prikaziVrt(); prikaziRastlino();
+prikaziRastlino();
 
 /* ===== KOLEDAR: vsa opravila meseca na enem seznamu ===== */
 /* Sadovnjak (pečkarji in koščičarji, okvirno za Štajersko nižino). Brez sredstev in odmerkov. */
@@ -1264,13 +1277,29 @@ const SADOVNJAK = [
   'Sajenje sadik. Pobelite debla z apnom proti pokanju lubja. Debla mladih dreves zaščitite pred zajci.',
   'Mirovanje. Preglejte shranjene plodove in odstranite gnile. Načrtujte rez.'
 ];
-const KOL_VEC = { vin: 'trta', sad: 'sadovnjak', rast: 'vrt', greda: 'vrt', notri: 'vrt', zel: 'vrt' };
-const KOL_IME = { vin: 'Vinograd', sad: 'Sadovnjak', rast: 'Rastlinjak', greda: 'Visoka greda', notri: 'Sadike v hiši', zel: 'Zelišča' };
+/* Njiva (krompir, koruza, žita, buče oljnice, fižol), okvirno za nižine SV Slovenije. Brez sredstev in odmerkov. */
+const NJIVA = [
+  'Načrtujte kolobar in naročite seme. Preglejte in popravite orodje.',
+  'Semenski krompir postavite na svetlo in hladno (okoli 10–15 °C), da predkali. Na suha, odmrznjena tla lahko raztrosite hlevski gnoj ali kompost, če ga niste jeseni.',
+  'Ko se tla osušijo, jih obdelajte. Setev jarega ječmena in ovsa. Dognojite ozimna žita.',
+  'Sajenje krompirja. Konec meseca setev koruze, ko se tla ogrejejo na okoli 10 °C.',
+  'Do sredine meseca dokončajte setev koruze, po ledenih možeh sejte buče oljnice in fižol. Osipajte krompir in ga preglejte na koloradskega hrošča. Okopavajte in plevite.',
+  'Okopavajte koruzo in buče. Pobirajte koloradskega hrošča in ličinke. V deževnem vremenu spremljajte krompirjevo plesen. Konec meseca žetev ozimnega ječmena.',
+  'Žetev pšenice. Na strnišče posejte ajdo ali zeleno gnojenje. Izkop zgodnjega krompirja.',
+  'Izkop krompirja, ko listje odmre. Na prazna mesta posejte strniščne dosevke (repa, facelija, gorjušica). Konec meseca pobiranje buč oljnic.',
+  'Pobiranje buč in fižola. Konec meseca spravilo koruze za zrnje. Krompir shranite v temen, hladen prostor.',
+  'Spravilo koruze. Setev ozimne pšenice in ječmena. Po spravilu preorjite.',
+  'Težka tla preorjite pred zimo, da jih zmrzal zdrobi. Upoštevajte zimsko prepoved gnojenja.',
+  'Mirovanje. Preglejte shranjen krompir in odstranite gnile gomolje.'
+];
+const KOL_VRT = ['rast', 'greda', 'notri', 'zel'];
+const KOL_IME = { vin: 'Vinograd', sad: 'Sadovnjak', rast: 'Rastlinjak', greda: 'Visoka greda', notri: 'Sadike v hiši', zel: 'Zelišča', njiva: 'Njiva' };
 const VRT_STOLPCI = ['Sejemo', 'Sadimo', 'Pobiramo', 'Opravila'];
 const KOL_KLJUC = 'koledar-opravil';
 let kol;
 try { kol = JSON.parse(localStorage.getItem(KOL_KLJUC)) || {}; } catch (e) { kol = {}; }
 kol.izbor = kol.izbor || Object.keys(KOL_IME);
+let kolPodrocje = 'vin';   // vin, sad, vrt ali njiva
 kol.kljukice = kol.kljukice || {};
 const kolShrani = () => { try { localStorage.setItem(KOL_KLJUC, JSON.stringify(kol)); } catch (e) {} };
 let kolMesec = new Date().getMonth();
@@ -1279,6 +1308,7 @@ let kolMesec = new Date().getMonth();
 function kolOpravila(k, m) {
   const o = k === 'vin' ? [['Delo', OPRAVILA[m][0]], ['Gnojenje', OPRAVILA[m][1]]]
     : k === 'sad' ? [['', SADOVNJAK[m]]]
+    : k === 'njiva' ? [['', NJIVA[m]]]
     : k === 'notri' || k === 'zel' ? [['', VRT[m][k]]]
     : VRT[m][k].map((t, i) => [VRT_STOLPCI[i], t]);
   return o.filter(([, t]) => t && t !== '—' && t !== 'Prepovedano.');
@@ -1311,73 +1341,151 @@ function prikaziKoledar() {
   const leto = new Date().getFullYear(), m = kolMesec;
   $('kolMeseci').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === m));
   let vse = 0, narejeno = 0, html = '';
-  kol.izbor.forEach(k => {
+  const p = kolPodrocje, izbor = p === 'vrt' ? KOL_VRT.filter(k => kol.izbor.includes(k)) : [p];
+  $('kolIzbor').hidden = p !== 'vrt';
+  $('kolNaslov').textContent = 'Opravila v mesecu';
+  izbor.forEach(k => {
     const o = kolOpravila(k, m);
     if (!o.length) return;
-    html += `<div class="kol-skupina"><h3>${KOL_IME[k]}<a href="#${KOL_VEC[k]}">več →</a></h3><ul>` + o.map(([n, t], i) => {
+    html += `<div class="kol-skupina"><h3>${KOL_IME[k]}</h3><ul>` + o.map(([n, t], i) => {
       const id = `${leto}-${m}-${k}-${i}`, ok = !!kol.kljukice[id];
       vse++; narejeno += ok;
       return `<li><label><input type="checkbox" data-id="${id}"${ok ? ' checked' : ''}><span>${n ? `<b>${n}</b>` : ''}${t}</span></label></li>`;
     }).join('') + '</ul></div>';
   });
   $('kolSeznam').innerHTML = `<h3 style="margin-top:0">${MESEC[m]}${m === new Date().getMonth() ? ' (ta mesec)' : ''}</h3>` +
-    (vse ? `<p class="napredek">Opravljeno ${narejeno} od ${vse}</p>${html}` : '<p>Izberite vsaj eno področje zgoraj.</p>');
+    (vse ? `<p class="napredek">Opravljeno ${narejeno} od ${vse}</p>${html}` : `<p>${p === 'vrt' && !izbor.length ? 'Izberite vsaj eno možnost zgoraj.' : 'Ta mesec ni posebnih opravil.'}</p>`);
 }
 prikaziKoledar();
 
-/* --- sadovnjak: opravila po mesecih --- */
-let sadMesec = new Date().getMonth();
-MESEC.forEach((m, i) => {
-  const b = document.createElement('button');
-  b.textContent = m.slice(0, 3);
-  b.dataset.m = i;
-  $('sadMeseci').appendChild(b);
-});
-$('sadMeseci').addEventListener('click', e => {
-  if (e.target.dataset.m === undefined) return;
-  sadMesec = +e.target.dataset.m;
-  prikaziSad();
-});
-function prikaziSad() {
-  $('sadMeseci').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === sadMesec));
-  $('sadMesec').innerHTML = `<h3 style="margin-top:0">${MESEC[sadMesec]}${sadMesec === new Date().getMonth() ? ' (ta mesec)' : ''}</h3><p style="margin:0">${SADOVNJAK[sadMesec]}</p>`;
-}
-prikaziSad();
-
-/* --- glavni meni (vinska trta, sadovnjak, vrt) in zavihki --- */
-const NASLOVI = {
-  trta: ['Škropilni svetovalec za vinsko trto', $('podnaslov').textContent],
-  vrt: ['Svetovalec za vrt', 'Setev, sajenje, pobiranje in opravila po mesecih za pokrit rastlinjak in visoko gredo.'],
-  rez: ['Zimska rez trte', 'Rez po Guyotu korak za korakom, s skicami.'],
-  sadovnjak: ['Svetovalec za sadovnjak', 'Rez, sajenje, redčenje in obiranje sadnega drevja po mesecih.'],
-  sezona: ['Svetovalec za vinograd, sadovnjak in vrt', 'Vsa opravila tega meseca na enem seznamu. Odkljukajte, kar ste naredili.'],
-  obnova: ['Pomlajevanje in nadomeščanje trsov', 'Študija: kdaj trs pomladimo, kdaj ga zamenjamo in kako nadomestimo trse po zlati trsni rumenici.']
+/* ===== BOLEZNI IN ŠKODLJIVCI (sadovnjak, vrt, njiva) =====
+   [ime, kje, nevarnost po mesecih jan–dec (0 ni, 1 možna, 2 največja), kaj narediti]. Okvirno, brez sredstev in odmerkov. */
+const BOL = {
+  sad: [
+    ['Jablanov škrlup', 'jablana, hruška', '001222110000', 'Jeseni odstranite ali zmulčite odpadlo listje. Ob dežju v času od brstenja do junija varujte po prognozi. Izberite odporne sorte.'],
+    ['Jablanova pepelovka', 'jablana', '000122111000', 'Pri rezi izrežite bele, okužene poganjke in jih odnesite iz sadovnjaka.'],
+    ['Breskova kodravost listov', 'breskev, nektarina', '012110000000', 'Okužba nastane ob nabrekanju brstov, zato je varstvo smiselno samo pred brstenjem. Kasneje ne pomaga več.'],
+    ['Monilija (cvetna in sadna gniloba)', 'češnja, marelica, sliva, breskev, jablana', '000211222100', 'Odstranite gnile plodove in mumije ter izrežite suhe poganjke. Pazite na cvetenje v deževnem vremenu.'],
+    ['Listne uši', 'vse sadne vrste', '000222110000', 'Pregledujte vrhove poganjkov. Varujte koristne žuželke (polonice). Ne gnojite preveč z dušikom.'],
+    ['Jabolčni zavijač (črvivost)', 'jablana, hruška', '000012221000', 'Spremljajte s feromonskimi vabami. Avgusta namestite lovilne pasove na debla. Sproti pobirajte odpadle plodove.'],
+    ['Češnjeva muha', 'češnja', '000012000000', 'Rumene lepljive plošče v krošnji ob rumenenju plodov. Obirajte pravočasno in v celoti.']
+  ],
+  vrt: [
+    ['Paradižnikova plesen', 'paradižnik, krompir', '000001221000', 'Zalivajte ob tleh, listi naj ostanejo suhi. V rastlinjaku zračite. Odstranite spodnje liste in obolele rastline.'],
+    ['Pepelasta plesen bučnic', 'bučke, kumare, buče', '000000122100', 'Sadite na zračno mesto in ne pregosto. Obolele liste odstranite.'],
+    ['Kumarna plesen', 'kumare', '000000122000', 'Zalivajte zjutraj ob tleh. Izberite odporne sorte.'],
+    ['Listne uši', 'večina vrtnin', '000122111000', 'Pregledujte vrhove in spodnjo stran listov. Močan curek vode ali milnica. Varujte polonice.'],
+    ['Bolhači', 'rukola, redkvica, kapusnice', '000222111000', 'Pokrijte z gosto mrežo ali kopreno. Tla naj bodo vlažna.'],
+    ['Kapusov belin', 'zelje, ohrovt, brokoli, cvetača', '000011221000', 'Mreža proti insektom. Preglejte spodnjo stran listov in odstranite jajčeca in gosenice.'],
+    ['Polži', 'solata, sadike', '000222111110', 'Zjutraj ali zvečer pobirajte. Pasti in zaščitni robovi. Zalivajte zjutraj, ne zvečer.'],
+    ['Siva plesen', 'solata, jagode, rastlinjak', '001100000111', 'Zračite rastlinjak in ne sadite pregosto. Odstranite gnile liste.'],
+    ['Pršice', 'kumare, paradižnik, fižol v rastlinjaku', '000001221000', 'Pojavijo se v vročem, suhem zraku. Ob vročini senčite in vlažite zrak.']
+  ],
+  njiva: [
+    ['Krompirjeva plesen', 'krompir', '000001221000', 'Sadite zdrav semenski krompir in odporne sorte. V vlažnem vremenu spremljajte prognozo.'],
+    ['Koloradski hrošč', 'krompir', '000012211000', 'Pregledujte rastline, pobirajte hrošče, ličinke in rumena jajčeca na spodnji strani listov.'],
+    ['Strune', 'krompir, koruza', '000110011000', 'Pogoste na njivah po travniku. Krompir izkopljite takoj, ko dozori.'],
+    ['Koruzni hrošč', 'koruza', '000001221000', 'Koruze ne sejte za koruzo. Kolobar je najboljši ukrep.'],
+    ['Koruzna vešča', 'koruza', '000001210000', 'Po spravilu zdrobite in zaorjite koruznico in strnišče.'],
+    ['Pepelasta plesen in rje', 'pšenica, ječmen', '000121000000', 'Izberite odporne sorte, ne sejte pregosto in ne gnojite preveč z dušikom.']
+  ]
 };
+const BOL_IME = { sad: 'V sadovnjaku', vrt: 'Na vrtu', njiva: 'Na njivi' };
+function prikaziBolezni(p) {
+  const zdaj = new Date().getMonth(), M = 'JFMAMJJASOND';
+  const nevarno = BOL[p].filter(b => b[2][zdaj] > 0).map(b => b[0]);
+  $('bolZdaj').innerHTML = `<h2>Ta mesec (${MESEC[zdaj]})</h2><p>${nevarno.length ? 'Pazite na: ' + nevarno.join(', ') + '.' : `${BOL_IME[p]} zdaj ni večje nevarnosti bolezni in škodljivcev. Čas za higieno: odstranite okužene ostanke in načrtujte varstvo.`}</p>`;
+  $('bolSeznam').innerHTML = BOL[p].map(([ime, kje, n, kaj]) => `<div class="bol"><h3>${ime}</h3><p class="kje">${kje}</p>
+    <div class="trak">${[...n].map((x, i) => `<span class="n${x}${i === zdaj ? ' zdaj-m' : ''}">${M[i]}</span>`).join('')}</div><p>${kaj}</p></div>`).join('');
+}
+
+/* ===== GNOJENJE ===== */
+const GNOJ = {
+  sad: { kdaj: [
+      ['Oktober–november', 'Kompost ali uležan hlevski gnoj pod obod krošnje (ne ob deblo). Fosfor in kalij po analizi tal.'],
+      ['Februar–marec', 'Fosfor in kalij, če jih niste dali jeseni (na odmrznjena, suha tla).'],
+      ['Marec–april', 'Prvi del dušika pred cvetenjem.'],
+      ['Maj–junij', 'Drugi del dušika po cvetenju, najkasneje do konca junija. Kasneje ne, ker les ne dozori in drevo slabše prezimi.']],
+    nacela: ['Gnojilo trosite pod obod krošnje, kjer so drobne korenine.', 'Mlada drevesa potrebujejo manj gnojil, a več vode.', 'Preveč dušika pospeši listne uši in bolezni ter poslabša obarvanost plodov.', 'Zastirka iz pokošene trave okoli debla zadrži vlago in počasi gnoji.'] },
+  vrt: { kdaj: [
+      ['Februar–april', 'Na gredo 2–3 cm zrelega komposta, plitvo vdelajte. Svežega hlevskega gnoja ne dajajte pod korenovke.'],
+      ['Maj–avgust', 'Močne porabnike (paradižnik, paprika, kumare, bučke) vsakih 1–2 tedna dognojite s koprivno gnojevko, razredčeno 1 : 10, ob tleh.'],
+      ['Avgust–september', 'Na prazna mesta posejte zeleno gnojenje (facelija; gorjušico ne pred kapusnicami).'],
+      ['Oktober–november', 'Gredo pokrijte s kompostom ali listjem. Rastlinjak vsako leto obogatite s kompostom.']],
+    nacela: ['<b>Močni porabniki:</b> paradižnik, paprika, kumare, bučke, zelje, cvetača, por, zelena, krompir.', '<b>Srednji:</b> korenje, pesa, solata, koleraba, špinača, čebula, blitva.', '<b>Šibki:</b> fižol, grah, redkvica, motovilec, rukola, zelišča (ne gnojite).', 'Kolobar: na isti gredi si sledijo močni, srednji in šibki porabniki, nato znova kompost.'] },
+  njiva: { kdaj: [
+      ['Oktober–november', 'Hlevski gnoj raztrosite pred jesenskim oranjem in ga takoj zaorjite. Kisla tla apnite po analizi tal.'],
+      ['Marec–april', 'Ozimna žita dognojite z dušikom v dveh obrokih (ob začetku rasti in ob kolenčenju). Pred sajenjem krompirja in setvijo koruze vdelajte gnoj ali kompost.'],
+      ['Maj–junij', 'Koruzo dognojite z dušikom, ko ima 4–6 listov, nato okopajte.'],
+      ['Julij–avgust', 'Po žetvi posejte dosevek ali zeleno gnojenje, ki zadrži hranila čez zimo.']],
+    nacela: ['Krompir, koruza in buče so močni porabniki, fižol in grah si dušik pridelata sama.', 'Ne gnojite na zamrznjena, zasnežena ali razmočena tla in ne ob vodotokih.', 'Na vodovarstvenih območjih veljajo strožja pravila.'] }
+};
+function prikaziGnoj(p) {
+  if (p === 'vin') {
+    $('gnojVsebina').innerHTML = `<h2>Gnojenje vinograda po mesecih</h2>
+      <label for="gnojPov">Površina vinograda (ha)</label><input type="number" id="gnojPov" min="0" step="0.01" value="${$('pov').value}">
+      <p class="namig">1 000 m² = 0,1 ha. Količine po Tehnoloških navodilih za integrirano pridelavo grozdja (razred C, obdelana tla).</p>
+      <div class="izid" id="gnojVin"></div>`;
+    const izr = () => {
+      const pov = +$('gnojPov').value;
+      $('gnojVin').innerHTML = OPRAVILA.map(([, g, gn], m) => g === '—' ? '' : `<div class="gnoj-m"><b>${MESEC[m]}</b><br>${g}${(gn || []).map(([ime, kg]) =>
+        `<br>• ${ime}: okoli ${kg} kg/ha${pov > 0 ? ` → <strong>${st(kg * pov)} kg</strong>` : ''}`).join('')}</div>`).join('');
+    };
+    $('gnojPov').oninput = izr; izr();
+    return;
+  }
+  const g = GNOJ[p];
+  $('gnojVsebina').innerHTML = `<h2>Kdaj in kaj</h2><div class="izid">${g.kdaj.map(([k, t]) => `<div class="gnoj-m"><b>${k}</b><br>${t}</div>`).join('')}</div>
+    <h3>Dobro je vedeti</h3><ul style="margin:0; padding-left:1.1rem">${g.nacela.map(t => `<li>${t}</li>`).join('')}</ul>`;
+}
+
+/* --- glavni meni (vinograd, sadovnjak, vrt, njiva) in podstrani --- */
+const NASLOVI = {
+  'vin-kol': ['Koledar opravil v vinogradu', 'Delo in gnojenje po mesecih. Odkljukajte, kar ste naredili.'],
+  trta: ['Škropilni svetovalec za vinsko trto', $('podnaslov').textContent],
+  'vin-gnoj': ['Gnojenje vinograda', 'Kdaj in koliko gnojil za vašo površino.'],
+  rez: ['Zimska rez trte', 'Rez po Guyotu korak za korakom, s skicami.'],
+  obnova: ['Prenova vinograda', 'Kdaj trs pomladimo, kdaj ga zamenjamo in kako nadomestimo trse po zlati trsni rumenici.'],
+  'sad-kol': ['Koledar opravil v sadovnjaku', 'Rez, sajenje, redčenje in obiranje po mesecih.'],
+  'sad-bol': ['Bolezni in škodljivci v sadovnjaku', 'Kdaj je nevarnost največja in kaj narediti.'],
+  'sad-gnoj': ['Gnojenje sadovnjaka', 'Kdaj in kako gnojiti sadno drevje.'],
+  'vrt-kol': ['Koledar opravil na vrtu', 'Rastlinjak, visoka greda, sadike v hiši in zelišča po mesecih.'],
+  'vrt-bol': ['Bolezni in škodljivci na vrtu', 'Kdaj je nevarnost največja in kaj narediti.'],
+  'vrt-gnoj': ['Gnojenje vrta', 'Kompost, porabniki hranil in kolobar.'],
+  vrt: ['Vrtnine in zelišča', 'Setev, sajenje in razdalje za posamezne rastline.'],
+  'njiva-kol': ['Koledar opravil na njivi', 'Krompir, koruza, žita, buče in fižol po mesecih.'],
+  'njiva-bol': ['Bolezni in škodljivci na njivi', 'Kdaj je nevarnost največja in kaj narediti.'],
+  'njiva-gnoj': ['Gnojenje njive', 'Hlevski gnoj, dušik in kolobar.']
+};
+/* stare povezave */
+const STARE = { sezona: 'vin-kol', 'k-vin': 'vin-kol', 'k-sad': 'sad-kol', sadovnjak: 'sad-kol', 'k-vrt': 'vrt-kol', 'k-njiva': 'njiva-kol' };
 const TABI = document.querySelectorAll('[role=tab]'), GLAVNI = document.querySelectorAll('#glavni button');
-let skupina = 'trta';
+let skupina = '';
 function meni(g) {
   skupina = g;
   GLAVNI.forEach(b => b.setAttribute('aria-pressed', b.dataset.g === g));
   TABI.forEach(b => b.hidden = b.dataset.g !== g);
   document.querySelector('.zavihki').hidden = [...TABI].filter(b => !b.hidden).length < 2;   // podmeni samo, če ima več zavihkov
 }
-GLAVNI.forEach(b => b.onclick = () => { meni(b.dataset.g); zavihek(document.querySelector(`[role=tab][data-g="${b.dataset.g}"]`).getAttribute('aria-controls')); });
+GLAVNI.forEach(b => b.onclick = () => { meni(b.dataset.g); zavihek(document.querySelector(`[role=tab][data-g="${b.dataset.g}"]`).dataset.t); });
 function zavihek(t) {
-  const g = document.querySelector(`[role=tab][aria-controls="${t}"]`).dataset.g;
-  if (g !== skupina) meni(g);
-  TABI.forEach(b => {
-    const x = b.getAttribute('aria-controls');
-    $(x).hidden = x !== t;
-    b.setAttribute('aria-selected', x === t);
-  });
+  t = STARE[t] || t;
+  const tab = document.querySelector(`[role=tab][data-t="${t}"]`), plosca = tab.getAttribute('aria-controls');
+  if (tab.dataset.g !== skupina) meni(tab.dataset.g);
+  document.querySelectorAll('[role=tabpanel]').forEach(p => p.hidden = p.id !== plosca);
+  TABI.forEach(b => b.setAttribute('aria-selected', b === tab));
+  if (plosca === 'sezona') { kolPodrocje = tab.dataset.p; prikaziKoledar(); }
+  if (plosca === 'bolezni') prikaziBolezni(tab.dataset.p);
+  if (plosca === 'gnoj') prikaziGnoj(tab.dataset.p);
   $('nogaTrta').hidden = t !== 'trta';
   [$('naslov').textContent, $('podnaslov').textContent] = NASLOVI[t];
   document.title = NASLOVI[t][0];
-  history.replaceState(null, '', t === 'sezona' ? location.pathname + location.search : '#' + t);
+  history.replaceState(null, '', t === 'vin-kol' ? location.pathname + location.search : '#' + t);
 }
-TABI.forEach(b => b.onclick = () => zavihek(b.getAttribute('aria-controls')));
-onhashchange = () => NASLOVI[location.hash.slice(1)] && zavihek(location.hash.slice(1));
-zavihek(NASLOVI[location.hash.slice(1)] ? location.hash.slice(1) : 'sezona');   // brez oznake: začetna stran »Ta mesec«
+TABI.forEach(b => b.onclick = () => zavihek(b.dataset.t));
+const oznaka = () => { const h = location.hash.slice(1); return NASLOVI[STARE[h] || h] ? h : 'vin-kol'; };
+onhashchange = () => zavihek(oznaka());
+zavihek(oznaka());   // brez oznake: koledar opravil v vinogradu
 </script>
 </body>
 </html>
