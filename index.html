@@ -846,6 +846,20 @@
   </section>
 </main>
 
+<main id="sadrez" role="tabpanel" hidden>
+  <section>
+    <h2>Izberite drevo ali grm</h2>
+    <select id="rezVrsta" aria-label="Sadna vrsta"></select>
+    <div class="slike" style="margin-top:1rem">
+      <figure class="slika"><div id="rezSlika"></div>
+        <figcaption><span style="color:#5e7f2e">● ostane</span> &nbsp; <span style="color:#b3261e">● odrežemo</span> &nbsp; <span style="color:#4a3424">● ogrodje</span></figcaption>
+      </figure>
+      <div class="izid karta" id="rezOpis" style="margin-top:0"></div>
+    </div>
+    <p class="namig">Skice so poenostavljene in okvirne. Režite z ostrim, čistim orodjem, ob suhem vremenu, tik nad brstom ali ob obročku na dnu veje (brez štrclja).</p>
+  </section>
+</main>
+
 <main id="baza" role="tabpanel" hidden>
   <section>
     <label for="bazaIzbor" id="bazaLabel">Izberite</label>
@@ -1745,6 +1759,100 @@ $('kletPh').addEventListener('change', () => { $('kletCilj').value = $('kletPh')
 ['kletL', 'kletProsti', 'kletCilj'].forEach(id => $(id).addEventListener('input', kletSO2));
 kletSladkor(); kletSO2();
 
+/* ===== REZ SADNEGA DREVJA IN JAGODIČEVJA: skice in navodila ===== */
+const RZ = { les: '#4a3424', ost: '#5e7f2e', rez: '#b3261e', mlad: '#a8743f' };
+const crta = (d, b, w = 3, dod = '') => `<path d="${d}" stroke="${b}" stroke-width="${w}" fill="none" stroke-linecap="round"${dod}/>`;
+const napis = (x, y, t, b = RZ.rez, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="11" font-weight="700" fill="${b}" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">${t}</text>`;
+const zarez = (x, y) => `<line x1="${x - 7}" y1="${y - 5}" x2="${x + 7}" y2="${y + 5}" stroke="${RZ.rez}" stroke-width="3.5" stroke-linecap="round"/>`;
+const tla = '<line x1="10" y1="228" x2="310" y2="228" stroke="#8a7a5c" stroke-width="2"/>';
+const SKICE = {
+  vreteno: () => tla + crta('M160 228 L160 40', RZ.les, 8) +
+    [[175, 95, 1], [150, 85, -1], [125, 70, 1], [100, 55, -1], [75, 40, 1]].map(([y, d, sm]) => crta(`M160 ${y} q${sm * d * .5} -6 ${sm * d} 8`, RZ.les, 5) + crta(`M${160 + sm * d * .6} ${y} q${sm * 8} -14 ${sm * 4} -24`, RZ.ost, 2)).join('') +
+    crta('M160 62 q16 -20 22 -46', RZ.rez, 4) + zarez(166, 56) + napis(232, 22, 'konkurent vrha') +
+    crta('M160 140 q20 -20 30 -52', RZ.rez, 4) + zarez(167, 132) + napis(250, 100, 'strma veja') + napis(152, 30, 'vodilni', RZ.ost, 'end'),
+  piramida: () => tla + crta('M160 228 L160 30', RZ.les, 8) +
+    [[-1, 170], [1, 170], [-1, 115], [1, 115]].map(([sm, y]) => crta(`M160 ${y} l${sm * 80} -50`, RZ.les, 5)).join('') +
+    crta('M214 136 l0 -36', RZ.rez, 3) + zarez(214, 128) + crta('M106 136 l0 -36', RZ.rez, 3) + zarez(106, 128) + napis(16, 196, 'pokončni vodni', RZ.rez, 'start') + napis(16, 210, 'poganjki', RZ.rez, 'start') +
+    crta('M160 48 q18 -16 26 -34', RZ.rez, 4) + zarez(166, 42) + napis(230, 20, 'konkurent') + napis(304, 196, 'etaže ogrodnih', RZ.les, 'end') + napis(304, 210, 'vej', RZ.les, 'end'),
+  kotlasta: () => tla + crta('M160 228 L160 150', RZ.les, 9) +
+    [[-1, 95], [1, 95], [0, 0]].map(([sm]) => sm ? crta(`M160 150 q${sm * 40} -30 ${sm * 95} -100`, RZ.les, 6) : '').join('') +
+    crta('M120 112 l-2 -40', RZ.rez, 3) + zarez(119, 104) + crta('M200 112 l2 -40', RZ.rez, 3) + zarez(201, 104) + napis(160, 30, 'sredina ostane odprta', RZ.ost) +
+    [[95, 80, -1], [80, 62, -1], [225, 80, 1], [240, 62, 1]].map(([x, y, sm]) => crta(`M${x} ${y} q${sm * 14} -6 ${sm * 26} 4`, RZ.ost, 2.5)).join('') + napis(16, 196, 'v sredino rastoče', RZ.rez, 'start') + napis(16, 210, 'odrežemo', RZ.rez, 'start'),
+  oreh: () => tla + crta('M160 228 L160 120', RZ.les, 12) +
+    [[-1, 130], [1, 128], [-1, 150], [1, 160]].map(([sm, y]) => crta(`M160 ${y} q${sm * 50} -20 ${sm * 110} -${y - 40}`, RZ.les, 6)).join('') +
+    crta('M160 124 q-10 -40 4 -90', RZ.les, 6) + crta('M160 150 q40 10 70 0', '#9aa5a1', 5, ' stroke-dasharray="6 4"') + zarez(172, 152) + napis(240, 178, 'suha ali polomljena veja'),
+  grm: () => tla +
+    [[-60, 1], [-40, 2], [-18, 3], [0, 1], [20, 2], [42, 3], [62, 2], [-28, 3]].map(([dx, st], i) => {
+      const b = st === 1 ? RZ.rez : st === 2 ? RZ.mlad : RZ.ost, w = st === 1 ? 6 : st === 2 ? 4.5 : 3;
+      return crta(`M160 228 q${dx * .3} -60 ${dx * 1.8} -${150 + (i % 3) * 20}`, b, w) + (st === 1 ? zarez(160 + dx * .05, 220) : '');
+    }).join('') + napis(160, 20, 'najstarejše odrežemo ob tleh') + napis(30, 214, 'mladi', RZ.ost, 'start') + napis(290, 214, 'starejši', RZ.mlad, 'end'),
+  malina: () => tla + '<line x1="10" y1="80" x2="310" y2="80" stroke="#9aa5a1" stroke-width="1.5"/>' + napis(306, 74, 'žica', '#55605c', 'end') +
+    [[70, 1], [110, 0], [140, 1], [175, 0], [205, 1], [240, 0], [270, 2]].map(([x, st]) => st === 1
+      ? crta(`M${x} 228 q4 -90 -2 -180`, RZ.rez, 4) + crta(`M${x - 2} 70 l-12 -10 M${x - 1} 100 l12 -8`, '#9a8a6a', 2) + zarez(x, 220)
+      : st === 2 ? crta(`M${x} 228 q3 -40 -2 -90`, RZ.rez, 2) + zarez(x, 220) : crta(`M${x} 228 q-4 -90 2 -170`, RZ.ost, 3.5)).join('') +
+    napis(160, 30, 'lanski (že rodili) ob tleh', RZ.rez) + napis(160, 46, 'novi poganjki ostanejo', RZ.ost),
+  jagoda: () => tla + crta('M160 228 L160 200', RZ.les, 6) +
+    [-50, -25, 0, 25, 50].map(a => `<ellipse cx="${160 + a}" cy="${170 - Math.abs(a) * .2}" rx="16" ry="10" fill="${Math.abs(a) === 50 ? '#c9b27a' : RZ.ost}"/>` + crta(`M160 200 L${160 + a} ${178 - Math.abs(a) * .2}`, RZ.ost, 2)).join('') +
+    crta('M172 212 q50 -4 90 6', RZ.rez, 2.5) + `<ellipse cx="270" cy="212" rx="12" ry="7" fill="${RZ.ost}"/>` + zarez(200, 210) +
+    crta('M148 212 q-50 -4 -90 6', RZ.rez, 2.5) + `<ellipse cx="50" cy="212" rx="12" ry="7" fill="${RZ.ost}"/>` + zarez(120, 210) +
+    napis(160, 120, 'stari listi in vreže', RZ.rez) + napis(160, 136, 'srčika ne poškodujemo', RZ.ost)
+};
+/* [ime, skupina, skica, kdaj, oblika, koraki, pazite] — okvirno */
+const SAD_REZ = [
+  ['Jablana', 'Drevesa', 'vreteno', 'Zimska rez februar–marec (pri mladih drevesih ob brstenju). Poleti julij–avgust odstranite vodne poganjke.', 'Vretenast grm: en vodilni poganjek, kratke vodoravne veje, spodaj daljše.',
+    ['Pustite en vodilni poganjek, konkurente odstranite.', 'Strme veje odstranite ali upognite vodoravno, ker vodoravne bolje rodijo.', 'Odstranite veje, ki rastejo v notranjost, navzdol ali se križajo.', 'Starejši, povešen rodni les pomladite: skrajšajte ga na mlajšo vejo.'],
+    'Ne krajšajte vseh poganjkov, ker to spodbudi bujno rast namesto rodnosti.'],
+  ['Hruška', 'Drevesa', 'vreteno', 'Februar–marec. Poleti odstranite pokončne vodne poganjke.', 'Vretenast grm ali piramida z vodilnim poganjkom.',
+    ['Hruške rastejo pokonci: veje upogibajte in privežite v vodoravno lego.', 'Odstranite konkurenčne vrhove in goste veje v sredini.', 'Ohranite kratke rodne vejice (ostroge), na njih so cvetni brsti.'],
+    'Ob sumu na hrušev ožig (počrnele, ukrivljene konice) orodje razkužite in sum prijavite.'],
+  ['Češnja', 'Drevesa', 'piramida', 'Poleti, takoj po obiranju (julij–avgust), ko se rane hitro celijo.', 'Piramidalna krošnja z vodilnim poganjkom in etažami ogrodnih vej.',
+    ['Odstranite konkurenčne vrhove in pokončne vodne poganjke.', 'Razredčite veje, ki rastejo v notranjost ali se križajo.', 'Previsoko drevo znižajte na stransko vejo.'],
+    'Pozimi ne režite: rane se slabo celijo, drevo se smoli in okuži.'],
+  ['Sliva', 'Drevesa', 'piramida', 'Spomladi ob začetku rasti ali poleti po obiranju.', 'Piramidalna ali sproščena krošnja.',
+    ['Redčite gosto krošnjo, da pride svetloba do plodov.', 'Odstranite suhe, bolne in navzdol rastoče veje.', 'Dolge poganjke skrajšajte le zmerno, slive rodijo na 2–3 let starem lesu.'],
+    'Izrežite veje z znaki šarke ali bolezni in jih ne kompostirajte.'],
+  ['Marelica', 'Drevesa', 'kotlasta', 'Poleti po obiranju ali spomladi ob cvetenju. Nikoli pozimi.', 'Kotlasta ali sproščena piramidalna krošnja.',
+    ['Odstranite poganjke, ki rastejo v sredino krošnje.', 'Redčite goste rodne poganjke.', 'Velike rane zgladite in jih premažite s cepilno smolo.'],
+    'Marelica je zelo občutljiva na rane (nenadno odmiranje, kap). Režite čim manj in le ob suhem vremenu.'],
+  ['Breskev', 'Drevesa', 'kotlasta', 'Vsako leto spomladi, ob cvetenju (marec–april), ko vidite cvetne brste.', 'Kotlasta krošnja: 3–4 ogrodne veje, odprta sredina.',
+    ['Breskev rodi na enoletnih poganjkih, zato jih vsako leto obnavljamo.', 'Poganjke, ki so že rodili, odrežite na mlajši poganjek bližje veji.', 'Dolge rodne poganjke skrajšajte za približno tretjino.', 'Odstranite poganjke, ki rastejo v sredino.'],
+    'Breskev brez vsakoletne rezi hitro ostari in rodi samo na koncih vej.'],
+  ['Oreh', 'Drevesa', 'oreh', 'Samo poleti (junij–avgust). Spomladi močno solzi.', 'Naravna, velika krošnja.',
+    ['Odstranite le suhe, polomljene in nizke moteče veje.', 'Večje veje odrežite v dveh korakih, da se skorja ne odtrga.'],
+    'Ne obrezujte vsako leto in ne krajšajte vrhov.'],
+  ['Ribez', 'Jagodičevje', 'grm', 'Pozimi (november–marec) ali takoj po obiranju.', 'Grm z 8–12 poganjki različne starosti.',
+    ['Vsako leto ob tleh odrežite 2–3 najstarejše poganjke (4 leta ali več).', 'Od novih poganjkov iz tal obdržite 2–3 najmočnejše.', 'Črni ribez rodi na mladem lesu: odstranite več starih poganjkov.'],
+    'Ne krajšajte vrhov vseh poganjkov, odstranjujte cele stare poganjke.'],
+  ['Kosmulja', 'Jagodičevje', 'grm', 'Pozimi ali po obiranju.', 'Grm z zračno, odprto sredino.',
+    ['Odstranite najstarejše poganjke ob tleh.', 'Razredčite sredino grma, da se zrak pretaka (manj plesni).', 'Odstranite poganjke, ki se vlečejo po tleh.'],
+    'Uporabljajte rokavice. Gost grm je bolj dovzeten za ameriško kosmuljevo plesen.'],
+  ['Malina', 'Jagodičevje', 'malina', 'Poletna malina takoj po obiranju. Jesenska (dvakrat rodna) pozimi.', 'Vrsta ob žici, 8–10 poganjkov na tekoči meter.',
+    ['Poletna: po obiranju ob tleh odrežite vse poganjke, ki so rodili.', 'Obdržite 8–10 najmočnejših novih poganjkov na meter, šibke odstranite.', 'Jesenska malina: pozimi odrežite vse poganjke ob tleh.'],
+    'Odrezanih poganjkov ne puščajte v nasadu, ker prenašajo bolezni.'],
+  ['Robida', 'Jagodičevje', 'malina', 'Po obiranju in spomladi.', 'Poganjki, razpeti po žicah.',
+    ['Po obiranju ob tleh odrežite poganjke, ki so rodili.', 'Obdržite 4–6 močnih novih poganjkov na rastlino.', 'Spomladi stranske poganjke skrajšajte na 2–3 brste.'],
+    'Poganjke sproti privezujte, sicer se zakoreninijo in razrastejo.'],
+  ['Ameriška borovnica', 'Jagodičevje', 'grm', 'Pozimi, v času mirovanja.', 'Grm s 6–10 poganjki različne starosti.',
+    ['Prvi 2–3 leti le odstranite šibke poganjke.', 'Nato vsako leto ob tleh odrežite 1–2 najstarejša poganjka.', 'Odstranite tanke, nizke in poležane poganjke.'],
+    'Rodi na enoletnem lesu, zato premočna rez zmanjša pridelek.'],
+  ['Jagoda', 'Jagodičevje', 'jagoda', 'Po obiranju (julij) in sproti med letom.', 'Posamezne rastline v vrsti.',
+    ['Sproti odstranjujte vreže, razen tistih, ki jih želite za nove sadike.', 'Po obiranju porežite stare liste nad srčikom.', 'Odstranite bolne in suhe liste.'],
+    'Ne poškodujte srčika (središča rastline), iz njega zrastejo novi listi.']
+];
+['Drevesa', 'Jagodičevje'].forEach(sk => {
+  const og = document.createElement('optgroup'); og.label = sk;
+  SAD_REZ.forEach((r, i) => r[1] === sk && og.appendChild(new Option(r[0], i)));
+  $('rezVrsta').appendChild(og);
+});
+function prikaziRezSad() {
+  const [ime, , skica, kdaj, oblika, koraki, pazite] = SAD_REZ[$('rezVrsta').value];
+  $('rezSlika').innerHTML = `<svg viewBox="0 0 320 240" role="img" aria-label="Skica rezi: ${ime}">${SKICE[skica]()}</svg>`;
+  $('rezOpis').innerHTML = `<h3 style="margin-top:0">${ime}</h3><dl><dt>Kdaj</dt><dd>${kdaj}</dd><dt>Oblika</dt><dd>${oblika}</dd>
+    <dt>Kako</dt><dd><ol style="margin:.2rem 0 0; padding-left:1.1rem">${koraki.map(k => `<li>${k}</li>`).join('')}</ol></dd><dt>Pazite</dt><dd>${pazite}</dd></dl>`;
+}
+$('rezVrsta').addEventListener('change', prikaziRezSad);
+prikaziRezSad();
+
 /* ===== GNOJENJE ===== */
 const GNOJ = {
   sad: { kdaj: [
@@ -1796,6 +1904,7 @@ const NASLOVI = {
   'sad-kol': ['Koledar opravil v sadovnjaku', 'Vsa opravila po mesecih: delo, sajenje, obiranje, varstvo in gnojenje.'],
   'sad-bol': ['Bolezni in škodljivci v sadovnjaku', 'Kdaj je nevarnost največja in kaj narediti.'],
   'sad-gnoj': ['Gnojenje sadovnjaka', 'Kdaj in kako gnojiti sadno drevje.'],
+  'sad-rez': ['Rez sadnega drevja in jagodičevja', 'Kdaj in kako obrezati posamezno vrsto, s skicami.'],
   'sad-baza': ['Sadne vrste', 'Sajenje, obiranje, razdalje in nasveti za posamezne sadne vrste.'],
   'vrt-kol': ['Koledar opravil na vrtu', 'Setev, sajenje, pobiranje, varstvo in gnojenje po mesecih.'],
   'vrt-bol': ['Bolezni in škodljivci na vrtu', 'Kdaj je nevarnost največja in kaj narediti.'],
@@ -1838,6 +1947,7 @@ const STRANI = [
   ['sad-kol', 'sad', 'kol', 'Koledar opravil', 'Delo, sajenje, obiranje, varstvo, gnojenje', 'sezona', 'sad'],
   ['sad-bol', 'sad', 'bol', 'Škropljenje in bolezni', 'Kdaj je nevarnost največja in kaj narediti', 'bolezni', 'sad'],
   ['sad-gnoj', 'sad', 'gnoj', 'Gnojenje', 'Kdaj in kako gnojiti sadno drevje', 'gnoj', 'sad'],
+  ['sad-rez', 'sad', 'rez', 'Rez in obrezovanje', 'Slikovno za drevesa in jagodičevje', 'sadrez'],
   ['sad-baza', 'sad', 'baza', 'Sadne vrste', 'Sajenje, obiranje, razdalje, nasveti', 'baza', 'sad'],
   ['vrt-kol', 'vrt', 'kol', 'Koledar opravil', 'Setev, sajenje, pobiranje, varstvo, gnojenje', 'sezona', 'vrt'],
   ['vrt-bol', 'vrt', 'bol', 'Škropljenje in bolezni', 'Kdaj je nevarnost največja in kaj narediti', 'bolezni', 'vrt'],
