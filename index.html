@@ -267,8 +267,8 @@
   details.poglavje > summary h2 { font-size: 1.3rem; }
   .skrij-meni { margin: 0 0 .8rem; padding: 0; border: 0; }
   .skrij-meni label { display: flex; gap: .5rem; align-items: center; font-weight: 400; margin: 0; padding: .3rem 0; }
-  .skrij-meni label:first-child { font-weight: 700; }
-  .skrij-meni label + label { padding-left: 1.6rem; }
+  .skrij-meni legend { font-weight: 700; padding: 0; }
+  .skrij-meni label { padding-left: 1.6rem; }
   .skrij-meni input { width: 1.2rem; height: 1.2rem; accent-color: var(--grozd); }
   .izbor[hidden], .izbor label[hidden] { display: none; }
   .izbor label { display: flex; gap: .35rem; align-items: center; font-weight: 400; margin: 0; }
@@ -1052,11 +1052,11 @@
   </section>
   <section>
     <h2 data-sl="Kaj pridelujete in redite">Kaj pridelujete in redite</h2>
-    <p class="namig" style="margin:0 0 .8rem" data-sl="Koledar, varstvo, priročnik in domača stran prikažejo samo to, kar označite.">Koledar, varstvo, priročnik in domača stran prikažejo samo to, kar označite.</p>
+    <p class="namig" style="margin:0 0 .8rem" data-sl="Odkljukajte, česar nimate. Področje brez kljukice se ne prikazuje, ostale strani pokažejo samo označeno.">Odkljukajte, česar nimate. Področje brez kljukice se ne prikazuje, ostale strani pokažejo samo označeno.</p>
     <div id="nImam"></div>
   </section>
   <section>
-    <h2 data-sl="Skrij menije in strani">Skrij menije in strani</h2>
+    <h2 data-sl="Skrij posamezne strani">Skrij posamezne strani</h2>
     <p class="namig" style="margin:0 0 .8rem" data-sl="Označite, česa ne želite videti. Skrito lahko kadar koli znova prikažete tukaj."></p>
     <div id="nSkrij"></div>
   </section>
@@ -2488,7 +2488,7 @@ const PREVOD = {
   "Domov": ["Home", "Start", "Početna", "Home", "Kezdőlap"],
   "Dnevnik": ["Diary", "Tagebuch", "Dnevnik", "Diario", "Napló"],
   "Kaj pridelujete in redite": ["What you grow and raise", "Was Sie anbauen und halten", "Što uzgajate", "Cosa coltivate e allevate", "Mit termeszt és tart"],
-  "Koledar, varstvo, priročnik in domača stran prikažejo samo to, kar označite.": ["The calendar, protection, handbook and home page show only what you tick.", "Kalender, Pflanzenschutz, Handbuch und Startseite zeigen nur, was Sie ankreuzen.", "Kalendar, zaštita, priručnik i početna stranica prikazuju samo ono što označite.", "Calendario, difesa, manuale e pagina iniziale mostrano solo ciò che selezionate.", "A naptár, a növényvédelem, a kézikönyv és a kezdőlap csak azt mutatja, amit bejelöl."],
+  "Odkljukajte, česar nimate. Področje brez kljukice se ne prikazuje, ostale strani pokažejo samo označeno.": ["Untick what you do not have. An area without a tick is not shown; other pages show only what is ticked.", "Entfernen Sie das Häkchen bei allem, was Sie nicht haben. Bereiche ohne Häkchen werden nicht angezeigt, andere Seiten zeigen nur Markiertes.", "Odznačite ono što nemate. Područje bez kvačice se ne prikazuje, ostale stranice prikazuju samo označeno.", "Togliete la spunta a ciò che non avete. Un'area senza spunta non viene mostrata, le altre pagine mostrano solo ciò che è selezionato.", "Vegye ki a pipát, ami nincs. A pipa nélküli terület nem jelenik meg, a többi oldal csak a bejelöltet mutatja."],
   "Nastavitve": ["Settings", "Einstellungen", "Postavke", "Impostazioni", "Beállítások"],
   "Še v meniju": ["More in", "Mehr unter", "Još u izborniku", "Altro in", "További:"],
   "Koledar opravil": ["Task calendar", "Arbeitskalender", "Kalendar radova", "Calendario lavori", "Munkanaptár"],
@@ -2576,6 +2576,7 @@ const PREVOD = {
   "Faza trte": ["Vine stage", "Rebstadium", "Faza loze", "Fase della vite", "Fenofázis"],
   "Pazite na": ["Watch out for", "Achten Sie auf", "Pazite na", "Attenzione a", "Figyeljen"],
   "opravil v mesecu": ["tasks in", "Arbeiten im", "radova u mjesecu", "lavori a", "teendő ebben a hónapban:"],
+  "Skrij posamezne strani": ["Hide individual pages", "Einzelne Seiten ausblenden", "Sakrij pojedine stranice", "Nascondi singole pagine", "Egyes oldalak elrejtése"],
   "Skrij menije in strani": ["Hide menus and pages", "Menüs und Seiten ausblenden", "Sakrij izbornike i stranice", "Nascondi menu e pagine", "Menük és oldalak elrejtése"],
   "Označite, česa ne želite videti. Skrito lahko kadar koli znova prikažete tukaj.": ["Tick what you do not want to see. You can show it again here at any time.", "Markieren Sie, was Sie nicht sehen möchten. Hier können Sie es jederzeit wieder einblenden.", "Označite što ne želite vidjeti. Skriveno možete ovdje bilo kada ponovno prikazati.", "Selezionate ciò che non volete vedere. Potete mostrarlo di nuovo qui in qualsiasi momento.", "Jelölje be, amit nem szeretne látni. Itt bármikor újra megjelenítheti."],
   "Jezik, lokacija, vreme, velikost pisave, prikaz menijev in podatki.": ["Language, location, weather, text size, menus shown and data.", "Sprache, Standort, Wetter, Schriftgröße, angezeigte Menüs und Daten.", "Jezik, lokacija, vrijeme, veličina slova, prikaz izbornika i podaci.", "Lingua, posizione, meteo, dimensione del testo, menu visibili e dati.", "Nyelv, hely, időjárás, betűméret, megjelenített menük és adatok."],
@@ -2850,7 +2851,7 @@ function zavihek(t) {
   let pogl = '';   // stara povezava na poglavje odpre priročnik s tem poglavjem
   if (POGLAVJE[t]) { pogl = t; t = POGLAVJE[t]; }
   const POSEBNE = { domov: 'domov', dnevnik: 'dnevnik-str', nastavitve: 'nastavitve-str' };   // strani zunaj glavnih menijev
-  if (!POSEBNE[t] && !STRAN[t]) t = 'domov';
+  if (!POSEBNE[t] && (!STRAN[t] || !vidna(t))) t = 'domov';   // skrito področje ali stran se ne odpre
   trenutna = t;
   const [, g, , , , plosca, p] = STRAN[t] || [t, '', '', '', '', POSEBNE[t]];
   const pri = (PRIROCNIK[t] || []).filter(vidna), plosce = pri.length ? pri.map(c => STRAN[c][5]) : [plosca];
@@ -2894,20 +2895,23 @@ $('nKraj').innerHTML = `<option value="">–</option>` + KRAJI.map(k => `<option
 function prikaziNastavitve() {
   $('nJezik').value = NAST.jezik; $('nPisava').value = NAST.pisava; $('nVreme').checked = !!NAST.vreme; $('nKraj').value = NAST.kraj;
   $('nLegaOpis').textContent = NAST.regija ? `${imeLokacije()}: ${T(LEGA[NAST.regija])}` : '';
-  $('nImam').innerHTML = Object.entries(IMAM).map(([p, moz]) => `<fieldset class="izbor" data-p="${p}"><legend>${T(MENIJI[p][0])}</legend>` +
-    moz.map(([v, ime]) => `<label><input type="checkbox" value="${v}"${imam(p, v) ? ' checked' : ''}> ${ime}</label>`).join('') + '</fieldset>').join('');
+  /* kljukica pri področju: brez nje je glavni meni skrit povsod (shranjeno v NAST.skrij) */
+  $('nImam').innerHTML = Object.entries(IMAM).map(([p, moz]) => { const ima = !NAST.skrij.includes(p);
+    return `<fieldset class="izbor" data-p="${p}"><legend><label><input type="checkbox" data-meni="${p}"${ima ? ' checked' : ''}> <b>${T(MENIJI[p][0])}</b></label></legend>` +
+      (ima ? moz.map(([v, ime]) => `<label><input type="checkbox" value="${v}"${imam(p, v) ? ' checked' : ''}> ${ime}</label>`).join('') : '') + '</fieldset>'; }).join('');
   const polje = (k, ime) => `<label><input type="checkbox" value="${k}"${NAST.skrij.includes(k) ? ' checked' : ''}> ${T(ime)}</label>`;
-  $('nSkrij').innerHTML = Object.entries(MENIJI).map(([g, [ime]]) => `<fieldset class="skrij-meni">${polje(g, ime)}` +
+  $('nSkrij').innerHTML = Object.entries(MENIJI).filter(([g]) => !NAST.skrij.includes(g)).map(([g, [ime]]) => `<fieldset class="skrij-meni"><legend>${T(ime)}</legend>` +
     STRANI.filter(r => r[1] === g).map(r => polje(r[0], r[3])).join('') + '</fieldset>').join('');
 }
 $('nJezik').onchange = () => { NAST.jezik = $('nJezik').value; nastShrani(); uporabiJezik(); zavihek('nastavitve'); };
 $('nImam').onchange = e => {
-  const f = e.target.closest('fieldset');
-  NAST.imam[f.dataset.p] = [...f.querySelectorAll(':checked')].map(c => c.value);
+  const f = e.target.closest('fieldset'), m = e.target.dataset.meni;
+  if (m) { NAST.skrij = NAST.skrij.filter(k => k !== m).concat(e.target.checked ? [] : [m]); nastShrani(); zgradiGlavni(); prikaziNastavitve(); return; }
+  NAST.imam[f.dataset.p] = [...f.querySelectorAll('input[value]:checked')].map(c => c.value);
   nastShrani(); uporabiImam();
 };
 $('nSkrij').onchange = () => {
-  NAST.skrij = [...$('nSkrij').querySelectorAll(':checked')].map(c => c.value);
+  NAST.skrij = [...NAST.skrij.filter(k => MENIJI[k]), ...[...$('nSkrij').querySelectorAll(':checked')].map(c => c.value)];   // skrita področja ostanejo
   nastShrani(); zgradiGlavni();
 };
 $('nPisava').onchange = () => { NAST.pisava = +$('nPisava').value; nastShrani(); uporabiPisavo(); };
