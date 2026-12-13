@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Svetovalec za vinograd, sadovnjak, vrt in njivo</title>
+<title>Svetovalec za vinograd, sadovnjak, vrt, njivo in živino</title>
 <style>
   :root {
     --galica: #1b7a8c;   /* modra galica */
@@ -123,9 +123,9 @@
   header h1 { padding-right: 3rem; }
   .ik svg { width: 100%; height: 100%; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .domov-g { position: absolute; top: 1rem; right: max(1.25rem, calc((100vw - 52rem) / 2)); width: 2.6rem; height: 2.6rem; padding: .45rem; background: rgba(255,255,255,.15); color: #fff; border-color: #fff; }
-  .glavni { display: grid; grid-template-columns: repeat(4, 1fr); gap: .45rem; margin-top: 1rem; max-width: 44rem; }
-  .glavni button { display: flex; flex-direction: column; align-items: center; gap: .25rem; background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.7); font-size: .9rem; font-weight: 800; padding: .55rem .2rem .45rem; }
-  .glavni .ik { width: 2rem; height: 2rem; }
+  .glavni { display: grid; grid-template-columns: repeat(5, 1fr); gap: .45rem; margin-top: 1rem; max-width: 44rem; }
+  .glavni button { display: flex; flex-direction: column; align-items: center; gap: .25rem; min-width: 0; letter-spacing: -.01em; background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.7); font-size: .78rem; font-weight: 800; padding: .55rem .1rem .45rem; }
+  .glavni .ik { width: 1.8rem; height: 1.8rem; }
   .glavni button.aktiven { background: #fff; color: var(--galica); border-color: #fff; }
   .glavni button[aria-expanded=true] { box-shadow: 0 0 0 3px var(--grozd); }
   .zavihki { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .4rem; margin-top: .6rem; max-width: 44rem; background: #fff; border-radius: 8px; padding: .5rem; }
@@ -888,6 +888,50 @@
   </section>
 </main>
 
+<main id="rod" role="tabpanel" hidden>
+  <section>
+    <h2>Izračun</h2>
+    <div class="mreza">
+      <div><label for="rodVrsta">Žival</label><select id="rodVrsta"></select></div>
+      <div><label for="rodDatum" id="rodDatumL">Datum pripusta</label><input type="date" id="rodDatum"></div>
+    </div>
+    <div class="izid" id="rodIzid"></div>
+  </section>
+  <section>
+    <h2>Trajanje po vrstah</h2>
+    <div style="overflow-x:auto"><table id="rodTabela"></table></div>
+    <p class="namig">Trajanje je povprečno. Mladiči se lahko rodijo ali izvalijo nekaj dni prej ali pozneje. Ob težavah pokličite veterinarja.</p>
+  </section>
+</main>
+
+<main id="zobv" role="tabpanel" hidden>
+  <section>
+    <h2>Vpis v evidenco imetnikov</h2>
+    <ul style="margin:0; padding-left:1.1rem">
+      <li>V <b>Evidenco imetnikov rejnih živali (EIRŽ)</b> se morajo vpisati imetniki goveda, kopitarjev, drobnice, prašičev, perutnine, kuncev in čebel. Vpis je brezplačen.</li>
+      <li>Pri perutnini in kuncih za lastno domačo porabo (hkrati največ 50 kljunov perutnine ali 50 kuncev, živali ne premikate, razen v klavnico za lastno porabo) lahko velja izjema. Preverite pri UVHVVR.</li>
+      <li>Spremembe podatkov sporočite najpozneje v <b>30 dneh</b>.</li>
+      <li>Vsako leto sporočite <b>število živali na dan 1. februarja</b> (Evidenca rejnih živali). Za govedo, kopitarje, prašiče in drobnico se podatki prevzamejo iz centralnih registrov.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Označevanje in registri</h2>
+    <ul style="margin:0; padding-left:1.1rem">
+      <li><b>Prašiče</b> lahko redite le v registriranem obratu. Označite jih z ušesno znamko čim prej po rojstvu, najkasneje pred premikom. Dogodke vpišite v register prašičev na gospodarstvu v 7 dneh in ga hranite vsaj 3 leta.</li>
+      <li><b>Ovce in koze</b> se individualno označijo in registrirajo v Centralnem registru drobnice, premiki se priglasijo.</li>
+      <li><b>Govedo</b> se vodi v Centralnem registru goveda (portal Volos).</li>
+      <li>Za <b>prodajo jajc</b> rejo kokoši nesnic registrirajte; za prodajo jajc in surovega mleka na domu registrirajte tudi živilski obrat.</li>
+    </ul>
+    <ul class="povezave">
+      <li><a href="https://www.gov.si/zbirke/storitve/vpis-v-evidenco-imetnikov-rejnih-zivali-eirz" target="_blank" rel="noopener">Vpis v EIRŽ</a></li>
+      <li><a href="https://www.gov.si/teme/identifikacija-in-registracija-prasicev/" target="_blank" rel="noopener">Prašiči</a></li>
+      <li><a href="https://www.gov.si/teme/identifikacija-in-registracija-drobnice/" target="_blank" rel="noopener">Drobnica</a></li>
+      <li><a href="https://www.gov.si/zbirke/storitve/dostop-do-portala-volos" target="_blank" rel="noopener">Portal Volos</a></li>
+    </ul>
+    <p class="namig">Povzetek uradnih strani UVHVVR (december 2026). Pred začetkom reje preverite aktualne pogoje.</p>
+  </section>
+</main>
+
 <main id="domov" role="tabpanel" hidden>
   <section>
     <div class="ploscice" id="ploscice"></div>
@@ -1581,7 +1625,7 @@ const NJIVA = [
   'Mirovanje. Preglejte shranjen krompir in odstranite gnile gomolje.'
 ];
 const KOL_VRT = ['rast', 'greda', 'notri', 'zel'];
-const KOL_IME = { vrtvar: 'Varstvo in gnojenje', vin: 'Vinograd', sad: 'Sadovnjak', rast: 'Rastlinjak', greda: 'Visoka greda', notri: 'Sadike v hiši', zel: 'Zelišča', njiva: 'Njiva' };
+const KOL_IME = { vrtvar: 'Varstvo in gnojenje', vin: 'Vinograd', sad: 'Sadovnjak', rast: 'Rastlinjak', greda: 'Visoka greda', notri: 'Sadike v hiši', zel: 'Zelišča', njiva: 'Njiva', ziv: 'Živina' };
 const VRT_STOLPCI = ['Sejemo', 'Sadimo', 'Pobiramo', 'Opravila'];
 const KOL_KLJUC = 'koledar-opravil';
 let kol;
@@ -1599,6 +1643,7 @@ function kolOpravila(k, m) {
     : k === 'sad' ? [['Delo', SADOVNJAK[m]], ['Sajenje', imena('sad', 2)], ['Obiramo', imena('sad', 3)], ...varstvo('sad', m), ['Gnojenje', gnojenje('sad', m)]]
     : k === 'njiva' ? [['Delo', NJIVA[m]], ['Setev in sajenje', imena('njiva', 2)], ['Spravilo', imena('njiva', 3)], ...varstvo('njiva', m), ['Gnojenje', gnojenje('njiva', m)]]
     : k === 'vrtvar' ? [...varstvo('vrt', m), ['Gnojenje', gnojenje('vrt', m)]]
+    : k === 'ziv' ? [['Delo', ZIV[m]]]
     : k === 'notri' || k === 'zel' ? [['', VRT[m][k]]]
     : VRT[m][k].map((t, i) => [VRT_STOLPCI[i], t]);
   return o.filter(([, t]) => t && t !== '—' && t !== 'Prepovedano.');
@@ -1637,6 +1682,7 @@ $('kolSeznam').addEventListener('change', e => {
 
 /* grafični letni pregled: vrstice [oznaka, celice] po skupinah; klik na mesec izbere mesec */
 function grafVrstice(p) {
+  if (p === 'ziv') return [];   // živina: brez letnega grafa
   const m12 = f => [...Array(12).keys()].filter(f);
   const vrt = k => [KOL_IME[k], bazaTrak(m12(m => VRT[m][k][0] !== '—' || VRT[m][k][1] !== '—'), m12(m => VRT[m][k][2] !== '—'))];
   const bol = BOL[p] ? [['Bolezni in škodljivci', BOL[p].map(([ime, , n]) => [ime, [...n].map(x => `<span class="n${x}"></span>`).join('')])]] : [];
@@ -1648,6 +1694,8 @@ function grafVrstice(p) {
   return [[p === 'sad' ? 'Sajenje in obiranje' : 'Setev in spravilo', BAZA[p].map(([ime, , a, b]) => [ime, bazaTrak(a, b)])], ...bol, ['Gnojenje', g]];
 }
 function prikaziGraf(p, m) {
+  $('kolGraf').hidden = !grafVrstice(p).length;
+  if ($('kolGraf').hidden) return;
   const celice = h => h.replace(/<span class="([^"]*)"/g, (x, c) => `<span class="${c}"`).split('</span>')
     .map((x, i) => i === m ? x.replace('<span class="', '<span class="izbran ') : x).join('</span>');
   $('kolGraf').innerHTML = `<div class="graf-v"><span></span><div class="trak glava">${[...'JFMAMJJASOND'].map((c, i) => `<span data-m="${i}" class="${i === m ? 'izbran' : ''}">${c}</span>`).join('')}</div></div>` +
@@ -2010,6 +2058,54 @@ function etikete() {
 $('etTiskaj').onclick = () => { etikete(); print(); };
 setTimeout(etikete);   // po koncu skripte, ko so ikone že definirane
 
+/* ===== ŽIVINA ===== */
+/* opravila po mesecih (okvirno) */
+const ZIV = [
+  'Voda ne sme zamrzniti, nastilja naj bo suha. Preverite zaloge krme do paše.',
+  'Sporočite število živali na dan 1. februarja. Priprava na jagnjitve in jaritve. Nasad jajc za zgodnje piščance.',
+  'Valjenje piščancev in račk. Čiščenje in beljenje hlevov in kokošnjakov. Obrezovanje parkljev drobnici pred pašo.',
+  'Postopen prehod na pašo, da ne pride do napenjanja. Pregled ograj in napajališč.',
+  'Paša in prva košnja. Zatiranje zajedavcev po posvetu z veterinarjem.',
+  'Senca in sveža voda ob vročini. Striženje ovc. Košnja.',
+  'Vročina: dovolj vode, senca in zračenje hlevov. Zatiranje muh.',
+  'Spravilo sena za zimo. Pregled zdravja živali po vročini.',
+  'Kokoši se golijo in nesejo manj. Jesenski pripust ovc in koz. Priprava zimskih prostorov.',
+  'Konec paše in postopen prehod na zimsko krmo. Čiščenje hlevov pred zimo.',
+  'Koline v hladnem vremenu. Zaščita napajalnikov pred zmrzaljo.',
+  'Kratki dnevi: kokoši nesejo manj. Pregled zalog krme in nastilja.'
+];
+/* [žival, trajanje v dneh, beseda za začetek, beseda za rojstvo, mejniki [dan pred koncem ali od začetka, besedilo]] */
+const ROD = [
+  ['Krava', 283, 'pripusta ali osemenitve', 'telitev', [[-56, 'zasušitev krave (okoli 8 tednov pred telitvijo)']]],
+  ['Svinja', 114, 'pripusta', 'prasitev', [[-7, 'svinjo preselite v prasilni boks']]],
+  ['Ovca', 150, 'pripusta', 'jagnjitev', []],
+  ['Koza', 150, 'pripusta', 'jaritev', []],
+  ['Kobila', 340, 'pripusta', 'žrebitev', []],
+  ['Kunka', 31, 'pripusta', 'kotitev', [[-4, 'v kletko dajte gnezdilnik in seno']]],
+  ['Kokoš (valjenje)', 21, 'nasada jajc', 'izvalitev', [[7, 'presvetlite jajca in odstranite neoplojena'], [18, 'prenehajte obračati jajca, povečajte vlago']]],
+  ['Raca', 28, 'nasada jajc', 'izvalitev', [[25, 'prenehajte obračati jajca']]],
+  ['Muškatna raca', 35, 'nasada jajc', 'izvalitev', [[31, 'prenehajte obračati jajca']]],
+  ['Gos', 30, 'nasada jajc', 'izvalitev', [[27, 'prenehajte obračati jajca']]],
+  ['Puran', 28, 'nasada jajc', 'izvalitev', [[25, 'prenehajte obračati jajca']]],
+  ['Prepelica', 17, 'nasada jajc', 'izvalitev', [[14, 'prenehajte obračati jajca']]]
+];
+ROD.forEach((r, i) => $('rodVrsta').add(new Option(r[0], i)));
+$('rodDatum').value = new Date().toISOString().slice(0, 10);
+const rodDan = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };   // koledarski dnevi, neodvisno od premika ure
+const rodFmt = d => d.toLocaleDateString('sl-SI', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
+function prikaziRod() {
+  const [ime, dni, zac, kon, mej] = ROD[$('rodVrsta').value], d = $('rodDatum').value;
+  $('rodDatumL').textContent = 'Datum ' + zac;
+  if (!d) { $('rodIzid').innerHTML = '<p>Vnesite datum.</p>'; return; }
+  const z = new Date(d + 'T12:00'), k = rodDan(z, dni), danes = new Date(), ostane = Math.round((k - danes) / 864e5);
+  $('rodIzid').innerHTML = `<dl><dt>Pričakovana ${kon}</dt><dd>${rodFmt(k)}</dd><dt>Trajanje</dt><dd>${dni} dni</dd>
+    <dt>Do ${kon === 'izvalitev' ? 'izvalitve' : 'tega dne'}</dt><dd>${ostane > 0 ? `še ${ostane} dni` : ostane === 0 ? 'danes' : `pred ${-ostane} dnevi`}</dd>
+    ${mej.map(([n, t]) => `<dt>${rodFmt(rodDan(n < 0 ? k : z, n))}</dt><dd style="text-align:left; font-weight:400">${t}</dd>`).join('')}</dl>`;
+}
+$('rodTabela').innerHTML = '<tr><th>Žival</th><th>Trajanje</th></tr>' + ROD.map(([ime, dni, , kon]) => `<tr><td>${ime}</td><td>${dni} dni (${kon})</td></tr>`).join('');
+['rodVrsta', 'rodDatum'].forEach(id => $(id).addEventListener('input', prikaziRod));
+prikaziRod();
+
 /* ===== GNOJENJE ===== */
 const GNOJ = {
   sad: { kdaj: [
@@ -2070,6 +2166,9 @@ const NASLOVI = {
   'njiva-kol': ['Koledar opravil na njivi', 'Vsa opravila po mesecih: delo, setev, spravilo, varstvo in gnojenje.'],
   'njiva-bol': ['Bolezni in škodljivci na njivi', 'Kdaj je nevarnost največja in kaj narediti.'],
   'njiva-gnoj': ['Gnojenje njive', 'Hlevski gnoj, dušik in kolobar.'],
+  'ziv-kol': ['Koledar opravil v živinoreji', 'Opravila po mesecih za perutnino, prašiče, govedo, drobnico in kunce.'],
+  'ziv-rod': ['Brejost in valjenje', 'Vnesite datum pripusta ali nasada jajc in izveste, kdaj pričakovati mladiče.'],
+  'ziv-obv': ['Obveznosti rejca', 'Vpis v evidenco imetnikov, označevanje živali in sporočanje staleža.'],
   'njiva-baza': ['Poljščine', 'Setev, spravilo, razdalje in nasveti za posamezne poljščine.']
 };
 /* stare povezave */
@@ -2086,6 +2185,8 @@ const IK = {
   bol: 'M9 9a3 3 0 1 1 6 0v6a3 3 0 1 1-6 0zM9 11H5M9 15H5M15 11h4M15 15h4M10 6 8 3M14 6l2-3',
   gnoj: 'M6 8h12l-1 12H7zM8 8V6a4 4 0 0 1 8 0v2M10 13c0 2 1 3 2 4 1-1 2-2 2-4-1-1-3-1-4 0z',
   rez: 'M6 6m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M6 18m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M8 8l12 10M8 16 20 6',
+  ziv: 'M6 7 3 4M18 7l3-3M7 7h10v6a5 5 0 0 1-10 0zM9.5 16h5M10 10.5h.01M14 10.5h.01M8 7c0-2 1-3 2-3M16 7c0-2-1-3-2-3',
+  rod: 'M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z',
   klet: 'M7 3h10c2 4 2 14 0 18H7C5 17 5 7 7 3zM5.6 8h12.8M5.6 16h12.8M12 3v18',
   obnova: 'M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5',
   baza: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01'
@@ -2093,7 +2194,7 @@ const IK = {
 const ikona = k => `<span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${IK[k]}"/></svg></span>`;
 
 /* glavni meniji in podstrani: [ključ, glavni meni, ikona, ime v podmeniju, kratek opis, plošča, področje] */
-const MENIJI = { vin: ['Vinograd', '#5a2444'], sad: ['Sadovnjak', '#b5452b'], vrt: ['Vrt', '#5e7f2e'], njiva: ['Njiva', '#a07a1c'] };
+const MENIJI = { vin: ['Vinograd', '#5a2444'], sad: ['Sadovnjak', '#b5452b'], vrt: ['Vrt', '#5e7f2e'], njiva: ['Njiva', '#a07a1c'], ziv: ['Živina', '#7a5230'] };
 const STRANI = [
   ['vin-kol', 'vin', 'kol', 'Koledar opravil', 'Delo in gnojenje po mesecih, s kljukicami', 'sezona', 'vin'],
   ['trta', 'vin', 'skr', 'Škropilni svetovalec', 'Faza trte, sredstva, odmerki, dnevnik, koledar bolezni', 'trta'],
@@ -2113,9 +2214,12 @@ const STRANI = [
   ['njiva-kol', 'njiva', 'kol', 'Koledar opravil', 'Delo, setev, spravilo, varstvo, gnojenje', 'sezona', 'njiva'],
   ['njiva-bol', 'njiva', 'bol', 'Škropljenje in bolezni', 'Kdaj je nevarnost največja in kaj narediti', 'bolezni', 'njiva'],
   ['njiva-gnoj', 'njiva', 'gnoj', 'Gnojenje', 'Hlevski gnoj, dušik, kolobar', 'gnoj', 'njiva'],
-  ['njiva-baza', 'njiva', 'baza', 'Poljščine', 'Setev, spravilo, razdalje, nasveti', 'baza', 'njiva']
+  ['njiva-baza', 'njiva', 'baza', 'Poljščine', 'Setev, spravilo, razdalje, nasveti', 'baza', 'njiva'],
+  ['ziv-kol', 'ziv', 'kol', 'Koledar opravil', 'Opravila v hlevu in kokošnjaku po mesecih', 'sezona', 'ziv'],
+  ['ziv-rod', 'ziv', 'rod', 'Brejost in valjenje', 'Izračun datuma telitve, prasitve, izvalitve', 'rod'],
+  ['ziv-obv', 'ziv', 'klet', 'Obveznosti rejca', 'Vpis v evidenco, označevanje, stalež', 'zobv']
 ];
-NASLOVI.domov = ['Svetovalec za vinograd, sadovnjak, vrt in njivo', 'Kaj je na vrsti ta mesec. Tapnite meni za podrobnosti.'];
+NASLOVI.domov = ['Svetovalec za vinograd, sadovnjak, vrt, njivo in živino', 'Kaj je na vrsti ta mesec. Tapnite meni za podrobnosti.'];
 const STRAN = Object.fromEntries(STRANI.map(r => [r[0], r]));
 const gumbStrani = (t, cel) => { const [, , ik, ime, opis] = STRAN[t];
   return `<button data-t="${t}"${cel ? ' role="tab"' : ''}>${ikona(ik)}${cel ? `<span><b>${ime}</b><small>${opis}</small></span>` : ime}</button>`; };
@@ -2145,7 +2249,8 @@ function prikaziDomov() {
   $('ploscice').innerHTML = Object.entries(MENIJI).map(([g, [ime, barva]]) => {
     const n = (g === 'vrt' ? [...KOL_VRT, 'vrtvar'] : [g]).reduce((v, k) => v + kolOpravila(k, m).length, 0);
     let t;
-    if (g === 'vin') {
+    if (g === 'ziv') t = 'Kdaj pričakovati mladiče, izračunate v razdelku Brejost in valjenje.';
+    else if (g === 'vin') {
       const x = m + (new Date().getDate() - 1) / 31, f = FAZE_K.find(f => x >= f.a && x < f.b);
       t = f ? `Faza trte: <strong>${f.ime}</strong>.` : 'Trta miruje, škropljenje ni potrebno.';
     } else {
