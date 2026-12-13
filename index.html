@@ -165,9 +165,6 @@
   .meseci { display: flex; gap: .35rem; overflow-x: auto; padding-bottom: .4rem; margin: 1rem 0 0; }
   .meseci button { flex: 0 0 auto; padding: .45rem .6rem; }
   .meseci button[aria-pressed=true] { background: var(--galica); color: #fff; }
-  .vrt-blok { margin: 0 0 .9rem; }
-  .vrt-blok:last-child { margin-bottom: 0; }
-  .vrt-blok b { display: block; font-size: .85rem; color: var(--list); }
   /* sezonski koledar: seznam opravil s kljukicami */
   .izbor { display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin: 0 0 .8rem; padding: 0; border: 0; }
   .izbor legend { font-weight: 600; font-size: .95rem; padding: 0; margin-bottom: .4rem; }
@@ -622,12 +619,7 @@
     <details class="korak" open data-k="5">
     <summary><h2>5. Dnevnik škropljenj</h2></summary>
     <div id="dnevnik"></div>
-    <div class="gumbi">
-      <button id="izvozi">Shrani kopijo dnevnika</button>
-      <button id="uvozi">Naloži kopijo</button>
-      <input type="file" id="datoteka" accept=".json,application/json" hidden>
-    </div>
-    <p class="namig">Dnevnik je shranjen samo v tem brskalniku. Kopija je datoteka, ki jo lahko shranite ali prenesete na drug telefon.</p>
+    <p class="namig">Dnevnik je shranjen samo v tem brskalniku. Kopijo vseh podatkov shranite v <a href="#dnevnik">Dnevniku</a> (razdelek Varnostna kopija).</p>
   </details>
   </section>
 
@@ -1491,26 +1483,6 @@ $('dnevnik').addEventListener('click', e => {
 });
 
 /* --- varnostna kopija dnevnika --- */
-$('izvozi').onclick = () => {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(dnevnik, null, 1)], { type: 'application/json' }));
-  a.download = `dnevnik-skropljenj-${isoDanes()}.json`;
-  a.click();
-  URL.revokeObjectURL(a.href);
-};
-$('uvozi').onclick = () => $('datoteka').click();
-$('datoteka').onchange = async e => {
-  try {
-    const vnosi = JSON.parse(await e.target.files[0].text());
-    if (!Array.isArray(vnosi) || !vnosi.every(z => /^\d{4}-\d{2}-\d{2}$/.test(z.d) && BOLEZNI[z.b] && z.n && typeof z.f === 'string')) throw 0;
-    if (dnevnik.length && !confirm(`Zamenjam ${dnevnik.length} vnosov v dnevniku z ${vnosi.length} vnosi iz kopije?`)) return;
-    dnevnik = vnosi;
-    shrani(); prikaziDnevnik(); napolniZadnjo(); prikaziSeznam();
-  } catch (err) {
-    alert('Datoteka ni veljavna kopija dnevnika.');
-  }
-  e.target.value = '';
-};
 
 /* --- povezave med deli strani --- */
 $('faze').addEventListener('change', () => { prikaziProgram(); prikaziSeznam(); nastaviVodo(); izracun(); });
@@ -1552,6 +1524,7 @@ document.querySelectorAll('main > section').forEach((sec, i) => {
   while (d.nextSibling) d.appendChild(d.nextSibling);
 });
 const KORAKI = document.querySelectorAll('details.korak');
+localStorage.removeItem('koraki-zaprti');   // star zapis stanja razdelkov, nadomeščen s 'koraki-stanje'
 let korakiStanje = {};
 try { korakiStanje = JSON.parse(localStorage.getItem('koraki-stanje')) || {}; } catch (e) {}
 KORAKI.forEach(d => { if (d.dataset.k in korakiStanje) d.open = !!korakiStanje[d.dataset.k]; });
