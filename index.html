@@ -120,19 +120,23 @@
   .slika figcaption { font-size: .9rem; font-weight: 700; margin-top: .3rem; }
   /* meni: ikone, klik na glavni meni odpre podmeni */
   header { position: relative; z-index: 20; }
-  header h1 { padding-right: 6rem; }
+  header h1 { padding-right: 9rem; min-height: 2.8rem; }
   /* ozka glava: pritrjena na vrh, ko velika glava odide z zaslona; prostor zanjo drži odmik telesa, zato se vsebina ne premakne */
   header.mala { position: fixed; top: 0; left: 0; right: 0; padding-top: .5rem; padding-bottom: .5rem; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
-  header.mala h1 { font-size: 1.05rem; margin: 0; padding-right: 5.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  header.mala h1 { font-size: 1.05rem; margin: 0; min-height: 0; padding-right: 8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   header.mala #podnaslov { display: none; }
   header.mala .glavni { margin-top: .4rem; }
   header.mala .glavni button { flex-direction: row; justify-content: center; padding: .3rem .1rem; font-size: .7rem; }
   header.mala .glavni .ik { width: 1.2rem; height: 1.2rem; }
   header.mala .glavni b { display: none; }
-  header.mala .domov-g, header.mala .dnev-g { top: .3rem; width: 2.1rem; height: 2.1rem; padding: .3rem; }
+  header.mala .domov-g, header.mala .dnev-g, header.mala .nast-g { top: .3rem; width: 2.1rem; height: 2.1rem; padding: .3rem; }
   .zavihki { max-height: 65vh; overflow-y: auto; }
   main section, main details, #kolSeznam { scroll-margin-top: 6rem; }
   .dnev-g.aktiven { background: #fff; color: var(--galica); }
+  .nast-g { position: absolute; top: 1rem; right: calc(max(1.25rem, calc((100vw - 52rem) / 2)) + 6rem); width: 2.6rem; height: 2.6rem; padding: .45rem; background: rgba(255,255,255,.15); color: #fff; border-color: #fff; }
+  .nast-g.aktiven { background: #fff; color: var(--galica); }
+  header.mala .nast-g { right: calc(max(1.25rem, calc((100vw - 52rem) / 2)) + 5.2rem); }
+  header.mala .dnev-g { right: calc(max(1.25rem, calc((100vw - 52rem) / 2)) + 2.6rem); }
   .dnev-g { position: absolute; top: 1rem; right: calc(max(1.25rem, calc((100vw - 52rem) / 2)) + 3rem); width: 2.6rem; height: 2.6rem; padding: .45rem; background: rgba(255,255,255,.15); color: #fff; border-color: #fff; }
   .ik svg { width: 100%; height: 100%; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .domov-g { position: absolute; top: 1rem; right: max(1.25rem, calc((100vw - 52rem) / 2)); width: 2.6rem; height: 2.6rem; padding: .45rem; background: rgba(255,255,255,.15); color: #fff; border-color: #fff; }
@@ -229,6 +233,16 @@
   .pas i { display: block; height: .8rem; border-radius: 2px; background: var(--b, var(--galica)); }
   #tisk table { width: 100%; border-collapse: collapse; font-size: 9pt; }
   #tisk th, #tisk td { border: 1px solid #999; padding: 1.5mm; text-align: left; }
+  /* vreme na domači strani */
+  .vreme { background: #fff; border-radius: 8px; padding: .8rem 1rem; margin: 0 0 1rem; }
+  .vreme h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
+  .vreme-dni { display: grid; grid-template-columns: repeat(5, 1fr); gap: .3rem; text-align: center; font-size: .85rem; }
+  .vreme-dni b { display: block; font-size: .8rem; color: #55605c; }
+  .vreme-dni .ik-v { font-size: 1.6rem; line-height: 1.3; }
+  .vreme-dni .mm { color: #1d6a7a; font-size: .78rem; }
+  .vreme-opoz { margin: .7rem 0 0; padding: .5rem .7rem; border-left: 4px solid var(--grozd); background: #fbe9e4; border-radius: 4px; font-size: .88rem; }
+  html.pisava-1 { font-size: 112.5%; }
+  html.pisava-2 { font-size: 125%; }
   .gnoj-m { padding: .7rem 0; border-top: 1px solid var(--crta); }
   .gnoj-m:first-child { border-top: 0; }
   /* koraki škropilnega svetovalca: razširi in skrči */
@@ -257,6 +271,7 @@
 <header>
   <button class="domov-g" id="domovGumb" aria-label="Domov"></button>
   <button class="dnev-g" id="dnevGumb" aria-label="Dnevnik"></button>
+  <button class="nast-g" id="nastGumb" aria-label="Nastavitve"></button>
   <h1 id="naslov">Škropilni svetovalec za vinsko trto</h1>
   <p id="podnaslov">Pet korakov: faza trte, kaj škropiti, katero sredstvo, koliko in zapis v dnevnik.</p>
   <nav class="glavni" id="glavni" aria-label="Glavni meni"></nav>
@@ -1017,8 +1032,42 @@
   </section>
 </main>
 
+<main id="nastavitve-str" role="tabpanel" hidden>
+  <section>
+    <h2 data-sl="Jezik">Jezik</h2>
+    <select id="nJezik" aria-label="Jezik"><option value="sl">Slovenščina</option><option value="en">English</option><option value="de">Deutsch</option><option value="hr">Hrvatski</option></select>
+    <p class="namig" data-sl="Meniji in naslovi so prevedeni. Vsebina strani je v slovenščini: za prevod celotne strani v brskalniku Chrome tapnite ⋮ in nato Prevedi."></p>
+  </section>
+  <section>
+    <h2 data-sl="Lokacija">Lokacija</h2>
+    <label for="nKraj" data-sl="Kraj">Kraj</label>
+    <select id="nKraj"></select>
+    <div class="gumbi" style="margin-top:.6rem"><button id="nGps" type="button" data-sl="Uporabi mojo lokacijo (GPS)">Uporabi mojo lokacijo (GPS)</button></div>
+    <p class="namig" id="nLegaOpis"></p>
+  </section>
+  <section>
+    <h2 data-sl="Velikost pisave">Velikost pisave</h2>
+    <select id="nPisava" aria-label="Velikost pisave"><option value="0" data-sl="Običajna">Običajna</option><option value="1" data-sl="Večja">Večja</option><option value="2" data-sl="Največja">Največja</option></select>
+  </section>
+  <section>
+    <h2 data-sl="Vreme">Vreme</h2>
+    <label style="display:flex; gap:.5rem; align-items:center; font-weight:400"><input type="checkbox" id="nVreme"> <span data-sl="Prikaži vreme in opozorila na domači strani">Prikaži vreme in opozorila na domači strani</span></label>
+    <p class="namig" data-sl="Vremenska napoved: Open-Meteo (podatki za lokacijo, osveženi vsake 3 ure)."></p>
+  </section>
+  <section>
+    <h2 data-sl="Podatki">Podatki</h2>
+    <p style="margin-top:0" data-sl="Podatki so shranjeni samo v tem brskalniku. Pred brisanjem shranite varnostno kopijo."></p>
+    <div class="gumbi"><button data-t="dnevnik" type="button" data-sl="Varnostna kopija v Dnevniku">Varnostna kopija v Dnevniku</button><button id="nBrisi" type="button" style="color:#b3261e; border-color:#b3261e" data-sl="Izbriši vse podatke">Izbriši vse podatke</button></div>
+  </section>
+  <section>
+    <h2 data-sl="O strani">O strani</h2>
+    <p style="margin-top:0"><span data-sl="Različica">Različica</span>: <span class="razlicica"></span></p>
+  </section>
+</main>
+
 <main id="domov" role="tabpanel" hidden>
   <section>
+    <div class="vreme" id="vreme" hidden></div>
     <div class="ploscice" id="ploscice"></div>
   </section>
 </main>
@@ -1084,6 +1133,7 @@
       <label><input type="checkbox" value="ceb" checked> Čebele</label>
     </fieldset>
     <div class="graf" id="kolGraf"></div>
+    <p class="namig" id="kolLega" hidden></p>
     <div class="meseci" id="kolMeseci"></div>
     <div class="izid" id="kolSeznam"></div>
     <p class="namig">Odkljukana opravila si zapomni ta telefon (za vsako leto posebej). Termini so okvirni za nižine severovzhodne Slovenije; v toplejših legah je vse nekoliko prej, v višjih kasneje.</p>
@@ -1093,7 +1143,7 @@
 <footer>
   <nav class="sorodne" id="sorodne" aria-label="Povezane strani"></nav>
   <p id="nogaTrta"><strong>Podatki so okvirni in služijo kot primer.</strong> Registracije sredstev se spreminjajo. Pred uporabo preverite register FFS in upoštevajte etiketo sredstva: odmerek, karenco, največje število škropljenj in dovoljene razvojne faze. Roke škropljenj uskladite z obvestili opazovalno-napovedovalne službe.</p>
-  <p>Zadnja posodobitev strani: december 2026.</p>
+  <p><span data-sl="Različica">Različica</span>: <span class="razlicica"></span></p>
 </footer>
 
 <div id="tisk" aria-hidden="true"></div>
@@ -1519,7 +1569,7 @@ document.querySelectorAll('main > section').forEach((sec, i) => {
   if (!h) return;   // razdelki brez stalnega naslova (npr. domača stran) ostanejo odprti
   const d = document.createElement('details'), sum = document.createElement('summary');
   d.className = 'korak'; d.dataset.k = sec.closest('main').id + '-' + i;
-  d.open = sec.closest('main').id === 'dnevnik-str' || sec === sec.closest('main').querySelector(':scope > section');   // privzeto odprt le prvi razdelek strani (v dnevniku vsi)
+  d.open = ['dnevnik-str', 'nastavitve-str'].includes(sec.closest('main').id) || sec === sec.closest('main').querySelector(':scope > section');   // privzeto odprt le prvi razdelek strani (v dnevniku vsi)
   h.before(d); sum.appendChild(h); d.appendChild(sum);
   while (d.nextSibling) d.appendChild(d.nextSibling);
 });
@@ -1816,6 +1866,7 @@ function prikaziKoledar() {
   let vse = 0, narejeno = 0, html = '';
   const p = kolPodrocje, sk = KOL_SKUP[p], izbor = sk ? [...sk[0].filter(k => kol.izbor.includes(k)), sk[1]] : [p];
   $('kolIzbor').hidden = !sk;
+  $('kolLega').hidden = !NAST.regija; $('kolLega').textContent = NAST.regija ? `${imeLokacije()}: ${T(LEGA[NAST.regija])}` : '';
   if (sk) { $('kolLegenda').textContent = sk[2]; $('kolIzbor').querySelectorAll('label').forEach(l => l.hidden = !sk[0].includes(l.firstElementChild.value)); }
     izbor.forEach(k => {
     const o = kolOpravila(k, m);
@@ -2298,6 +2349,7 @@ const IK = {
   gnoj: 'M6 8h12l-1 12H7zM8 8V6a4 4 0 0 1 8 0v2M10 13c0 2 1 3 2 4 1-1 2-2 2-4-1-1-3-1-4 0z',
   rez: 'M6 6m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M6 18m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M8 8l12 10M8 16 20 6',
   ziv: 'M6 7 3 4M18 7l3-3M7 7h10v6a5 5 0 0 1-10 0zM9.5 16h5M10 10.5h.01M14 10.5h.01M8 7c0-2 1-3 2-3M16 7c0-2-1-3-2-3',
+  nast: 'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4',
   dnev: 'M5 4a1 1 0 0 1 1-1h13v15H6a1 1 0 0 0-1 1zM5 19a2 2 0 0 0 2 2h12v-3M9 7h6M9 10.5h6',
   rod: 'M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z',
   klet: 'M7 3h10c2 4 2 14 0 18H7C5 17 5 7 7 3zM5.6 8h12.8M5.6 16h12.8M12 3v18',
@@ -2305,6 +2357,153 @@ const IK = {
   baza: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01'
 };
 const ikona = k => `<span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${IK[k]}"/></svg></span>`;
+
+/* ===== NASTAVITVE: jezik, lokacija, pisava, vreme ===== */
+const RAZLICICA = '13. 12. 2026';
+const PREVOD = {
+  "Vinograd": ["Vineyard", "Weinberg", "Vinograd"],
+  "Sadovnjak": ["Orchard", "Obstgarten", "Voćnjak"],
+  "Vrt": ["Garden", "Garten", "Vrt"],
+  "Njiva": ["Field", "Acker", "Njiva"],
+  "Živina": ["Livestock", "Tiere", "Stoka"],
+  "Domov": ["Home", "Start", "Početna"],
+  "Dnevnik": ["Diary", "Tagebuch", "Dnevnik"],
+  "Nastavitve": ["Settings", "Einstellungen", "Postavke"],
+  "Še v meniju": ["More in", "Mehr unter", "Još u izborniku"],
+  "Koledar opravil": ["Task calendar", "Arbeitskalender", "Kalendar radova"],
+  "Škropilni svetovalec": ["Spraying advisor", "Spritzberater", "Savjetnik za prskanje"],
+  "Gnojenje": ["Fertilising", "Düngung", "Gnojidba"],
+  "Rez trte": ["Vine pruning", "Rebschnitt", "Rezidba loze"],
+  "Prenova vinograda": ["Vineyard renewal", "Weinbergerneuerung", "Obnova vinograda"],
+  "Kletarjenje": ["Winemaking", "Kellerwirtschaft", "Podrumarstvo"],
+  "Škropljenje in bolezni": ["Spraying and diseases", "Pflanzenschutz und Krankheiten", "Prskanje i bolesti"],
+  "Rez in obrezovanje": ["Pruning", "Obstbaumschnitt", "Rezidba"],
+  "Sadne vrste": ["Fruit species", "Obstarten", "Voćne vrste"],
+  "Vrtnine in zelišča": ["Vegetables and herbs", "Gemüse und Kräuter", "Povrće i začinsko bilje"],
+  "Poljščine": ["Field crops", "Ackerkulturen", "Ratarske kulture"],
+  "Brejost in valjenje": ["Pregnancy and hatching", "Trächtigkeit und Brut", "Gravidnost i valjenje"],
+  "Zdravje in preventiva": ["Health and prevention", "Gesundheit und Vorbeugung", "Zdravlje i prevencija"],
+  "Obveznosti rejca": ["Keeper obligations", "Pflichten des Tierhalters", "Obveze uzgajivača"],
+  "Delo in gnojenje po mesecih, s kljukicami": ["Work and fertilising by month, with checkboxes", "Arbeit und Düngung nach Monaten, zum Abhaken", "Radovi i gnojidba po mjesecima, s kvačicama"],
+  "Faza trte, sredstva, odmerki, dnevnik, koledar bolezni": ["Vine stage, products, doses, diary, disease calendar", "Rebstadium, Mittel, Dosierung, Tagebuch, Krankheitskalender", "Faza loze, sredstva, doze, dnevnik, kalendar bolesti"],
+  "Kdaj in koliko gnojil za vašo površino": ["When and how much fertiliser for your area", "Wann und wie viel Dünger für Ihre Fläche", "Kada i koliko gnojiva za vašu površinu"],
+  "Zimska rez po Guyotu s skicami": ["Winter Guyot pruning with sketches", "Winterschnitt nach Guyot mit Skizzen", "Zimska rezidba po Guyotu sa skicama"],
+  "Pomlajevanje in nadomeščanje trsov": ["Rejuvenating and replacing vines", "Verjüngen und Ersetzen von Rebstöcken", "Pomlađivanje i zamjena trsova"],
+  "Sladkor, žveplanje, postopek, etikete, obveznosti": ["Sugar, sulphiting, process, labels, obligations", "Zucker, Schwefeln, Ablauf, Etiketten, Pflichten", "Šećer, sumporenje, postupak, etikete, obveze"],
+  "Delo, sajenje, obiranje, varstvo, gnojenje": ["Work, planting, picking, protection, fertilising", "Arbeit, Pflanzung, Ernte, Schutz, Düngung", "Radovi, sadnja, berba, zaštita, gnojidba"],
+  "Kdaj je nevarnost največja in kaj narediti": ["When the risk is highest and what to do", "Wann das Risiko am höchsten ist und was zu tun ist", "Kada je opasnost najveća i što učiniti"],
+  "Kdaj in kako gnojiti sadno drevje": ["When and how to fertilise fruit trees", "Wann und wie Obstbäume düngen", "Kada i kako gnojiti voćke"],
+  "Slikovno za drevesa in jagodičevje": ["Illustrated for trees and berries", "Bebildert für Bäume und Beerenobst", "Slikovno za stabla i bobičasto voće"],
+  "Sajenje, obiranje, razdalje, nasveti": ["Planting, picking, spacing, tips", "Pflanzung, Ernte, Abstände, Tipps", "Sadnja, berba, razmaci, savjeti"],
+  "Setev, sajenje, pobiranje, varstvo, gnojenje": ["Sowing, planting, harvest, protection, fertilising", "Aussaat, Pflanzung, Ernte, Schutz, Düngung", "Sjetva, sadnja, berba, zaštita, gnojidba"],
+  "Kompost, porabniki hranil, kolobar": ["Compost, nutrient demand, crop rotation", "Kompost, Nährstoffbedarf, Fruchtfolge", "Kompost, potrošači hranjiva, plodored"],
+  "Setev, sajenje in razdalje": ["Sowing, planting and spacing", "Aussaat, Pflanzung und Abstände", "Sjetva, sadnja i razmaci"],
+  "Delo, setev, spravilo, varstvo, gnojenje": ["Work, sowing, harvest, protection, fertilising", "Arbeit, Aussaat, Ernte, Schutz, Düngung", "Radovi, sjetva, žetva, zaštita, gnojidba"],
+  "Hlevski gnoj, dušik, kolobar": ["Manure, nitrogen, crop rotation", "Stallmist, Stickstoff, Fruchtfolge", "Stajski gnoj, dušik, plodored"],
+  "Setev, spravilo, razdalje, nasveti": ["Sowing, harvest, spacing, tips", "Aussaat, Ernte, Abstände, Tipps", "Sjetva, žetva, razmaci, savjeti"],
+  "Opravila v hlevu in kokošnjaku po mesecih": ["Barn and hen-house tasks by month", "Arbeiten in Stall und Hühnerstall nach Monaten", "Radovi u staji i kokošinjcu po mjesecima"],
+  "Izračun datuma telitve, prasitve, izvalitve": ["Calculate calving, farrowing, hatching date", "Berechnung von Kalbe-, Ferkel- und Schlupftermin", "Izračun datuma teljenja, prasenja, valjenja"],
+  "Biovarnost, znaki bolezni, kdaj veterinar": ["Biosecurity, signs of disease, when to call a vet", "Biosicherheit, Krankheitszeichen, wann zum Tierarzt", "Biosigurnost, znakovi bolesti, kada veterinar"],
+  "Vpis v evidenco, označevanje, stalež": ["Registration, identification, headcount", "Registrierung, Kennzeichnung, Bestand", "Upis u evidenciju, označavanje, stanje"],
+  "Koledar opravil v vinogradu": ["Vineyard task calendar", "Arbeitskalender Weinberg", "Kalendar radova u vinogradu"],
+  "Delo in gnojenje po mesecih. Odkljukajte, kar ste naredili.": ["Work and fertilising by month. Tick off what you have done.", "Arbeit und Düngung nach Monaten. Haken Sie Erledigtes ab.", "Radovi i gnojidba po mjesecima. Označite što ste napravili."],
+  "Škropilni svetovalec za vinsko trto": ["Grapevine spraying advisor", "Spritzberater für die Weinrebe", "Savjetnik za prskanje vinove loze"],
+  "Pet korakov: faza trte, kaj škropiti, katero sredstvo, koliko in zapis v dnevnik.": ["Five steps: vine stage, what to spray, which product, how much and a diary entry.", "Fünf Schritte: Rebstadium, was spritzen, welches Mittel, wie viel und Tagebucheintrag.", "Pet koraka: faza loze, što prskati, koje sredstvo, koliko i upis u dnevnik."],
+  "Gnojenje vinograda": ["Vineyard fertilising", "Weinbergdüngung", "Gnojidba vinograda"],
+  "Kdaj in koliko gnojil za vašo površino.": ["When and how much fertiliser for your area.", "Wann und wie viel Dünger für Ihre Fläche.", "Kada i koliko gnojiva za vašu površinu."],
+  "Zimska rez trte": ["Winter vine pruning", "Winterlicher Rebschnitt", "Zimska rezidba loze"],
+  "Rez po Guyotu korak za korakom, s skicami.": ["Guyot pruning step by step, with sketches.", "Guyot-Schnitt Schritt für Schritt, mit Skizzen.", "Rezidba po Guyotu korak po korak, sa skicama."],
+  "Od mošta do vina: sladkor, žveplanje, postopek, varnost in obveznosti.": ["From must to wine: sugar, sulphiting, process, safety and obligations.", "Vom Most zum Wein: Zucker, Schwefeln, Ablauf, Sicherheit und Pflichten.", "Od mošta do vina: šećer, sumporenje, postupak, sigurnost i obveze."],
+  "Kdaj trs pomladimo, kdaj ga zamenjamo in kako nadomestimo trse po zlati trsni rumenici.": ["When to rejuvenate a vine, when to replace it and how to replace vines after flavescence dorée.", "Wann man einen Rebstock verjüngt, wann ersetzt und wie man nach der Goldgelben Vergilbung nachpflanzt.", "Kada trs pomladiti, kada ga zamijeniti i kako nadomjestiti trsove nakon zlatne žutice."],
+  "Koledar opravil v sadovnjaku": ["Orchard task calendar", "Arbeitskalender Obstgarten", "Kalendar radova u voćnjaku"],
+  "Vsa opravila po mesecih: delo, sajenje, obiranje, varstvo in gnojenje.": ["All tasks by month: work, planting, picking, protection and fertilising.", "Alle Arbeiten nach Monaten: Arbeit, Pflanzung, Ernte, Schutz und Düngung.", "Svi radovi po mjesecima: radovi, sadnja, berba, zaštita i gnojidba."],
+  "Bolezni in škodljivci v sadovnjaku": ["Orchard diseases and pests", "Krankheiten und Schädlinge im Obstgarten", "Bolesti i štetnici u voćnjaku"],
+  "Kdaj je nevarnost največja in kaj narediti.": ["When the risk is highest and what to do.", "Wann das Risiko am höchsten ist und was zu tun ist.", "Kada je opasnost najveća i što učiniti."],
+  "Gnojenje sadovnjaka": ["Orchard fertilising", "Obstgartendüngung", "Gnojidba voćnjaka"],
+  "Kdaj in kako gnojiti sadno drevje.": ["When and how to fertilise fruit trees.", "Wann und wie Obstbäume düngen.", "Kada i kako gnojiti voćke."],
+  "Rez sadnega drevja in jagodičevja": ["Pruning fruit trees and berries", "Schnitt von Obstbäumen und Beerenobst", "Rezidba voćaka i bobičastog voća"],
+  "Kdaj in kako obrezati posamezno vrsto, s skicami.": ["When and how to prune each species, with sketches.", "Wann und wie jede Art geschnitten wird, mit Skizzen.", "Kada i kako orezati pojedinu vrstu, sa skicama."],
+  "Sajenje, obiranje, razdalje in nasveti za posamezne sadne vrste.": ["Planting, picking, spacing and tips for each fruit species.", "Pflanzung, Ernte, Abstände und Tipps für jede Obstart.", "Sadnja, berba, razmaci i savjeti za pojedine voćne vrste."],
+  "Koledar opravil na vrtu": ["Garden task calendar", "Arbeitskalender Garten", "Kalendar radova u vrtu"],
+  "Setev, sajenje, pobiranje, varstvo in gnojenje po mesecih.": ["Sowing, planting, harvest, protection and fertilising by month.", "Aussaat, Pflanzung, Ernte, Schutz und Düngung nach Monaten.", "Sjetva, sadnja, berba, zaštita i gnojidba po mjesecima."],
+  "Bolezni in škodljivci na vrtu": ["Garden diseases and pests", "Krankheiten und Schädlinge im Garten", "Bolesti i štetnici u vrtu"],
+  "Gnojenje vrta": ["Garden fertilising", "Gartendüngung", "Gnojidba vrta"],
+  "Kompost, porabniki hranil in kolobar.": ["Compost, nutrient demand and crop rotation.", "Kompost, Nährstoffbedarf und Fruchtfolge.", "Kompost, potrošači hranjiva i plodored."],
+  "Setev, sajenje in razdalje za posamezne rastline.": ["Sowing, planting and spacing for each plant.", "Aussaat, Pflanzung und Abstände für jede Pflanze.", "Sjetva, sadnja i razmaci za pojedine biljke."],
+  "Koledar opravil na njivi": ["Field task calendar", "Arbeitskalender Acker", "Kalendar radova na njivi"],
+  "Vsa opravila po mesecih: delo, setev, spravilo, varstvo in gnojenje.": ["All tasks by month: work, sowing, harvest, protection and fertilising.", "Alle Arbeiten nach Monaten: Arbeit, Aussaat, Ernte, Schutz und Düngung.", "Svi radovi po mjesecima: radovi, sjetva, žetva, zaštita i gnojidba."],
+  "Bolezni in škodljivci na njivi": ["Field diseases and pests", "Krankheiten und Schädlinge auf dem Acker", "Bolesti i štetnici na njivi"],
+  "Gnojenje njive": ["Field fertilising", "Ackerdüngung", "Gnojidba njive"],
+  "Hlevski gnoj, dušik in kolobar.": ["Manure, nitrogen and crop rotation.", "Stallmist, Stickstoff und Fruchtfolge.", "Stajski gnoj, dušik i plodored."],
+  "Setev, spravilo, razdalje in nasveti za posamezne poljščine.": ["Sowing, harvest, spacing and tips for each field crop.", "Aussaat, Ernte, Abstände und Tipps für jede Ackerkultur.", "Sjetva, žetva, razmaci i savjeti za pojedine ratarske kulture."],
+  "Koledar opravil v živinoreji": ["Livestock task calendar", "Arbeitskalender Tierhaltung", "Kalendar radova u stočarstvu"],
+  "Opravila po mesecih za perutnino, prašiče, govedo, drobnico, kunce in čebele.": ["Tasks by month for poultry, pigs, cattle, sheep and goats, rabbits and bees.", "Arbeiten nach Monaten für Geflügel, Schweine, Rinder, Schafe und Ziegen, Kaninchen und Bienen.", "Radovi po mjesecima za perad, svinje, goveda, ovce i koze, kuniće i pčele."],
+  "Vnesite datum pripusta ali nasada jajc in izveste, kdaj pričakovati mladiče.": ["Enter the mating or egg-setting date to find out when to expect young.", "Geben Sie das Deck- oder Einlegedatum ein und erfahren Sie, wann der Nachwuchs kommt.", "Unesite datum pripusta ili nasada jaja i saznajte kada očekivati mladunčad."],
+  "Kako preprečiti bolezni in kdaj poklicati veterinarja.": ["How to prevent disease and when to call a vet.", "Wie man Krankheiten vorbeugt und wann man den Tierarzt ruft.", "Kako spriječiti bolesti i kada pozvati veterinara."],
+  "Vpis v evidenco imetnikov, označevanje živali in sporočanje staleža.": ["Keeper registration, animal identification and headcount reporting.", "Halterregistrierung, Tierkennzeichnung und Bestandsmeldung.", "Upis u evidenciju posjednika, označavanje životinja i prijava stanja."],
+  "Vsi zapisi na enem mestu: dela, pridelek, stroški, škropljenja. S tiskom in statistiko.": ["All records in one place: work, yield, costs, sprays. With printing and statistics.", "Alle Einträge an einem Ort: Arbeiten, Ertrag, Kosten, Spritzungen. Mit Druck und Statistik.", "Svi zapisi na jednom mjestu: radovi, prinos, troškovi, prskanja. S ispisom i statistikom."],
+  "Svetovalec za vinograd, sadovnjak, vrt, njivo in živino": ["Advisor for vineyard, orchard, garden, field and livestock", "Berater für Weinberg, Obstgarten, Garten, Acker und Tiere", "Savjetnik za vinograd, voćnjak, vrt, njivu i stoku"],
+  "Kaj je na vrsti ta mesec. Tapnite meni za podrobnosti.": ["What's due this month. Tap a menu for details.", "Was diesen Monat ansteht. Tippen Sie auf ein Menü für Details.", "Što je na redu ovaj mjesec. Dodirnite izbornik za detalje."],
+  "Jezik, lokacija, vreme, velikost pisave in podatki.": ["Language, location, weather, text size and data.", "Sprache, Standort, Wetter, Schriftgröße und Daten.", "Jezik, lokacija, vrijeme, veličina slova i podaci."],
+  "Trta miruje, škropljenje ni potrebno.": ["The vine is dormant, no spraying needed.", "Die Rebe ruht, Spritzen ist nicht nötig.", "Loza miruje, prskanje nije potrebno."],
+  "Ni večje nevarnosti bolezni in škodljivcev.": ["No major risk of diseases or pests.", "Kein größeres Risiko durch Krankheiten und Schädlinge.", "Nema veće opasnosti od bolesti i štetnika."],
+  "Kdaj pričakovati mladiče, izračunate v razdelku Brejost in valjenje.": ["Calculate when to expect young under Pregnancy and hatching.", "Wann Nachwuchs kommt, berechnen Sie unter Trächtigkeit und Brut.", "Kada očekivati mladunčad izračunajte u odjeljku Gravidnost i valjenje."],
+  "Faza trte": ["Vine stage", "Rebstadium", "Faza loze"],
+  "Pazite na": ["Watch out for", "Achten Sie auf", "Pazite na"],
+  "opravil v mesecu": ["tasks in", "Arbeiten im", "radova u mjesecu"],
+  "Vreme": ["Weather", "Wetter", "Vrijeme"],
+  "Nevarnost pozebe": ["Frost risk", "Frostgefahr", "Opasnost od mraza"],
+  "Močan dež": ["Heavy rain", "Starkregen", "Jaka kiša"],
+  "Vročina": ["Heat", "Hitze", "Vrućina"],
+  "Hud mraz": ["Severe cold", "Strenger Frost", "Jaka hladnoća"],
+  "Ni povezave za vremensko napoved.": ["No connection for the weather forecast.", "Keine Verbindung für die Wettervorhersage.", "Nema veze za vremensku prognozu."],
+  "Lokacijo izberete v Nastavitvah.": ["Choose your location in Settings.", "Standort in den Einstellungen wählen.", "Lokaciju odaberite u Postavkama."],
+  "Jezik": ["Language", "Sprache", "Jezik"],
+  "Meniji in naslovi so prevedeni. Vsebina strani je v slovenščini: za prevod celotne strani v brskalniku Chrome tapnite ⋮ in nato Prevedi.": ["Menus and titles are translated. The page content is in Slovenian: to translate the whole page in Chrome, tap ⋮ and then Translate.", "Menüs und Titel sind übersetzt. Der Inhalt ist auf Slowenisch: Um die ganze Seite in Chrome zu übersetzen, tippen Sie auf ⋮ und dann auf Übersetzen.", "Izbornici i naslovi su prevedeni. Sadržaj stranice je na slovenskom: za prijevod cijele stranice u Chromeu dodirnite ⋮ pa Prevedi."],
+  "Lokacija": ["Location", "Standort", "Lokacija"],
+  "Kraj": ["Place", "Ort", "Mjesto"],
+  "Uporabi mojo lokacijo (GPS)": ["Use my location (GPS)", "Meinen Standort verwenden (GPS)", "Koristi moju lokaciju (GPS)"],
+  "Moja lokacija": ["My location", "Mein Standort", "Moja lokacija"],
+  "Lokacije ni bilo mogoče določiti. Dovolite dostop do lokacije ali izberite kraj.": ["Location could not be determined. Allow location access or choose a place.", "Der Standort konnte nicht ermittelt werden. Erlauben Sie den Zugriff oder wählen Sie einen Ort.", "Lokaciju nije bilo moguće odrediti. Dopustite pristup lokaciji ili odaberite mjesto."],
+  "Velikost pisave": ["Text size", "Schriftgröße", "Veličina slova"],
+  "Običajna": ["Normal", "Normal", "Uobičajena"],
+  "Večja": ["Larger", "Größer", "Veća"],
+  "Največja": ["Largest", "Am größten", "Najveća"],
+  "Prikaži vreme in opozorila na domači strani": ["Show weather and warnings on the home page", "Wetter und Warnungen auf der Startseite anzeigen", "Prikaži vrijeme i upozorenja na početnoj stranici"],
+  "Podatki": ["Data", "Daten", "Podaci"],
+  "Varnostna kopija v Dnevniku": ["Backup in the Diary", "Sicherung im Tagebuch", "Sigurnosna kopija u Dnevniku"],
+  "Izbriši vse podatke": ["Delete all data", "Alle Daten löschen", "Izbriši sve podatke"],
+  "Izbrišem vse podatke na tem telefonu? Tega ni mogoče razveljaviti.": ["Delete all data on this phone? This cannot be undone.", "Alle Daten auf diesem Telefon löschen? Das kann nicht rückgängig gemacht werden.", "Izbrisati sve podatke na ovom telefonu? To se ne može poništiti."],
+  "Podatki so shranjeni samo v tem brskalniku. Pred brisanjem shranite varnostno kopijo.": ["Data is stored only in this browser. Save a backup before deleting.", "Daten werden nur in diesem Browser gespeichert. Sichern Sie vor dem Löschen.", "Podaci su spremljeni samo u ovom pregledniku. Prije brisanja spremite kopiju."],
+  "O strani": ["About", "Über", "O stranici"],
+  "Različica": ["Version", "Version", "Verzija"],
+  "Vremenska napoved: Open-Meteo (podatki za lokacijo, osveženi vsake 3 ure).": ["Weather forecast: Open-Meteo (data for your location, refreshed every 3 hours).", "Wettervorhersage: Open-Meteo (Daten für Ihren Standort, alle 3 Stunden aktualisiert).", "Vremenska prognoza: Open-Meteo (podaci za lokaciju, osvježeni svaka 3 sata)."],
+  "Termini v koledarjih veljajo za vašo lego.": ["Calendar dates apply to your area.", "Die Kalendertermine gelten für Ihre Lage.", "Termini u kalendarima vrijede za vaše područje."],
+  "Na Primorskem so opravila okoli 2–3 tedne prej kot v koledarju.": ["On the coast, tasks come about 2–3 weeks earlier than in the calendar.", "Im Küstenland sind die Arbeiten etwa 2–3 Wochen früher als im Kalender.", "U Primorju su radovi oko 2–3 tjedna ranije nego u kalendaru."],
+  "V osrednji Sloveniji so opravila okoli 1 teden kasneje kot v koledarju.": ["In central Slovenia, tasks come about 1 week later than in the calendar.", "In Zentralslowenien sind die Arbeiten etwa 1 Woche später als im Kalender.", "U središnjoj Sloveniji radovi su oko 1 tjedan kasnije nego u kalendaru."],
+  "V višjih in alpskih legah so opravila okoli 1–2 tedna kasneje kot v koledarju.": ["At higher and alpine sites, tasks come about 1–2 weeks later than in the calendar.", "In höheren und alpinen Lagen sind die Arbeiten etwa 1–2 Wochen später als im Kalender.", "Na višim i alpskim položajima radovi su oko 1–2 tjedna kasnije nego u kalendaru."],
+  "Zaščitite cvetove, sadike in mlade poganjke.": ["Protect blossoms, seedlings and young shoots.", "Schützen Sie Blüten, Jungpflanzen und junge Triebe.", "Zaštitite cvjetove, presadnice i mlade izdanke."],
+  "Po dežju nad 10 mm ob temperaturi nad 10 °C je nevarnost okužbe s peronosporo.": ["After more than 10 mm of rain above 10 °C there is a risk of downy mildew infection.", "Nach über 10 mm Regen bei über 10 °C besteht Gefahr einer Peronospora-Infektion.", "Nakon kiše iznad 10 mm pri temperaturi iznad 10 °C postoji opasnost od zaraze peronosporom."],
+  "Dovolj vode in sence za živali, zalivajte zjutraj ali zvečer.": ["Enough water and shade for animals; water plants in the morning or evening.", "Genug Wasser und Schatten für Tiere, morgens oder abends gießen.", "Dovoljno vode i hlada za životinje, zalijevajte ujutro ili navečer."],
+  "Zaščitite napajalnike in vodo pred zmrzaljo.": ["Protect drinkers and water from freezing.", "Schützen Sie Tränken und Wasser vor Frost.", "Zaštitite pojilice i vodu od smrzavanja."]
+};
+const JEZIKI = ['en', 'de', 'hr'];
+let NAST = { jezik: 'sl', kraj: '', lat: null, lon: null, regija: '', pisava: 0, vreme: 1 };
+try { Object.assign(NAST, JSON.parse(localStorage.getItem('nastavitve')) || {}); } catch (e) {}
+const nastShrani = () => { try { localStorage.setItem('nastavitve', JSON.stringify(NAST)); } catch (e) {} };
+const T = s => (NAST.jezik !== 'sl' && PREVOD[s]?.[JEZIKI.indexOf(NAST.jezik)]) || s;
+const LOC = () => NAST.jezik === 'sl' ? 'sl-SI' : NAST.jezik;
+/* kraji: [ime, širina, dolžina, regija] — regija določa opombo o zamiku opravil */
+const KRAJI = [['Ptuj', 46.42, 15.87, 'sv'], ['Maribor', 46.56, 15.65, 'sv'], ['Slovenska Bistrica', 46.39, 15.57, 'sv'], ['Lenart', 46.58, 15.83, 'sv'],
+  ['Ormož', 46.41, 16.15, 'sv'], ['Ljutomer', 46.52, 16.2, 'sv'], ['Radenci', 46.64, 16.04, 'sv'], ['Gornja Radgona', 46.68, 15.99, 'sv'],
+  ['Murska Sobota', 46.66, 16.17, 'sv'], ['Lendava', 46.56, 16.45, 'sv'], ['Celje', 46.24, 15.27, 'sv'], ['Brežice', 45.9, 15.59, 'sv'],
+  ['Krško', 45.96, 15.49, 'sv'], ['Novo mesto', 45.8, 15.17, 'sv'], ['Metlika', 45.65, 15.31, 'sv'], ['Ljubljana', 46.05, 14.51, 'osr'],
+  ['Kranj', 46.24, 14.36, 'gor'], ['Jesenice', 46.43, 14.06, 'gor'], ['Nova Gorica', 45.96, 13.65, 'prim'], ['Dobrovo (Brda)', 45.99, 13.53, 'prim'],
+  ['Vipava', 45.85, 13.96, 'prim'], ['Sežana', 45.71, 13.87, 'prim'], ['Koper', 45.55, 13.73, 'prim']];
+const LEGA = { sv: 'Termini v koledarjih veljajo za vašo lego.', prim: 'Na Primorskem so opravila okoli 2–3 tedne prej kot v koledarju.',
+  osr: 'V osrednji Sloveniji so opravila okoli 1 teden kasneje kot v koledarju.', gor: 'V višjih in alpskih legah so opravila okoli 1–2 tedna kasneje kot v koledarju.' };
+const najblizji = (la, lo) => KRAJI.reduce((n, k) => Math.hypot(k[1] - la, (k[2] - lo) * .7) < Math.hypot(n[1] - la, (n[2] - lo) * .7) ? k : n);
+const imeLokacije = () => NAST.kraj === 'GPS' ? `${T('Moja lokacija')} (${najblizji(NAST.lat, NAST.lon)[0]})` : NAST.kraj;
 
 /* glavni meniji in podstrani: [ključ, glavni meni, ikona, ime v podmeniju, kratek opis, plošča, področje] */
 const MENIJI = { vin: ['Vinograd', '#5a2444'], sad: ['Sadovnjak', '#b5452b'], vrt: ['Vrt', '#5e7f2e'], njiva: ['Njiva', '#a07a1c'], ziv: ['Živina', '#7a5230'] };
@@ -2337,13 +2536,17 @@ NASLOVI.dnevnik = ['Dnevnik', 'Vsi zapisi na enem mestu: dela, pridelek, strošk
 NASLOVI.domov = ['Svetovalec za vinograd, sadovnjak, vrt, njivo in živino', 'Kaj je na vrsti ta mesec. Tapnite meni za podrobnosti.'];
 const STRAN = Object.fromEntries(STRANI.map(r => [r[0], r]));
 const gumbStrani = (t, cel) => { const [, , ik, ime, opis] = STRAN[t];
-  return `<button data-t="${t}"${cel ? ' role="tab"' : ''}>${ikona(ik)}${cel ? `<span><b>${ime}</b><small>${opis}</small></span>` : ime}</button>`; };
+  return `<button data-t="${t}"${cel ? ' role="tab"' : ''}>${ikona(ik)}${cel ? `<span><b>${T(ime)}</b><small>${T(opis)}</small></span>` : T(ime)}</button>`; };
+NASLOVI.nastavitve = ['Nastavitve', 'Jezik, lokacija, vreme, velikost pisave in podatki.'];
 
 $('domovGumb').innerHTML = ikona('domov');
 $('dnevGumb').innerHTML = ikona('dnev');
 $('dnevGumb').onclick = () => zavihek('dnevnik');
 $('domovGumb').onclick = () => zavihek('domov');
-$('glavni').innerHTML = Object.entries(MENIJI).map(([g, [ime]]) => `<button data-g="${g}" aria-expanded="false" aria-controls="podmeni">${ikona(g)}<b>${ime}</b></button>`).join('');
+const zgradiGlavni = () => $('glavni').innerHTML = Object.entries(MENIJI).map(([g, [ime]]) => `<button data-g="${g}" aria-expanded="false" aria-controls="podmeni">${ikona(g)}<b>${T(ime)}</b></button>`).join('');
+zgradiGlavni();
+$('nastGumb').innerHTML = ikona('nast');
+$('nastGumb').onclick = () => zavihek('nastavitve');
 let odprt = '';
 function podmeni(g) {   // odpre podmeni glavnega menija g ali ga zapre ('')
   odprt = g;
@@ -2426,7 +2629,7 @@ $('zTisk').onclick = () => {
   setTimeout(etikete, 500);   // po tisku vrni etikete v pripravo za tisk
 };
 /* varnostna kopija vseh podatkov aplikacije */
-const KLJUCI = [KLJUC, 'zapisi', KOL_KLJUC, 'etiketa', 'koraki-stanje'];
+const KLJUCI = [KLJUC, 'zapisi', KOL_KLJUC, 'etiketa', 'koraki-stanje', 'nastavitve'];
 $('kopijaShrani').onclick = () => {
   const podatki = Object.fromEntries(KLJUCI.map(k => [k, localStorage.getItem(k)]).filter(([, v]) => v !== null));
   const a = document.createElement('a');
@@ -2452,16 +2655,16 @@ function prikaziDomov() {
   $('ploscice').innerHTML = Object.entries(MENIJI).map(([g, [ime, barva]]) => {
     const n = (g === 'vrt' ? [...KOL_VRT, 'vrtvar'] : [g]).reduce((v, k) => v + kolOpravila(k, m).length, 0);
     let t;
-    if (g === 'ziv') t = 'Kdaj pričakovati mladiče, izračunate v razdelku Brejost in valjenje.';
+    if (g === 'ziv') t = T('Kdaj pričakovati mladiče, izračunate v razdelku Brejost in valjenje.');
     else if (g === 'vin') {
       const x = m + (new Date().getDate() - 1) / 31, f = FAZE_K.find(f => x >= f.a && x < f.b);
-      t = f ? `Faza trte: <strong>${f.ime}</strong>.` : 'Trta miruje, škropljenje ni potrebno.';
+      t = f ? `${T('Faza trte')}: <strong>${f.ime}</strong>.` : T('Trta miruje, škropljenje ni potrebno.');
     } else {
       const nev = BOL[g].filter(b => b[2][m] > 0).map(b => b[0]);
-      t = nev.length ? `Pazite na: <strong>${nev.slice(0, 3).join(', ')}</strong>${nev.length > 3 ? ' …' : ''}.` : 'Ni večje nevarnosti bolezni in škodljivcev.';
+      t = nev.length ? `${T('Pazite na')}: <strong>${nev.slice(0, 3).join(', ')}</strong>${nev.length > 3 ? ' …' : ''}.` : T('Ni večje nevarnosti bolezni in škodljivcev.');
     }
-    return `<article class="ploscica" style="--b:${barva}"><button data-t="${g}-kol">${ikona(g)}${ime}</button>
-      <p><span class="stevec">${n}</span> ${['opravil', 'opravilo', 'opravili', 'opravila', 'opravila'][n % 100] || 'opravil'} v mesecu ${MESEC[m]}</p><p>${t}</p>
+    return `<article class="ploscica" style="--b:${barva}"><button data-t="${g}-kol">${ikona(g)}${T(ime)}</button>
+      <p><span class="stevec">${n}</span> ${NAST.jezik === 'sl' ? `${['opravil', 'opravilo', 'opravili', 'opravila', 'opravila'][n % 100] || 'opravil'} v mesecu ${MESEC[m]}` : `${T('opravil v mesecu')} ${new Date(2026, m, 1).toLocaleString(LOC(), { month: 'long' })}`}</p><p>${t}</p>
       <ul class="cipi">${STRANI.filter(r => r[1] === g).map(r => `<li>${gumbStrani(r[0])}</li>`).join('')}</ul></article>`;
   }).join('');
 }
@@ -2469,7 +2672,7 @@ function prikaziDomov() {
 let trenutna = '';
 function zavihek(t) {
   t = STARE[t] || t;
-  const POSEBNE = { domov: 'domov', dnevnik: 'dnevnik-str' };   // strani zunaj glavnih menijev
+  const POSEBNE = { domov: 'domov', dnevnik: 'dnevnik-str', nastavitve: 'nastavitve-str' };   // strani zunaj glavnih menijev
   if (!POSEBNE[t] && !STRAN[t]) t = 'domov';
   trenutna = t;
   const [, g, , , , plosca, p] = STRAN[t] || [t, '', '', '', '', POSEBNE[t]];
@@ -2480,15 +2683,17 @@ function zavihek(t) {
   if (plosca === 'bolezni') prikaziBolezni(p);
   if (plosca === 'gnoj') prikaziGnoj(p);
   if (plosca === 'baza') prikaziBazo(p);
-  if (plosca === 'domov') prikaziDomov();
+  if (plosca === 'domov') { prikaziDomov(); prikaziVreme(); }
+  if (plosca === 'nastavitve-str') prikaziNastavitve();
   if (plosca === 'dnevnik-str') prikaziZapise();
   if (plosca === 'zobv' || plosca === 'klet') document.querySelectorAll(`#${plosca} .rok`).forEach(r => r.innerHTML = gumbKoledar(r.dataset.n, naslednjiRok(+r.dataset.m, +r.dataset.d)));
   $('dnevGumb').classList.toggle('aktiven', t === 'dnevnik');
+  $('nastGumb').classList.toggle('aktiven', t === 'nastavitve');
   /* povezane strani: ostale strani istega menija in domov */
-  $('sorodne').innerHTML = g ? `<h2>Še v meniju ${MENIJI[g][0]}</h2><ul class="cipi">${STRANI.filter(r => r[1] === g && r[0] !== t).map(r => `<li>${gumbStrani(r[0])}</li>`).join('')}<li><button data-t="domov">${ikona('domov')}Domov</button></li></ul>` : '';
+  $('sorodne').innerHTML = g ? `<h2>${T('Še v meniju')} ${T(MENIJI[g][0])}</h2><ul class="cipi">${STRANI.filter(r => r[1] === g && r[0] !== t).map(r => `<li>${gumbStrani(r[0])}</li>`).join('')}<li><button data-t="domov">${ikona('domov')}${T('Domov')}</button></li></ul>` : '';
   $('nogaTrta').hidden = t !== 'trta';
-  [$('naslov').textContent, $('podnaslov').textContent] = NASLOVI[t];
-  document.title = NASLOVI[t][0];
+  [$('naslov').textContent, $('podnaslov').textContent] = NASLOVI[t].map(T);
+  document.title = T(NASLOVI[t][0]);
   history.replaceState(null, '', t === 'domov' ? location.pathname + location.search : '#' + t);
 }
 /* ko velika glava odide z zaslona, se na vrhu pokaže ozka glava. Odmik telesa je enak višini velike glave,
@@ -2500,6 +2705,75 @@ addEventListener('scroll', () => {
   if (!mala && scrollY > visinaGlave) { document.body.style.paddingTop = visinaGlave + 'px'; h.classList.add('mala'); }
   else if (mala && scrollY < visinaGlave - 40) { h.classList.remove('mala'); document.body.style.paddingTop = ''; }
 }, { passive: true });
+/* ===== logika nastavitev ===== */
+function uporabiJezik() {
+  document.querySelectorAll('[data-sl]').forEach(e => e.textContent = T(e.dataset.sl));
+  document.querySelectorAll('.razlicica').forEach(e => e.textContent = RAZLICICA);
+  [['domovGumb', 'Domov'], ['dnevGumb', 'Dnevnik'], ['nastGumb', 'Nastavitve']].forEach(([id, t]) => $(id).setAttribute('aria-label', T(t)));
+  zgradiGlavni();
+}
+const uporabiPisavo = () => { document.documentElement.classList.remove('pisava-1', 'pisava-2'); if (+NAST.pisava) document.documentElement.classList.add('pisava-' + NAST.pisava); };
+$('nKraj').innerHTML = `<option value="">–</option>` + KRAJI.map(k => `<option>${k[0]}</option>`).join('') + '<option value="GPS" hidden>GPS</option>';
+function prikaziNastavitve() {
+  $('nJezik').value = NAST.jezik; $('nPisava').value = NAST.pisava; $('nVreme').checked = !!NAST.vreme; $('nKraj').value = NAST.kraj;
+  $('nLegaOpis').textContent = NAST.regija ? `${imeLokacije()}: ${T(LEGA[NAST.regija])}` : T('Lokacijo izberete v Nastavitvah.').replace(/v Nastavitvah|in Settings|in den Einstellungen|u Postavkama/, '').trim();
+}
+$('nJezik').onchange = () => { NAST.jezik = $('nJezik').value; nastShrani(); uporabiJezik(); zavihek('nastavitve'); };
+$('nPisava').onchange = () => { NAST.pisava = +$('nPisava').value; nastShrani(); uporabiPisavo(); };
+$('nVreme').onchange = () => { NAST.vreme = $('nVreme').checked ? 1 : 0; nastShrani(); };
+$('nKraj').onchange = () => {
+  const k = KRAJI.find(x => x[0] === $('nKraj').value);
+  Object.assign(NAST, k ? { kraj: k[0], lat: k[1], lon: k[2], regija: k[3] } : { kraj: '', lat: null, lon: null, regija: '' });
+  nastShrani(); prikaziNastavitve();
+};
+$('nGps').onclick = () => {
+  const napaka = () => $('nLegaOpis').textContent = T('Lokacije ni bilo mogoče določiti. Dovolite dostop do lokacije ali izberite kraj.');
+  if (!navigator.geolocation) return napaka();
+  navigator.geolocation.getCurrentPosition(p => {
+    const la = Math.round(p.coords.latitude * 100) / 100, lo = Math.round(p.coords.longitude * 100) / 100;   // dovolj natančno za vreme, brez točnega naslova
+    Object.assign(NAST, { kraj: 'GPS', lat: la, lon: lo, regija: najblizji(la, lo)[3] });
+    nastShrani(); prikaziNastavitve();
+  }, napaka, { timeout: 15000, maximumAge: 36e5 });
+};
+$('nBrisi').onclick = () => {
+  if (!confirm(T('Izbrišem vse podatke na tem telefonu? Tega ni mogoče razveljaviti.'))) return;
+  [...KLJUCI, 'vreme'].forEach(k => localStorage.removeItem(k));
+  location.href = location.pathname;
+};
+
+/* ===== vreme za izbrano lokacijo (Open-Meteo), predpomnjeno 3 ure ===== */
+const VREME_IK = c => c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 67 ? '🌧️' : c <= 77 ? '❄️' : c <= 82 ? '🌦️' : c <= 86 ? '🌨️' : '⛈️';
+async function prikaziVreme() {
+  const el = $('vreme');
+  el.hidden = !NAST.vreme;
+  if (!NAST.vreme) return;
+  if (NAST.lat === null) { el.innerHTML = `<h2>${T('Vreme')}</h2><p class="namig" style="margin:0">${T('Lokacijo izberete v Nastavitvah.')} <button data-t="nastavitve" type="button">${T('Nastavitve')}</button></p>`; return; }
+  let v;
+  try { v = JSON.parse(localStorage.getItem('vreme')); } catch (e) {}
+  if (!v || v.lat !== NAST.lat || v.lon !== NAST.lon || Date.now() - v.t > 3 * 36e5) {
+    try {
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${NAST.lat}&longitude=${NAST.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Europe%2FLjubljana&forecast_days=5`);
+      if (!r.ok) throw 0;
+      v = { t: Date.now(), lat: NAST.lat, lon: NAST.lon, d: (await r.json()).daily };
+      try { localStorage.setItem('vreme', JSON.stringify(v)); } catch (e) {}
+    } catch (e) { if (!v || v.lat !== NAST.lat) { el.innerHTML = `<h2>${T('Vreme')}</h2><p class="namig" style="margin:0">${T('Ni povezave za vremensko napoved.')}</p>`; return; } }
+  }
+  const d = v.d, opoz = new Map(), r1 = x => Math.round(x);
+  const dodaj = (k, x) => opoz.has(k) || opoz.set(k, x);   // obdrži prvi dan z opozorilom
+  d.time.forEach((t, i) => {
+    const m = +t.slice(5, 7) - 1, mn = d.temperature_2m_min[i], mx = d.temperature_2m_max[i], dez = d.precipitation_sum[i] || 0;
+    if (mn <= 0 && m >= 2 && m <= 4) dodaj('pozeba', [T('Nevarnost pozebe'), T('Zaščitite cvetove, sadike in mlade poganjke.'), t]);
+    if (dez >= 10 && (mn + mx) / 2 >= 10 && m >= 3 && m <= 8) dodaj('dez', [T('Močan dež'), T('Po dežju nad 10 mm ob temperaturi nad 10 °C je nevarnost okužbe s peronosporo.'), t]);
+    if (mx >= 32) dodaj('vrocina', [T('Vročina'), T('Dovolj vode in sence za živali, zalivajte zjutraj ali zvečer.'), t]);
+    if (mn <= -10) dodaj('mraz', [T('Hud mraz'), T('Zaščitite napajalnike in vodo pred zmrzaljo.'), t]);
+  });
+  const dan = t => new Date(t + 'T12:00').toLocaleDateString(LOC(), { weekday: 'short' });
+  el.innerHTML = `<h2>${T('Vreme')}: ${imeLokacije()}</h2><div class="vreme-dni">${d.time.map((t, i) => `<div><b>${dan(t)}</b><div class="ik-v" aria-hidden="true">${VREME_IK(d.weather_code[i])}</div>
+      ${r1(d.temperature_2m_max[i])}° / ${r1(d.temperature_2m_min[i])}°<div class="mm">${d.precipitation_sum[i] ? st(Math.round(d.precipitation_sum[i] * 10) / 10) + ' mm' : '&nbsp;'}</div></div>`).join('')}</div>` +
+    [...opoz.values()].map(([n, o, t]) => `<p class="vreme-opoz"><strong>${n}</strong> (${dan(t)}): ${o}</p>`).join('');
+}
+uporabiPisavo(); uporabiJezik();
+
 const oznaka = () => location.hash.slice(1) || 'domov';
 onhashchange = () => zavihek(oznaka());
 zavihek(oznaka());   // brez oznake: domača stran
