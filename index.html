@@ -75,15 +75,11 @@
   #vnosi li { display: flex; flex-wrap: wrap; gap: .2rem .8rem; align-items: center; justify-content: space-between; padding: .7rem 0; border-top: 1px solid var(--crta); }
   .gumbi { display: flex; flex-wrap: wrap; gap: .6rem; }
 
-  #seznam { list-style: none; margin: 0; padding: 0; }
-  #seznam li { display: grid; grid-template-columns: 4.2rem 1fr auto; gap: .8rem; align-items: center; padding: .7rem 0; border-top: 1px solid var(--crta); }
-  #seznam li:first-child { border-top: 0; }
+  .bol li summary { font-size: 1rem; padding: 0; color: inherit; }
   .frac { background: var(--galica); color: #fff; font-weight: 700; text-align: center; padding: .35rem .2rem; border-radius: 4px; font-size: .9rem; }
   .naj .frac { background: var(--list); }
   .ista .frac { background: var(--grozd); }
   .ime { font-weight: 700; }
-  #seznam details { margin: 0; }
-  #seznam summary { font-size: 1rem; padding: 0; color: inherit; }
   .ffs { margin: .4rem 0; font-size: .88rem; }
   .ffs dt { color: #55605c; }
   .ffs dd { margin: 0 0 .3rem; font-weight: 600; }
@@ -182,6 +178,15 @@
   .bol h3 { margin: 0 0 .1rem; font-size: 1rem; }
   .bol .kje { font-size: .85rem; color: #55605c; margin: 0 0 .4rem; }
   .bol p { margin: .4rem 0 0; font-size: .92rem; }
+  .bol details { margin-top: .5rem; }
+  .bol ul { list-style: none; margin: .4rem 0 0; padding: 0; }
+  .bol li { display: grid; grid-template-columns: 4.2rem 1fr auto; gap: .6rem; align-items: start; padding: .5rem 0; border-top: 1px solid var(--crta); }
+  .bol li > button { font-size: .8rem; padding: .3rem .5rem; }
+  .bol .ista .opis { color: var(--grozd); font-weight: 600; }
+  .roki { list-style: none; margin: .3rem 0 0; padding: 0; }
+  .roki li { padding: .35rem 0; border-top: 1px solid var(--crta); }
+  .roki li:first-child { border-top: 0; }
+  @media (max-width: 30rem) { .bol li { grid-template-columns: 3.6rem 1fr; } .bol li > button { grid-column: 2; justify-self: start; } }
   .trak { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; font-size: .7rem; text-align: center; }
   .trak span { padding: .2rem 0; border-radius: 2px; background: #fff; border: 1px solid var(--crta); color: #55605c; }
   .trak .n1 { background: #e7c9b4; border-color: #e7c9b4; color: var(--zemlja); }
@@ -273,7 +278,6 @@
   .kol-skupina input { width: 1.2rem; height: 1.2rem; margin: .15rem 0 0; accent-color: var(--list); }
   .kol-skupina input:checked + span { text-decoration: line-through; color: #7b8582; }
   .kol-skupina li b { display: block; font-size: .82rem; color: var(--list); }
-  @media (max-width: 30rem) { #seznam li { grid-template-columns: 3.6rem 1fr; } #seznam button { grid-column: 2; justify-self: start; } }
 </style>
 </head>
 <body>
@@ -283,7 +287,7 @@
   <button class="dnev-g" id="dnevGumb" aria-label="Dnevnik"></button>
   <button class="nast-g" id="nastGumb" aria-label="Nastavitve"></button>
   <h1 id="naslov">Škropilni svetovalec za vinsko trto</h1>
-  <p id="podnaslov">Pet korakov: faza trte, kaj škropiti, katero sredstvo, koliko in zapis v dnevnik.</p>
+  <p id="podnaslov">Faza trte, bolezni in sredstva, koliko škropiva. Škropljenja se zapišejo v Dnevnik.</p>
   <nav class="glavni" id="glavni" aria-label="Glavni meni"></nav>
   <div class="zavihki" id="podmeni" role="tablist" hidden></div>
 </header>
@@ -566,51 +570,30 @@
   <section>
     <div class="zdaj" id="zdaj"></div>
     <details class="korak" open data-k="1">
-    <summary><h2>1. Izberite fazo trte</h2></summary>
+    <summary><h2>1. Faza trte in kaj škropiti</h2></summary>
     <fieldset class="faze" id="faze"><legend>Kliknite okence, ki ustreza trti v vašem vinogradu</legend></fieldset>
     <p class="namig" id="fazaOpis"></p>
-  </details>
-  </section>
-
-  <section>
-    <details class="korak" open data-k="2">
-    <summary><h2>2. Kaj škropiti v tej fazi</h2></summary>
-    <div class="izid karta" id="program" style="margin-top:0"></div>
+    <div class="izid karta" id="program"></div>
   </details>
   </section>
 
   <section>
     <details class="korak" open data-k="3">
-    <summary><h2>3. Izberite sredstvo</h2></summary>
-    <div class="mreza">
-      <div><label for="bolezen">Bolezen ali škodljivec</label><select id="bolezen"></select></div>
-      <div><label for="pridelava">Način pridelave</label>
-        <select id="pridelava"><option value="int">Integrirana</option><option value="eko">Ekološka</option></select></div>
-    </div>
-    <details class="napredno">
-      <summary>Napredno: skupina pri zadnjem škropljenju</summary>
-      <label for="zadnja">Skupina FRAC pri zadnjem škropljenju</label><select id="zadnja"></select>
-      <p class="namig">Če škropljenje zabeležite v dnevnik (korak 5), se to izpolni samo. Snovi iz iste skupine se umaknejo na dno seznama.</p>
-    </details>
-    <h3>Primerne aktivne snovi</h3>
-    <ul class="legenda">
+    <summary><h2>2. Bolezni in sredstva</h2></summary>
+    <div style="max-width:16rem"><label for="datumSkr">Datum škropljenja za dnevnik</label><input type="date" id="datumSkr" class="bol-datum"></div>
+    <ul class="legenda" style="margin-top:.6rem">
       <li><span style="background:var(--list)"></span>priporočeno za to fazo</li>
-      <li><span style="background:var(--galica)"></span>tudi primerno</li>
       <li><span style="background:var(--grozd)"></span>ista skupina kot zadnjič</li>
     </ul>
-    <div style="max-width:16rem; margin-bottom:1rem"><label for="datumSkr">Datum škropljenja za dnevnik</label><input type="date" id="datumSkr"></div>
-    <ul id="seznam"></ul>
-    <p class="namig">Kliknite ime snovi za primer sredstva, karenco in število škropljenj (vir: Tehnološka navodila za integrirano pridelavo grozdja 2026, MKGP). Številka v okencu je skupina FRAC: menjavajte skupine, da preprečite odpornost. Druga sredstva poiščite v registru FFS (povezava na dnu strani).</p>
+    <div id="vinBol"></div>
     <details class="napredno">
       <summary>Razlaga izrazov</summary>
       <dl class="izrazi">
         <dt>Aktivna snov in sredstvo</dt><dd>Aktivna snov je tisto, kar deluje (npr. folpet). Sredstvo je izdelek s trgovskim imenom, ki to snov vsebuje (npr. Folpan 80 WDG).</dd>
         <dt>Karenca</dt><dd>Najmanjše število dni od zadnjega škropljenja s sredstvom do trgatve.</dd>
-        <dt>Skupina FRAC</dt><dd>Oznaka načina delovanja fungicida. Če zaporedoma škropite z isto skupino, glive postanejo odporne. Skupine z M (npr. baker, žveplo) delujejo na več mestih in je nevarnost odpornosti majhna.</dd>
-        <dt>Kontaktno, sistemično</dt><dd>Kontaktno sredstvo ostane na površini lista in ga ščiti pred okužbo; dež ga lahko spere. Sistemično sredstvo rastlina sprejme in razporedi po sebi. Lokalno sistemično prodre v list, a se ne razširi po celi rastlini.</dd>
-        <dt>Integrirana in ekološka pridelava</dt><dd>V ekološki pridelavi so dovoljena le nekatera sredstva, npr. baker, žveplo in mikroorganizmi. Izbira »Ekološka« pokaže samo te.</dd>
+        <dt>Skupina FRAC ali IRAC</dt><dd>Oznaka načina delovanja (FRAC za glive, IRAC za žuželke). Če zaporedoma škropite z isto skupino, postanejo odporni. Skupine z M (npr. baker, žveplo) delujejo na več mestih in je nevarnost odpornosti majhna.</dd>
+        <dt>Kontaktno, sistemično</dt><dd>Kontaktno sredstvo ostane na površini lista in ga ščiti pred okužbo; dež ga lahko spere. Sistemično sredstvo rastlina sprejme in razporedi po sebi.</dd>
         <dt>BBCH</dt><dd>Mednarodna številčna lestvica razvojnih faz rastlin.</dd>
-        <dt>Odmerek na ha</dt><dd>Količina sredstva za 1 hektar (10 000 m²), zapisana na etiketi.</dd>
       </dl>
     </details>
   </details>
@@ -618,7 +601,7 @@
 
   <section>
     <details class="korak" open data-k="4">
-    <summary><h2>4. Koliko vode in sredstva</h2></summary>
+    <summary><h2>3. Koliko vode in sredstva</h2></summary>
     <p class="namig" style="margin:0 0 1rem">Vpišite podatke in odmerek z etikete sredstva. Rezultat je pod obrazcem.</p>
     <div class="mreza">
       <div><label for="pov">Površina vinograda (ha)</label><input type="number" id="pov" min="0" step="0.01" value="0.5"><p class="namig">1 ha = 10 000 m², npr. 1 000 m² = 0,1 ha</p></div>
@@ -641,14 +624,6 @@
   </section>
 
   <section>
-    <details class="korak" open data-k="5">
-    <summary><h2>5. Dnevnik škropljenj</h2></summary>
-    <div id="dnevnik"></div>
-    <p class="namig">Dnevnik je shranjen samo v tem brskalniku. Kopijo vseh podatkov shranite v <a href="#dnevnik">Dnevniku</a> (razdelek Varnostna kopija).</p>
-  </details>
-  </section>
-
-  <section>
     <h2>Koledar bolezni in opravila po mesecih</h2>
     <details id="koledarOkno">
       <summary>Pokaži koledar razvoja trte, bolezni in opravil</summary>
@@ -657,6 +632,7 @@
            role="img" aria-label="Koledar razvojnih faz trte in nevarnosti bolezni po mesecih"></svg>
     </div>
     <p class="namig" id="koledarOpis" style="font-weight:600; color:inherit"></p>
+    <p class="namig">Kliknite vrstico bolezni za sredstva (korak 2).</p>
     <p class="namig">Višina krivulje pomeni nevarnost okužbe. Termini so okvirni in se razlikujejo po legi, sorti in letu. Črtkana črta označuje današnji dan. <strong>Kliknite mesec ali fazo v koledarju za opravila.</strong></p>
 
     <div class="izid" id="opravila" style="margin-top:.6rem"></div>
@@ -677,10 +653,10 @@
       const MESECI = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'avg', 'sep', 'okt', 'nov', 'dec'];
       /* t: točke krivulje [mesec, nevarnost od 0 do 1] */
       const BOLEZNI_K = [
-        { ime: 'Črna pegavost', barva: '#8a7440', t: [[3.2, 0], [3.6, 1], [4.3, .8], [5.0, .2], [5.5, 0]] },
-        { ime: 'Peronospora',   barva: '#1b7a8c', t: [[4.0, 0], [4.6, .4], [5.2, 1], [6.2, 1], [7.0, .6], [8.0, .3], [8.8, 0]] },
-        { ime: 'Oidij',         barva: '#7d86a8', t: [[3.8, 0], [4.5, .3], [5.3, .9], [6.3, 1], [7.0, .6], [7.6, .2], [8.2, 0]] },
-        { ime: 'Siva plesen',   barva: '#5a2444', t: [[5.3, 0], [5.6, .4], [6.0, .15], [6.6, .5], [7.5, .8], [8.5, 1], [9.3, .6], [9.7, 0]] }
+        { k: 'pega', ime: 'Črna pegavost', barva: '#8a7440', t: [[3.2, 0], [3.6, 1], [4.3, .8], [5.0, .2], [5.5, 0]] },
+        { k: 'pero', ime: 'Peronospora',   barva: '#1b7a8c', t: [[4.0, 0], [4.6, .4], [5.2, 1], [6.2, 1], [7.0, .6], [8.0, .3], [8.8, 0]] },
+        { k: 'oidij', ime: 'Oidij',         barva: '#7d86a8', t: [[3.8, 0], [4.5, .3], [5.3, .9], [6.3, 1], [7.0, .6], [7.6, .2], [8.2, 0]] },
+        { k: 'botr', ime: 'Siva plesen',   barva: '#5a2444', t: [[5.3, 0], [5.6, .4], [6.0, .15], [6.6, .5], [7.5, .8], [8.5, 1], [9.3, .6], [9.7, 0]] }
       ];
       const X = m => m * 60;
       const vrh = 30, visFaze = 128, zacetekB = 176, visVrste = 50, visKrivulje = 34;
@@ -774,6 +750,12 @@
           r.dispatchEvent(new Event('change', { bubbles: true }));
         }));
         svg.querySelectorAll('.km').forEach(r => r.addEventListener('click', () => mesec(+r.dataset.m)));
+        // klik v vrstico bolezni odpre njeno kartico v koraku 2
+        svg.addEventListener('click', e => {
+          const y = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()).y;
+          const b = BOLEZNI_K[Math.floor((y - zacetekB) / visVrste)];
+          if (b) odpriKartico(BOLEZNI[b.k]);
+        });
         document.getElementById('faze').addEventListener('change', oznaci);
         // izbira faze pokaže opravila meseca, v katerem je sredina faze
         document.getElementById('faze').addEventListener('change', () => {
@@ -809,6 +791,7 @@
     <div class="zdaj" id="bolZdaj"></div>
     <h2>Koledar bolezni in škodljivcev</h2>
     <ul class="legenda"><li><span style="background:#e7c9b4"></span>možna nevarnost</li><li><span style="background:var(--grozd)"></span>največja nevarnost</li><li><span style="outline:2px solid var(--zemlja); background:#fff"></span>ta mesec</li></ul>
+    <div style="max-width:16rem; margin-bottom:.4rem"><label for="bolDatum">Datum škropljenja za dnevnik</label><input type="date" id="bolDatum" class="bol-datum"></div>
     <div id="bolSeznam"></div>
     <p class="namig">Termini so okvirni za nižine severovzhodne Slovenije in se razlikujejo po letu in vremenu. Najprej preprečujte (sorte, kolobar, higiena, mreže), sredstva uporabite le ob dejanski nevarnosti.</p>
   </section>
@@ -1007,6 +990,10 @@
 
 <main id="dnevnik-str" role="tabpanel" hidden>
   <section>
+    <h2>Prihajajoči roki</h2>
+    <div id="zRoki"></div>
+  </section>
+  <section>
     <h2>Nov zapis</h2>
     <div class="mreza">
       <div><label for="zDat">Datum</label><input type="date" id="zDat"></div>
@@ -1018,7 +1005,7 @@
     </div>
     <label for="zOpis">Opis</label><input id="zOpis" placeholder="npr. pobrali jabolka idared, kupili 20 kg semenskega krompirja">
     <div class="gumbi" style="margin-top:.8rem"><button id="zDodaj" type="button" style="background:var(--galica); color:#fff">Shrani zapis</button></div>
-    <p class="namig">Škropljenja, ki jih zabeležite v Škropilnem svetovalcu, se tukaj pokažejo samodejno.</p>
+    <p class="namig">Škropljenja (gumb »Zabeleži« pri boleznih) in kljukice v koledarju opravil se tukaj zapišejo samodejno.</p>
   </section>
   <section>
     <h2>Zapisi</h2>
@@ -1332,20 +1319,22 @@ const DRUGA = {
   'Boskalid': 'Collis',
   'Bacillus amyloliquefaciens': 'Amylo-X, Serenade ASO'
 };
-/* Zaporedoma: enomestne snovi največ 2-krat, nato menjava skupine FRAC (splošno priporočilo, npr. UC IPM).
-   SBI (FRAC 3 in 5) skupaj največ 3-krat v rastni dobi (MKGP 2026). */
-function zaporedoma(s) {
-  if (veckratna(s.f)) return 'Ni omejeno, upoštevajte število na sezono.';
-  return 'Največ 2-krat, nato zamenjajte skupino FRAC.' +
-    (['3', '5'].includes(s.f) ? ' Vsi triazoli in spiroksamin skupaj največ 3-krat v sezoni.' : '');
-}
-
 const $ = id => document.getElementById(id);
 const st = n => n.toLocaleString('sl-SI', { maximumFractionDigits: 2 });
-const KLJUC = 'trta-dnevnik';
-let dnevnik = [];
-try { dnevnik = JSON.parse(localStorage.getItem(KLJUC)) || []; } catch (e) { dnevnik = []; }
-function shrani() { try { localStorage.setItem(KLJUC, JSON.stringify(dnevnik)); } catch (e) {} }
+
+/* ===== SKUPNI DNEVNIK: vsi zapisi (dela, pridelek, škropljenja) v enem seznamu =====
+   Škropljenje: { d, p, v: 'Škropljenje', o, b: bolezen, n: snov, f: skupina FRAC/IRAC, kar: karenca } */
+let zapisi;
+try { zapisi = JSON.parse(localStorage.getItem('zapisi')) || []; } catch (e) { zapisi = []; }
+const zShrani = () => { try { localStorage.setItem('zapisi', JSON.stringify(zapisi)); return true; } catch (e) { return false; } };
+const KLJUC = 'trta-dnevnik';   // star dnevnik škropljenj v vinogradu: ob nalaganju se prenese v zapise
+try {
+  const star = JSON.parse(localStorage.getItem(KLJUC)) || [];
+  star.forEach(z => zapisi.push({ d: z.d, p: 'vin', v: 'Škropljenje', o: `${BOLEZNI[z.b]}: ${z.n} (${z.faza})`, b: BOLEZNI[z.b], n: z.n, f: z.f, kar: FFS[z.n]?.[1] || '', k: '', e: '', s: '' }));
+  if (!star.length || zShrani()) localStorage.removeItem(KLJUC);
+} catch (e) {}
+const skropljenja = () => zapisi.filter(z => z.v === 'Škropljenje' && z.n).sort((a, b) => b.d.localeCompare(a.d));
+const zadnje = (p, b) => skropljenja().find(z => z.p === p && z.b === b);
 
 /* --- obrazec --- */
 FAZE.forEach((f, i) => {
@@ -1355,7 +1344,6 @@ FAZE.forEach((f, i) => {
     <span><i style="height:${f.v}%"></i>${f.kratko}</span>`;
   $('faze').appendChild(l);
 });
-Object.entries(BOLEZNI).forEach(([k, v]) => $('bolezen').add(new Option(v, k)));
 
 const faza = () => FAZE.find(f => f.id === +document.querySelector('input[name=faza]:checked').value);
 const veckratna = f => f.startsWith('M') || f === 'NC' || f.startsWith('BM');   // večmestno ali biološko, majhno tveganje odpornosti
@@ -1370,54 +1358,10 @@ function prikaziProgram() {
     <dt>Opomba</dt><dd>${p.opomba} Poraba vode ${f.voda[0]}–${f.voda[1]} l/ha.</dd></dl>`;
 }
 
-function napolniZadnjo() {
-  const b = $('bolezen').value;
-  const skupine = [...new Set(SNOVI.filter(s => s.b.includes(b)).flatMap(s => s.f.split('+')))];
-  const zadnji = dnevnik.find(z => z.b === b);
-  $('zadnja').innerHTML = '';
-  $('zadnja').add(new Option('Ni podatka', ''));
-  skupine.forEach(s => $('zadnja').add(new Option(s, s)));
-  if (zadnji) $('zadnja').value = zadnji.f.split('+')[0];
-}
-
-function prikaziSeznam() {
-  const f = faza(), b = $('bolezen').value, eko = $('pridelava').value === 'eko', zadnja = $('zadnja').value;
-  const ista = s => zadnja && !veckratna(s.f) && s.f.split('+').includes(zadnja);
-  const izbor = SNOVI
-    .filter(s => s.b.includes(b) && s.faze.includes(f.id) && (!eko || s.eko))
-    .sort((x, y) => ista(x) - ista(y) || NAJ[f.id].includes(y.n) - NAJ[f.id].includes(x.n));
-  const ul = $('seznam');
-  ul.innerHTML = '';
-  if (b === 'skrz') {
-    ul.innerHTML = `<li style="display:block">Ameriški škržatek prenaša zlato trsno rumenico. Roke zatiranja po območjih Slovenije so v prognostičnih obvestilih (povezava na dnu strani), sredstva pa v registru FFS. Na območjih zlate trsne rumenice je zatiranje obvezno. Večina dovoljenih sredstev je nevarnih čebelam: škropite šele po cvetenju trte in po košnji cvetoče podrasti.</li>`;
-    return;
-  }
-  if (!izbor.length) {
-    ul.innerHTML = `<li style="display:block">Za to kombinacijo ni primerne snovi na seznamu. V tej fazi škropljenje proti tej bolezni običajno ni potrebno. Izberite drugo fazo ali bolezen.</li>`;
-    return;
-  }
-  izbor.forEach(s => {
-    const li = document.createElement('li');
-    if (ista(s)) li.className = 'ista';
-    else if (NAJ[f.id].includes(s.n)) li.className = 'naj';
-    li.innerHTML = `<div class="frac">${s.f}</div>
-      <div><details><summary class="ime">${s.n}</summary>${FFS[s.n] ? `<dl class="ffs">
-        <dt>Sredstva s to snovjo</dt><dd>${FFS[s.n][0]}${DRUGA[s.n] ? ', ' + DRUGA[s.n] : ''}</dd>
-        <dt>Karenca (${FFS[s.n][0].split(' (')[0]})</dt><dd>${FFS[s.n][1]}</dd>
-        <dt>Na sezono (${FFS[s.n][0].split(' (')[0]})</dt><dd>${FFS[s.n][2]}</dd><dt>Zaporedoma</dt><dd>${zaporedoma(s)}</dd>
-        ${FFS[s.n][3] ? `<dt>Opomba</dt><dd>${FFS[s.n][3]}</dd>` : ''}</dl>` : ''}</details>
-      <div class="opis">${ista(s) ? 'Ista skupina kot zadnjič. Raje izberite drugo.' : s.t + (s.eko ? ', dovoljeno v ekološki pridelavi' : '')}</div></div>`;
-    const g = document.createElement('button');
-    g.textContent = 'Zabeleži škropljenje';
-    g.onclick = () => {
-      const d = /^\d{4}-\d{2}-\d{2}$/.test($('datumSkr').value) ? $('datumSkr').value : isoDanes();
-      dnevnik.unshift({ d, faza: f.kratko, b, n: s.n, f: s.f });
-      dnevnik.sort((x, y) => y.d.localeCompare(x.d));   // najnovejše škropljenje prvo
-      shrani(); prikaziDnevnik(); napolniZadnjo(); prikaziSeznam();
-    };
-    li.appendChild(g);
-    ul.appendChild(li);
-  });
+/* --- bolezni vinograda: kartice; zelena so snovi, ki jih program priporoča za izbrano fazo --- */
+function prikaziVinBol() {
+  if (typeof BOL_FFS === 'undefined') return;   // podatki še niso naloženi (prvi izris je na koncu skripte)
+  $('vinBol').innerHTML = BOL.vin.map(b => bolKartica('vin', b, new Date().getMonth(), NAJ[faza().id])).join('');
 }
 
 /* --- opravila po mesecih --- */
@@ -1508,58 +1452,36 @@ document.addEventListener('click', e => {
 /* naslednji datum za vsakoletni rok (mesec 0–11, dan) */
 const naslednjiRok = (m, d) => { const x = new Date(), r = new Date(x.getFullYear(), m, d, 12); if (r < x) r.setFullYear(r.getFullYear() + 1); return r; };
 
-function naslednje() {
-  const danes = lokalno(isoDanes());
-  return Object.keys(BOLEZNI).map(b => {
-    const z = dnevnik.find(x => x.b === b);
-    if (!z || datum(z.d, 30) < danes) return '';   // starejše od 30 dni ni več opomnik
-    let kdaj, opomba = '';
-    if (b === 'pero') { kdaj = [7, 10]; opomba = 'Če ni dežja, do 12 dni. Po več kot 30 mm dežja prej. Škropljenja končamo okoli sredine avgusta.'; }
-    else if (b === 'oidij' && z.n === 'Žveplo') kdaj = [5, 6];
-    else if (b === 'oidij') { kdaj = [12, 12]; opomba = 'V toplem in suhem vremenu razmik ne sme biti daljši.'; }
-    else return `<li><strong>${BOLEZNI[b]}:</strong> glede na razvojno fazo (glejte škropilni program).</li>`;
-    const [od, doo] = kdaj.map(n => datum(z.d, n));
-    const pozno = doo < danes ? ' <strong style="color:var(--grozd)">Rok je že potekel.</strong>' : '';
-    const cas = od.getTime() === doo.getTime() ? `najpozneje ${doo.toLocaleDateString('sl-SI')}` :
-      `med ${od.toLocaleDateString('sl-SI')} in ${doo.toLocaleDateString('sl-SI')}`;
-    return `<li><strong>${BOLEZNI[b]}:</strong> ${cas} (zadnjič ${z.n}).${pozno} <span class="opis">${opomba}</span> ${doo >= danes ? gumbKoledar('Škropljenje: ' + BOLEZNI[b], od < danes ? danes : od, `Priporočeno med ${od.toLocaleDateString('sl-SI')} in ${doo.toLocaleDateString('sl-SI')}. Zadnjič ${z.n}.`) : ''}</li>`;
-  }).join('');
+/* razmik do naslednjega škropljenja v dneh [od, do] po bolezni in zadnji snovi; null, če ga vir ne navaja */
+function razmikZa(p, b, n) {
+  const d = BOL_FFS[p + ':' + b];
+  return d?.rs?.[n] || d?.r || null;
 }
-
-/* Karenca primera sredstva iz FFS: vsak »N dni« zamenja z datumom najzgodnejše trgatve. Prazno, ko je karenca že potekla. */
-function trgatev(z) {
-  const k = FFS[z.n];
-  if (!k) return '';
-  let zadnji = 0;
-  const t = k[1].replace(/(\d+) (dni|dan)/g, (_, n) => { zadnji = Math.max(zadnji, +n); return datum(z.d, +n).toLocaleDateString('sl-SI'); });
-  if (datum(z.d, zadnji) < lokalno(isoDanes())) return '';
-  return `<br><span class="opis">Trgatev najprej: <strong>${t}</strong> (karenca za ${k[0].split(' (')[0]}; pri drugem sredstvu glejte etiketo)</span> ${gumbKoledar('Konec karence: ' + z.n, datum(z.d, zadnji), 'Trgatev najprej ta dan (karenca). Preverite etiketo sredstva.')}`;
+const najdlje = t => Math.max(0, ...[...String(t || '').matchAll(/(\d+) (dni|dan)/g)].map(m => +m[1]));   // najdaljša karenca v besedilu
+const fmt = d => d.toLocaleDateString('sl-SI');
+/* roki iz dnevnika: naslednje škropljenje (zadnje proti vsaki bolezni, mlajše od 30 dni) in konec karence */
+function roki(p) {
+  const danes = lokalno(isoDanes()), out = [], vid = new Set();
+  skropljenja().filter(z => !p || z.p === p).forEach(z => {
+    const kar = najdlje(z.kar);
+    if (kar && datum(z.d, kar) >= danes)
+      out.push({ d: datum(z.d, kar), p: z.p, t: `Konec karence (${z.n}): pobiranje najprej ta dan.`, naslov: 'Konec karence: ' + z.n });
+    if (vid.has(z.p + z.b)) return;
+    vid.add(z.p + z.b);
+    const r = razmikZa(z.p, z.b, z.n);
+    if (!r || datum(z.d, 30) < danes) return;
+    const [od, doo] = r.map(x => datum(z.d, x)), pozno = doo < danes;
+    out.push({ d: pozno ? doo : od < danes ? danes : od, p: z.p, pozno,
+      t: `${z.b}: naslednje škropljenje ${od.getTime() === doo.getTime() ? 'najpozneje ' + fmt(doo) : `med ${fmt(od)} in ${fmt(doo)}`} (zadnjič ${z.n}).${pozno ? ' Rok je že potekel.' : ''}`,
+      naslov: 'Škropljenje: ' + z.b });
+  });
+  return out.sort((a, b) => a.d - b.d);
 }
-
-function prikaziDnevnik() {
-  if (!dnevnik.length) {
-    $('dnevnik').innerHTML = '<p class="namig">Dnevnik je prazen. Ko poškropite, v koraku 3 pri uporabljeni snovi pritisnite »Zabeleži škropljenje«. Nato se tu pokaže priporočen datum naslednjega škropljenja.</p>';
-    return;
-  }
-  $('dnevnik').innerHTML = `<div class="izid" style="margin:0 0 1rem"><h3 style="margin-top:0">Priporočeno naslednje škropljenje</h3>
-    <ul style="margin:0; padding-left:1.1rem">${naslednje() || '<li>V zadnjih 30 dneh ni zabeleženih škropljenj.</li>'}</ul>
-    <p class="namig">Okvirno. Upoštevajte obvestila opazovalno-napovedovalne službe in razmik z etikete sredstva.</p></div><ul id="vnosi">` +
-    dnevnik.map((z, i) => `<li><div><strong>${z.d.split('-').reverse().join('. ')}</strong> · ${z.faza}<br>
-      ${BOLEZNI[z.b]}: ${z.n} <span class="opis">(FRAC ${z.f})</span>${trgatev(z)}</div><button data-i="${i}">Odstrani</button></li>`).join('') + `</ul>`;
-}
-$('dnevnik').addEventListener('click', e => {
-  if (e.target.dataset.i === undefined) return;
-  dnevnik.splice(+e.target.dataset.i, 1);
-  shrani(); prikaziDnevnik(); napolniZadnjo(); prikaziSeznam();
-});
-
-/* --- varnostna kopija dnevnika --- */
+const rokiHtml = (sez, podrocje) => sez.length ? `<ul class="roki">${sez.map(x => `<li><strong${x.pozno ? ' style="color:var(--grozd)"' : ''}>${fmt(x.d)}</strong>${podrocje ? ' · ' + MENIJI[x.p][0] : ''} · ${x.t}
+  ${x.pozno ? '' : gumbKoledar(x.naslov, x.d, x.t)}</li>`).join('')}</ul>` : '';
 
 /* --- povezave med deli strani --- */
-$('faze').addEventListener('change', () => { prikaziProgram(); prikaziSeznam(); nastaviVodo(); izracun(); });
-$('bolezen').addEventListener('change', () => { napolniZadnjo(); prikaziSeznam(); });
-$('pridelava').addEventListener('change', prikaziSeznam);
-$('zadnja').addEventListener('change', prikaziSeznam);
+$('faze').addEventListener('change', () => { prikaziProgram(); prikaziVinBol(); nastaviVodo(); izracun(); });
 ['pov', 'voda', 'rezervoar', 'odm', 'enota', 'vrsta', 'visina'].forEach(id => $(id).addEventListener('input', izracun));
 $('pov').addEventListener('input', prikaziOpravila);
 
@@ -1572,17 +1494,18 @@ function prikaziZdaj() {
     document.querySelector(`input[name=faza][value="${f.id}"]`).checked = true;
     t = `Okvirno je zdaj faza ${f.id}. ${f.ime} (${f.cas}). Spodaj je že izbrana. Če je trta v vašem vinogradu drugače razvita, kliknite drugo okence.`;
   } else if (m >= 8.7 && m < 9.8) {
-    t = 'Čas trgatve. Pred trgatvijo strogo upoštevajte karence sredstev (glejte dnevnik v koraku 5).';
+    t = 'Čas trgatve. Pred trgatvijo strogo upoštevajte karence sredstev (roki so spodaj in v Dnevniku).';
   } else {
     t = `Trta miruje, škropljenje ni potrebno. Prvo škropljenje bo ob brstenju (okvirno ${FAZE_K[0].cas}). Spodaj si lahko ogledate program za vse faze.`;
   }
   $('zdaj').innerHTML = `<h2>Kaj je zdaj (${d.toLocaleDateString('sl-SI')})</h2><p>${t}</p>
     <p><strong>V vinogradu ta mesec:</strong> ${OPRAVILA[d.getMonth()][0]}</p>
+    ${rokiHtml(roki('vin')) ? `<h3>Roki iz dnevnika</h3>${rokiHtml(roki('vin'))}` : ''}
     <p><a href="#vin-kol">Opravila tega meseca s kljukicami (Koledar opravil) →</a></p>`;
 }
 
 $('datumSkr').value = $('datumSkr').max = isoDanes();
-prikaziZdaj(); prikaziOpravila(); prikaziProgram(); napolniZadnjo(); prikaziSeznam(); nastaviVodo(); prikaziDnevnik(); izracun();
+prikaziOpravila();   // Zdaj, program in kartice se izrišejo na koncu skripte, ko so naloženi vsi podatki
 
 /* --- vsak razdelek z naslovom (h2) se razširi in skrči s tapom na naslov; stanje si zapomni telefon --- */
 document.querySelectorAll('main > section').forEach((sec, i) => {
@@ -1810,7 +1733,7 @@ let kolMesec = new Date().getMonth();
 /* opravila skupine v mesecu: [[oznaka, besedilo], ...], brez praznih (—) */
 function kolOpravila(k, m) {
   const imena = (b, i) => BAZA[b].filter(r => r[i].includes(m)).map(r => r[0].toLowerCase()).join(', ');
-  const o = k === 'vin' ? [['Delo', OPRAVILA[m][0]], ['Gnojenje', OPRAVILA[m][1]], ['Klet', KLET[m]]]
+  const o = k === 'vin' ? [['Delo', OPRAVILA[m][0]], ['Gnojenje', OPRAVILA[m][1]], ['Klet', KLET[m]], ...varstvo('vin', m)]
     : k === 'sad' ? [['Delo', SADOVNJAK[m]], ['Sajenje', imena('sad', 2)], ['Obiramo', imena('sad', 3)], ...varstvo('sad', m), ['Gnojenje', gnojenje('sad', m)]]
     : k === 'njiva' ? [['Delo', NJIVA[m]], ['Setev in sajenje', imena('njiva', 2)], ['Spravilo', imena('njiva', 3)], ...varstvo('njiva', m), ['Gnojenje', gnojenje('njiva', m)]]
     : k === 'vrtvar' ? [...varstvo('vrt', m), ['Gnojenje', gnojenje('vrt', m)]]
@@ -1820,6 +1743,9 @@ function kolOpravila(k, m) {
     : VRT[m][k].map((t, i) => [VRT_STOLPCI[i], t]);
   return o.filter(([, t]) => t && t !== '—' && t !== 'Prepovedano.');
 }
+/* vrsta dela za dnevnik iz oznake opravila v koledarju */
+const vrstaDela = (n, k) => /Gnoj/.test(n) ? 'Gnojenje' : /Sej|Sad|Setev|Sajenje/.test(n) ? 'Setev in sajenje' : /Obir|Pobir|Sprav/.test(n) ? 'Pobiranje in pridelek'
+  : k === 'ziv' || KOL_ZIV.includes(k) ? 'Krmljenje in živali' : 'Drugo';
 /* varstvo v mesecu iz koledarja bolezni: najprej največja nevarnost */
 const varstvo = (p, m) => BOL[p].filter(b => b[2][m] > 0).sort((a, b) => b[2][m] - a[2][m])
   .map(([ime, kje, n, kaj]) => [`Varstvo${n[m] === '2' ? ' (največja nevarnost)' : ''}: ${ime}`, kaj]);
@@ -1848,8 +1774,15 @@ $('kolIzbor').addEventListener('change', () => {
 $('kolSeznam').addEventListener('change', e => {
   const id = e.target.dataset.id;
   if (!id) return;
-  if (e.target.checked) kol.kljukice[id] = 1; else delete kol.kljukice[id];
-  kolShrani(); prikaziKoledar();
+  if (e.target.checked) {   // opravljeno delo gre tudi v dnevnik
+    kol.kljukice[id] = 1;
+    zapisi.push({ d: isoDanes(), p: kolPodrocje, v: e.target.dataset.v, o: e.target.dataset.o.slice(0, 200), kol: id, k: '', e: '', s: '' });
+  } else {
+    delete kol.kljukice[id];
+    const i = zapisi.findIndex(z => z.kol === id);
+    if (i >= 0) zapisi.splice(i, 1);
+  }
+  zShrani(); kolShrani(); prikaziKoledar();
 });
 
 /* grafični letni pregled: vrstice [oznaka, celice] po skupinah; klik na mesec izbere mesec */
@@ -1861,7 +1794,7 @@ function grafVrstice(p) {
   const gn = p === 'vin' ? m12(m => !['—', 'Prepovedano.', 'Prepovedano do 15. 2.'].includes(OPRAVILA[m][1])) : m12(m => gnojenje(p, m));
   const g = [['Gnojenje', [...Array(12).keys()].map(m => `<span class="${gn.includes(m) ? 'g' : ''}"></span>`).join('')]];
   if (p === 'vin') return [['Vinograd', [['Zimska rez', bazaTrak([], [0, 1, 2]).replace(/class="p"/g, 'class="g"')],
-      ['Škropljenje', bazaTrak([3, 4, 5, 6, 7], [])], ['Trgatev', bazaTrak([], [8, 9])], ['Klet: vrenje', bazaTrak([8, 9], [])], ['Klet: polnjenje', bazaTrak([], [2, 3, 4])], g[0]]]];
+      ['Škropljenje', bazaTrak([3, 4, 5, 6, 7], [])], ['Trgatev', bazaTrak([], [8, 9])], ['Klet: vrenje', bazaTrak([8, 9], [])], ['Klet: polnjenje', bazaTrak([], [2, 3, 4])], g[0]]], ...bol];
   if (p === 'vrt') return [['Setev, sajenje in pobiranje', KOL_VRT.filter(k => k === 'rast' || k === 'greda').map(vrt)], ...bol, ['Gnojenje', g]];
   return [[p === 'sad' ? 'Sajenje in obiranje' : 'Setev in spravilo', BAZA[p].map(([ime, , a, b]) => [ime, bazaTrak(a, b)])], ...bol, ['Gnojenje', g]];
 }
@@ -1895,9 +1828,12 @@ function prikaziKoledar() {
     html += `<div class="kol-skupina"><h3>${KOL_IME[k]}</h3><ul>` + o.map(([n, t], i) => {
       const id = `${leto}-${m}-${k}-${i}`, ok = !!kol.kljukice[id];
       vse++; narejeno += ok;
-      return `<li><label><input type="checkbox" data-id="${id}"${ok ? ' checked' : ''}><span>${n ? `<b>${n}</b>` : ''}${t}</span></label></li>`;
+      const bol = n.startsWith('Varstvo') && BOL_STRAN[p] ? n.replace(/^Varstvo( \(največja nevarnost\))?: /, '') : '';
+      return `<li><label><input type="checkbox" data-id="${id}" data-v="${vrstaDela(n, k)}" data-o="${((n ? n + ': ' : '') + t).replace(/"/g, '&quot;')}"${ok ? ' checked' : ''}><span>${n ? `<b>${n}</b>` : ''}${t}</span></label>${bol ? ` <a href="#${BOL_STRAN[p]}" data-bol="${bol}">Sredstva →</a>` : ''}</li>`;
     }).join('') + '</ul></div>';
   });
+  const rk = rokiHtml(roki(p).filter(x => x.d.getMonth() === m));
+  if (rk) html = `<div class="kol-skupina"><h3>Roki iz dnevnika</h3>${rk}</div>` + html;
   $('kolSeznam').innerHTML = `<h3 style="margin-top:0">${MESEC[m]}${m === new Date().getMonth() ? ' (ta mesec)' : ''}</h3>` +
     (vse ? `<p class="napredek">Opravljeno ${narejeno} od ${vse}</p>${html}` : `<p>${p === 'vrt' && !izbor.length ? 'Izberite vsaj eno možnost zgoraj.' : 'Ta mesec ni posebnih opravil.'}</p>`);
 }
@@ -1934,13 +1870,182 @@ const BOL = {
     ['Pepelasta plesen in rje', 'pšenica, ječmen', '000121000000', 'Izberite odporne sorte, ne sejte pregosto in ne gnojite preveč z dušikom.']
   ]
 };
+/* Sredstva za bolezni in škodljivce v sadovnjaku, na vrtu in njivi: [snov, skupina FRAC/IRAC, primer sredstva, karenca, največ uporab].
+   Vir: Tehnološka navodila za integrirano pridelavo (Uradni list RS, št. 81/2025, za leto 2026): Priloga 4 sadje, Priloga 2 zelenjava, Priloga 1 poljščine.
+   Skupine FRAC/IRAC so mednarodne oznake načina delovanja. Brez vnosa: v viru nismo našli preverjenih podatkov. */
+const BOL_VIR = { sad: 'Priloga 4, sadje', vrt: 'Priloga 2, zelenjava', njiva: 'Priloga 1, poljščine' };
+const BOL_FFS = {
+  'sad:Jablanov škrlup': { cas: 'Razmik med škropljenji v času primarnih okužb je odvisen od vremenske napovedi in rasti listov.', s: [
+    ['kaptan', 'M04', 'Merpan 80 WDG', '28 dni', '10-krat'],
+    ['ditianon', 'M09', 'Delan 700 WG', '42 dni', '6-krat'],
+    ['dodin', 'U12', 'Syllit 400 SC', '60 dni', '2-krat'],
+    ['ciprodinil', '9', 'Chorus 50 WG', '21 dni', '3-krat'],
+    ['difenokonazol', '3', 'Score 250 EC', '21 dni', '3-krat'],
+    ['fluksapiroksad', '7', 'Sercadis', '35 dni', '3-krat'],
+    ['bakrov oksiklorid', 'M01', 'Cuprablau Z 35 WG', 'čas uporabe (glejte etiketo)', '3-krat; skupaj največ 4 kg čistega bakra na ha na leto'],
+    ['kalijev hidrogenkarbonat', 'NC', 'Karbicure', '1 dan', '5-krat']] },
+  'sad:Jablanova pepelovka': { s: [
+    ['žveplo', 'M02', 'Thiovit Jet, Kumulus DF, Cosan', '7 dni', '14-krat'],
+    ['penkonazol', '3', 'Topas 100 EC', '14 dni', '3-krat'],
+    ['fluksapiroksad', '7', 'Sercadis', '35 dni', '3-krat'],
+    ['fluopiram + tebukonazol', '7+3', 'Luna Experience', '14 dni', '2-krat']] },
+  'sad:Breskova kodravost listov': { cas: 'Bolezni ni mogoče zanesljivo napovedati, zato škropimo preventivno: prvič jeseni takoj po odpadanju listja, drugič konec februarja ali v začetku marca.', s: [
+    ['ditianon', 'M09', 'Delan 700 WG', 'čas uporabe (glejte etiketo)', '2-krat'],
+    ['bakrov oksiklorid', 'M01', 'Cuprablau Z 35 WP', '21 dni', '3-krat']] },
+  'sad:Monilija (cvetna in sadna gniloba)': { cas: 'Sredstvo mora biti registrirano za vašo sadno vrsto. Proti sadni gnilobi škropimo pred obiranjem, kot dovoljuje registracija.', s: [
+    ['ciprodinil', '9', 'Chorus 50 WG', '7 dni', '2-krat'],
+    ['difenokonazol', '3', 'Score 250 EC', '7 dni', '2-krat'],
+    ['ciprodinil + fludioksonil', '9+12', 'Switch 62,5 WG', '14 dni', 'glejte etiketo']] },
+  'sad:Listne uši': { s: [
+    ['flonikamid', '29', 'Teppeki', '21 dni', '3-krat'],
+    ['pirimikarb', '1A', 'Pirimor 50 WG', '14 dni', '1-krat'],
+    ['acetamiprid', '4A', 'Mospilan 20 SG', '14 dni', '1-krat'],
+    ['flupiradifuron', '4D', 'Sivanto prime', '14 dni', '1-krat'],
+    ['azadirahtin', 'UN', 'Neemazal-T/S', 'čas uporabe (glejte etiketo)', '4-krat']] },
+  'sad:Jabolčni zavijač (črvivost)': { cas: 'Optimalen čas zatiranja objavi javna služba zdravstvenega varstva rastlin v prognostičnih obvestilih. Feromonske vabe spremljajte od začetka cvetenja.', s: [
+    ['virus granuloze', '31', 'Carpovirusine', '3 dni', '3-krat'],
+    ['klorantraniliprol', '28', 'Coragen', '14 dni', '2-krat'],
+    ['tebufenozid', '18', 'Mimic', '14 dni', '3-krat'],
+    ['emamektin benzoat', '6', 'Affirm opti', '7 dni', '3-krat'],
+    ['spinosad', '5', 'Laser plus', '7 dni', '1-krat']] },
+  'sad:Češnjeva muha': { cas: 'Škropimo, ko vabe ulovijo približno eno muho na dve vabi, kar sovpada z barvanjem plodov iz zelene v rumeno. Pri zgodnjih sortah škropljenje običajno ni potrebno.', s: [
+    ['ciantraniliprol', '28', 'Exirel', '7 dni', '2-krat'],
+    ['acetamiprid', '4A', 'Mospilan 20 SG', '7 dni', '1-krat'],
+    ['Beauveria bassiana', 'UNF', 'Naturalis', 'ni potrebna', '5-krat']] },
+  'vrt:Listne uši': { s: [
+    ['lambda-cihalotrin', '3A', 'Karate Zeon 5 CS', 'paradižnik 3 dni, fižol 7 dni', 'glejte etiketo'],
+    ['deltametrin', '3A', 'Decis 100 EC', 'paradižnik 3 dni', 'glejte etiketo'],
+    ['pirimikarb', '1A', 'Pirimor 50 WG', 'fižol 14 dni', 'glejte etiketo']] },
+  'vrt:Bolhači': { s: [
+    ['piretrin + repično olje', '3A', 'Raptol koncentrat', '3 dni', 'glejte etiketo'],
+    ['deltametrin', '3A', 'Scatto', '7 dni', 'glejte etiketo'],
+    ['lambda-cihalotrin', '3A', 'Karate Zeon 5 CS', '7 dni', 'glejte etiketo']] },
+  'vrt:Kapusov belin': { s: [
+    ['Bacillus thuringiensis subsp. kurstaki', '11A', 'Delfin WG', 'ni potrebna', '6-krat na leto'],
+    ['Bacillus thuringiensis subsp. aizawai', '11A', 'Agree WG', 'ni potrebna', '3-krat v sezoni'],
+    ['klorantraniliprol', '28', 'Coragen', 'brokoli 1 dan', '2-krat v sezoni']] },
+  'vrt:Polži': { s: [
+    ['železov fosfat', '—', 'Ferramol', 'ni potrebna', 'glejte etiketo']] },
+  'vrt:Siva plesen': { s: [
+    ['Aureobasidium pullulans', 'BM02', 'Botector', 'paradižnik 1 dan', 'glejte etiketo'],
+    ['Bacillus amyloliquefaciens', 'BM02', 'Serenade ASO', 'paradižnik: ni potrebna', 'glejte etiketo'],
+    ['Bacillus amyloliquefaciens', 'BM02', 'Taegro', 'paradižnik 1 dan', 'glejte etiketo']] },
+  'vrt:Pršice': { s: [
+    ['fenpiroksimat', '21A', 'Ortus 5 SC', 'fižol v zaščitenem prostoru 7 dni', 'glejte etiketo']] },
+  'njiva:Krompirjeva plesen': { s: [
+    ['mandipropamid', '40', 'Revus', '3 dni', '6-krat'],
+    ['cimoksanil', '27', 'Cymbal', '7 dni', '4-krat'],
+    ['ciazofamid', '21', 'Ranman top', '7 dni', '3-krat'],
+    ['fluopikolid + propamokarb', '43+28', 'Infinito', '7 dni', '4-krat'],
+    ['fluazinam', '29', 'Shirlan 500 SC', '7 dni', '4-krat'],
+    ['bakrov oksiklorid', 'M01', 'Cuprablau Z 35 WG', '14 dni', '4-krat']] },
+  'vrt:Paradižnikova plesen': { cas: 'Spodnja sredstva so iz navodil za krompir (Priloga 1, poljščine). Za paradižnik preverite na etiketi, ali je sredstvo dovoljeno in kakšna je karenca.', s: null },
+  'njiva:Koloradski hrošč': { s: [
+    ['klorantraniliprol', '28', 'Coragen', '14 dni', '2-krat'],
+    ['ciantraniliprol', '28', 'Benevia', '14 dni', '1-krat'],
+    ['acetamiprid', '4A', 'Mospilan 20 SG', '14 dni', '2-krat']] },
+  'njiva:Strune': { cas: 'Talni insekticid uporabimo ob setvi koruze.', s: [
+    ['teflutrin', '3A', 'Force 1,5 G, Tefix', 'čas uporabe (ob setvi)', 'glejte etiketo']] },
+  'njiva:Koruzna vešča': { cas: 'Tretiramo v času izleganja jajčec oziroma takoj, ko se začnejo izlegati ličinke.', s: [
+    ['lambda-cihalotrin', '3A', 'Karate Zeon 5 CS', '30 dni', '2-krat']] },
+  'njiva:Pepelasta plesen in rje': { cas: 'Med kolenčenjem in cvetenjem žit (BBCH 32–61) redno pregledujte posevke.', s: [
+    ['azoksistrobin', '11', 'Amistar', '35 dni', '2-krat']] }
+};
+/* naslednje obdobje nevarnosti iz niza mesecev (0 ni, 1 možna, 2 največja), od tega meseca naprej */
+function obdobje(n, zdaj) {
+  const iz = i => n[(i + 12) % 12] !== '0';
+  let k = 0;
+  while (k < 12 && !iz(zdaj + k)) k++;
+  if (k === 12) return 'Ni podatka.';
+  let a = zdaj + k, b = a;
+  if (k === 0) while (a > zdaj - 11 && iz(a - 1)) a--;   // začetek obdobja, ki že traja
+  while (b < a + 11 && iz(b + 1)) b++;
+  const m = i => MESEC[(i + 12) % 12];
+  const vrh = [];
+  for (let i = a; i <= b; i++) if (n[(i + 12) % 12] === '2') vrh.push(i);
+  return (k === 0 ? 'Zdaj: ' : '') + `${m(a)} – ${m(b)}` +
+    (vrh.length ? ` (največja nevarnost ${m(vrh[0])}${vrh.length > 1 ? ' – ' + m(vrh[vrh.length - 1]) : ''})` : '') +
+    (zdaj + k > 11 ? ', naslednje leto' : '');
+}
+BOL_FFS['vrt:Paradižnikova plesen'].s = BOL_FFS['njiva:Krompirjeva plesen'].s;
+/* vinograd v isti obliki: meseci nevarnosti iz krivulj koledarja bolezni, sredstva iz SNOVI in FFS (IPG 2026) */
+BOL.vin = [
+  [BOLEZNI.pega, 'vinska trta', '000220000000', 'Škropimo pred napovedanim dežjem. Najpomembnejše tam, kjer se je črna pegavost pojavila prejšnje leto.'],
+  [BOLEZNI.pero, 'vinska trta', '000012211000', 'Varstvo začnemo po obvestilu opazovalno-napovedovalne službe. V deževnem vremenu je razmik krajši.'],
+  [BOLEZNI.oidij, 'vinska trta', '000012210000', 'Grozdiči so po cvetenju zelo občutljivi. Žveplo slabše deluje v hladnem vremenu.'],
+  [BOLEZNI.botr, 'vinska trta', '000001122100', 'Ob zapiranju grozdov je zadnja priložnost, da sredstvo doseže notranjost grozda. Škropivo usmerimo v razlistano območje grozdja.'],
+  [BOLEZNI.skrz, 'vinska trta', '000001100000', 'Prenaša zlato trsno rumenico. Roke zatiranja po območjih objavi prognostična služba, na območjih rumenice je zatiranje obvezno. Večina sredstev je nevarna čebelam: škropite po cvetenju trte in po košnji cvetoče podrasti.']
+];
+BOL_VIR.vin = 'grozdje';
+Object.entries(BOLEZNI).forEach(([b, ime]) => {
+  const s = SNOVI.filter(x => x.b.includes(b) && FFS[x.n]).map(x => [x.n, x.f, FFS[x.n][0] + (DRUGA[x.n] ? ', ' + DRUGA[x.n] : ''), FFS[x.n][1], FFS[x.n][2],
+    [FFS[x.n][3], x.eko && 'Dovoljeno v ekološki pridelavi.'].filter(Boolean).join(' ')]);
+  BOL_FFS['vin:' + ime] = s.length ? { s } : { cas: 'Sredstva poiščite v registru FFS, roke pa v prognostičnih obvestilih (povezave na dnu strani).' };
+});
+Object.assign(BOL_FFS['vin:' + BOLEZNI.pero], { r: [7, 10], cas: 'Razmik 7–10 dni, če ni dežja do 12 dni. Po več kot 30 mm dežja prej. Škropljenja končamo okoli sredine avgusta.' });
+Object.assign(BOL_FFS['vin:' + BOLEZNI.oidij], { r: [12, 12], rs: { 'Žveplo': [5, 6] }, cas: 'Razmik največ 12 dni, pri žveplu 5–6 dni. V toplem in suhem vremenu razmik ne sme biti daljši. Triazoli (FRAC 3) in spiroksamin (5) skupaj največ 3-krat v sezoni.' });
+
+const malo = f => veckratna(f) || /^(UN|11A|31)/.test(f);
+const BOL_STRAN = { vin: 'trta', sad: 'sad-bol', vrt: 'vrt-bol', njiva: 'njiva-bol' };
+/* kartica bolezni: mesečni trak, navodilo in ob kliku sredstva z gumbom Zabeleži; naj = snovi, priporočene za fazo */
+function bolKartica(p, [ime, kje, n, kaj], zdaj, naj = [], odprto = false) {
+  const d = BOL_FFS[p + ':' + ime] || {}, z = zadnje(p, ime), M = 'JFMAMJJASOND';
+  const ista = f => z && !malo(f) && f.split('+').some(x => z.f.split('+').includes(x));
+  const sez = (d.s || []).map((x, i) => [x, i]).sort(([a], [b]) => ista(a[1]) - ista(b[1]) || naj.includes(b[0]) - naj.includes(a[0]));
+  const rk = roki(p).filter(x => x.naslov === 'Škropljenje: ' + ime || (z && x.d >= lokalno(z.d) && x.naslov === 'Konec karence: ' + z.n));
+  return `<div class="bol" data-p="${p}" data-ime="${ime}"><h3>${ime}</h3><p class="kje">${kje}</p>
+    <div class="trak">${[...n].map((x, i) => `<span class="n${x}${i === zdaj ? ' zdaj-m' : ''}">${M[i]}</span>`).join('')}</div><p>${kaj}</p>
+    <details${odprto ? ' open' : ''}><summary>Sredstva, karenca, odpornost in naslednje obdobje</summary><dl class="ffs">
+      <dt>Priporočeno naslednje obdobje</dt><dd>${obdobje(n, zdaj)}</dd>${d.cas ? `<dt>Navodilo</dt><dd>${d.cas}</dd>` : ''}
+      ${z ? `<dt>Po vašem dnevniku</dt><dd>Zadnjič ${fmt(lokalno(z.d))}: ${z.n} (${z.f}).${rokiHtml(rk)}</dd>` : ''}</dl>
+    ${sez.length ? `<ul>${sez.map(([[sn, f, sr, k, u, op], i]) => `<li class="${ista(f) ? 'ista' : naj.includes(sn) ? 'naj' : ''}"><div class="frac">${f}</div><div><details style="margin:0"><summary><strong>${sn}</strong> <span class="opis">· karenca ${k}</span></summary><dl class="ffs">
+        <dt>Sredstvo</dt><dd>${sr}</dd><dt>Karenca</dt><dd>${k}</dd><dt>Največ uporab</dt><dd>${u}</dd>
+        <dt>Odpornost (rezistenca)</dt><dd>${f === '—' ? 'Ni podatka.' : malo(f) ? 'Majhna nevarnost: deluje na več mestih ali biološko.' : 'Večja nevarnost: deluje na enem mestu. Menjavajte skupine: ne škropite zaporedoma z isto skupino.'}</dd>
+        ${op ? `<dt>Opomba</dt><dd>${op}</dd>` : ''}</dl></details>${ista(f) ? '<div class="opis">Ista skupina kot zadnjič. Raje izberite drugo.</div>' : ''}</div>
+        <button type="button" data-zab="${i}">Zabeleži</button></li>`).join('')}</ul>
+      <p class="namig">Primeri sredstev (vir: Tehnološka navodila za IP 2026, ${BOL_VIR[p]}). Številka v okencu je skupina FRAC (glive) ali IRAC (žuželke). »Zabeleži« zapiše škropljenje v Dnevnik z datumom zgoraj. Druga sredstva preverite v registru FFS, velja etiketa.</p>`
+    : d.cas ? '' : '<p>Za to v uradnih navodilih nismo preverili sredstev. Preverite register FFS za svojo rastlino.</p>'}</details></div>`;
+}
+/* Zabeleži: škropljenje v skupni dnevnik, nato osveži kartico in roke */
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-zab]');
+  if (!g) return;
+  const c = g.closest('.bol'), p = c.dataset.p, ime = c.dataset.ime, [sn, f, sr, k] = BOL_FFS[p + ':' + ime].s[+g.dataset.zab];
+  const v = g.closest('main').querySelector('.bol-datum')?.value, d = /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : isoDanes();
+  zapisi.push({ d, p, v: 'Škropljenje', o: `${ime}: ${sn} (${sr.split(',')[0].split(' (')[0]})`, b: ime, n: sn, f, kar: k, k: '', e: '', s: '' });
+  zShrani();
+  c.outerHTML = bolKartica(p, BOL[p].find(b => b[0] === ime), new Date().getMonth(), p === 'vin' ? NAJ[faza().id] : [], true);
+  osvezi();
+});
+/* odpre kartico bolezni na vidni strani (npr. iz koledarja opravil) */
+function odpriKartico(ime) {
+  const c = [...document.querySelectorAll('main:not([hidden]) .bol')].find(x => x.dataset.ime === ime);
+  if (!c) return;
+  c.querySelector('details').open = true;
+  for (let d = c.parentElement; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;
+  c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-bol]');
+  if (a) setTimeout(() => odpriKartico(a.dataset.bol), 150);
+});
+/* po spremembi dnevnika osveži roke povsod, kjer so na ogled */
+let bolP = '';
+function osvezi() {
+  prikaziZdaj();
+  if (bolP) bolZdajIzris(bolP);
+  if (!$('dnevnik-str').hidden) prikaziZapise();
+}
 const BOL_IME = { sad: 'V sadovnjaku', vrt: 'Na vrtu', njiva: 'Na njivi' };
+function bolZdajIzris(p) {
+  const zdaj = new Date().getMonth(), nevarno = BOL[p].filter(b => b[2][zdaj] > 0).map(b => b[0]), rk = rokiHtml(roki(p));
+  $('bolZdaj').innerHTML = `<h2>Ta mesec (${MESEC[zdaj]})</h2><p>${nevarno.length ? 'Pazite na: ' + nevarno.join(', ') + '.' : `${BOL_IME[p]} zdaj ni večje nevarnosti bolezni in škodljivcev. Čas za higieno: odstranite okužene ostanke in načrtujte varstvo.`}</p>` +
+    (rk ? `<h3>Roki iz dnevnika</h3>${rk}` : '');
+}
 function prikaziBolezni(p) {
-  const zdaj = new Date().getMonth(), M = 'JFMAMJJASOND';
-  const nevarno = BOL[p].filter(b => b[2][zdaj] > 0).map(b => b[0]);
-  $('bolZdaj').innerHTML = `<h2>Ta mesec (${MESEC[zdaj]})</h2><p>${nevarno.length ? 'Pazite na: ' + nevarno.join(', ') + '.' : `${BOL_IME[p]} zdaj ni večje nevarnosti bolezni in škodljivcev. Čas za higieno: odstranite okužene ostanke in načrtujte varstvo.`}</p>`;
-  $('bolSeznam').innerHTML = BOL[p].map(([ime, kje, n, kaj]) => `<div class="bol"><h3>${ime}</h3><p class="kje">${kje}</p>
-    <div class="trak">${[...n].map((x, i) => `<span class="n${x}${i === zdaj ? ' zdaj-m' : ''}">${M[i]}</span>`).join('')}</div><p>${kaj}</p></div>`).join('');
+  bolP = p;
+  bolZdajIzris(p);
+  $('bolSeznam').innerHTML = BOL[p].map(b => bolKartica(p, b, new Date().getMonth())).join('');
 }
 
 /* ===== BAZA: sadne vrste in poljščine =====
@@ -2429,7 +2534,7 @@ const PREVOD = {
   "Koledar opravil v vinogradu": ["Vineyard task calendar", "Arbeitskalender Weinberg", "Kalendar radova u vinogradu", "Calendario lavori nel vigneto", "Munkanaptár a szőlőben"],
   "Delo in gnojenje po mesecih. Odkljukajte, kar ste naredili.": ["Work and fertilising by month. Tick off what you have done.", "Arbeit und Düngung nach Monaten. Haken Sie Erledigtes ab.", "Radovi i gnojidba po mjesecima. Označite što ste napravili.", "Lavori e concimazione per mese. Spuntate ciò che avete fatto.", "Munkák és trágyázás havonta. Pipálja ki, amit elvégzett."],
   "Škropilni svetovalec za vinsko trto": ["Grapevine spraying advisor", "Spritzberater für die Weinrebe", "Savjetnik za prskanje vinove loze", "Consulente trattamenti per la vite", "Permetezési tanácsadó szőlőhöz"],
-  "Pet korakov: faza trte, kaj škropiti, katero sredstvo, koliko in zapis v dnevnik.": ["Five steps: vine stage, what to spray, which product, how much and a diary entry.", "Fünf Schritte: Rebstadium, was spritzen, welches Mittel, wie viel und Tagebucheintrag.", "Pet koraka: faza loze, što prskati, koje sredstvo, koliko i upis u dnevnik.", "Cinque passi: fase della vite, cosa trattare, quale prodotto, quanto e annotazione nel diario.", "Öt lépés: fenofázis, mit permetezzünk, melyik szerrel, mennyit, és bejegyzés a naplóba."],
+  "Faza trte, bolezni in sredstva, koliko škropiva. Škropljenja se zapišejo v Dnevnik.": ["Vine stage, diseases and products, how much spray. Sprayings are saved to the Diary.", "Rebstadium, Krankheiten und Mittel, wie viel Spritzbrühe. Behandlungen werden im Tagebuch gespeichert.", "Faza loze, bolesti i sredstva, koliko škropiva. Prskanja se upisuju u Dnevnik.", "Fase della vite, malattie e prodotti, quanta miscela. I trattamenti vengono salvati nel Diario.", "Fenofázis, betegségek és szerek, mennyi permetlé. A permetezések a Naplóba kerülnek."],
   "Gnojenje vinograda": ["Vineyard fertilising", "Weinbergdüngung", "Gnojidba vinograda", "Concimazione del vigneto", "A szőlő trágyázása"],
   "Kdaj in koliko gnojil za vašo površino.": ["When and how much fertiliser for your area.", "Wann und wie viel Dünger für Ihre Fläche.", "Kada i koliko gnojiva za vašu površinu.", "Quando e quanto concime per la vostra superficie.", "Mikor és mennyi trágya kell a területére."],
   "Zimska rez trte": ["Winter vine pruning", "Winterlicher Rebschnitt", "Zimska rezidba loze", "Potatura invernale della vite", "A szőlő téli metszése"],
@@ -2604,17 +2709,13 @@ document.addEventListener('click', e => {
 
 /* ===== DNEVNIK: zapisi, statistika, tisk, varnostna kopija ===== */
 const VRSTE_DELA = ['Škropljenje', 'Gnojenje', 'Rez', 'Setev in sajenje', 'Pobiranje in pridelek', 'Krmljenje in živali', 'Nakup', 'Prodaja', 'Drugo'];
-let zapisi;
-try { zapisi = JSON.parse(localStorage.getItem('zapisi')) || []; } catch (e) { zapisi = []; }
-const zShrani = () => { try { localStorage.setItem('zapisi', JSON.stringify(zapisi)); } catch (e) {} };
 Object.entries(MENIJI).forEach(([g, [ime]]) => { $('zPod').add(new Option(ime, g)); });
 VRSTE_DELA.forEach(v => $('zVrs').add(new Option(v)));
 $('zDat').value = isoDanes();
 $('fPod').add(new Option('Vsa področja', ''));
 Object.entries(MENIJI).forEach(([g, [ime]]) => $('fPod').add(new Option(ime, g)));
 /* vsi zapisi: lastni in škropljenja iz škropilnega svetovalca */
-const vsiZapisi = () => [...zapisi.map((z, i) => ({ ...z, i })),
-  ...dnevnik.map(z => ({ d: z.d, p: 'vin', v: 'Škropljenje', o: `${BOLEZNI[z.b]}: ${z.n} (${z.faza})`, k: '', e: '', s: '' }))].sort((a, b) => b.d.localeCompare(a.d));
+const vsiZapisi = () => zapisi.map((z, i) => ({ ...z, i })).sort((a, b) => b.d.localeCompare(a.d));
 const zDatum = d => d.split('-').reverse().join('. ');
 const zSt = x => x === '' || x === undefined ? '' : st(+x);
 function filtrirani() {
@@ -2622,6 +2723,7 @@ function filtrirani() {
   return vsiZapisi().filter(z => (!l || z.d.startsWith(l)) && (!p || z.p === p));
 }
 function prikaziZapise() {
+  $('zRoki').innerHTML = rokiHtml(roki(), true) || '<p class="namig">Ni rokov. Ko pri bolezni pritisnete »Zabeleži«, se tu pokažeta naslednje škropljenje in konec karence.</p>';
   const leta = [...new Set(vsiZapisi().map(z => z.d.slice(0, 4)))].sort().reverse(), izb = $('fLeto').value || String(new Date().getFullYear());
   $('fLeto').innerHTML = '<option value="">Vsa leta</option>' + [...new Set([String(new Date().getFullYear()), ...leta])].sort().reverse().map(l => `<option${l === izb ? ' selected' : ''}>${l}</option>`).join('');
   const z = filtrirani();
@@ -2636,7 +2738,7 @@ function prikaziZapise() {
   const pridelek = {};
   z.filter(x => x.v === 'Pobiranje in pridelek' && x.k).forEach(x => { const k = `${MENIJI[x.p]?.[0] || ''}|${x.e}`; pridelek[k] = (pridelek[k] || 0) + +x.k; });
   const sredstva = {};
-  z.filter(x => x.v === 'Škropljenje').forEach(x => { const n = x.o.split(': ')[1]?.split(' (')[0] || x.o; sredstva[n] = (sredstva[n] || 0) + 1; });
+  z.filter(x => x.v === 'Škropljenje').forEach(x => { const n = x.n || x.o; sredstva[n] = (sredstva[n] || 0) + 1; });
   const pas = (ime, n, vse, b) => `<div class="pas"><span>${ime}</span><i style="width:${Math.max(4, n / vse * 100)}%; ${b ? `--b:${b}` : ''}"></i><b>${n}</b></div>`;
   $('zStat').innerHTML = !z.length ? '<p class="namig">Statistika se pokaže, ko imate zapise.</p>' : `
     <div class="izid" style="margin-top:0"><dl><dt>Zapisov</dt><dd>${z.length}</dd><dt>Stroški</dt><dd>${st(Math.round(str * 100) / 100)} €</dd>
@@ -2655,7 +2757,10 @@ $('zDodaj').onclick = () => {
 };
 $('zSeznam').addEventListener('click', e => {
   const b = e.target.closest('[data-zi]');
-  if (b && confirm('Odstranim ta zapis?')) { zapisi.splice(+b.dataset.zi, 1); zShrani(); prikaziZapise(); }
+  if (!b || !confirm('Odstranim ta zapis?')) return;
+  const [z] = zapisi.splice(+b.dataset.zi, 1);
+  if (z.kol) { delete kol.kljukice[z.kol]; kolShrani(); }   // zapis iz koledarja: odstrani tudi kljukico
+  zShrani(); osvezi();
 });
 ['fLeto', 'fPod'].forEach(id => $(id).addEventListener('change', prikaziZapise));
 $('zTisk').onclick = () => {
@@ -2839,6 +2944,8 @@ async function prikaziVreme() {
     [...opoz.values()].map(([n, o, t]) => `<p class="vreme-opoz"><strong>${n}</strong> (${dan(t)}): ${o}</p>`).join('');
 }
 uporabiPisavo(); uporabiJezik();
+$('bolDatum').value = $('bolDatum').max = isoDanes();
+prikaziZdaj(); prikaziProgram(); nastaviVodo(); izracun(); prikaziVinBol();   // Zdaj izbere fazo po datumu
 
 const oznaka = () => location.hash.slice(1) || 'domov';
 onhashchange = () => zavihek(oznaka());
