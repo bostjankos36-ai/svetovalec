@@ -853,10 +853,10 @@
     <select id="rezVrsta" aria-label="Sadna vrsta"></select>
     <div class="slike" style="margin-top:1rem">
       <figure class="slika"><div id="rezSlika"></div>
-        <figcaption>1. Pred rezjo: <span style="color:#b3261e">rdeče odrežemo</span>, <span style="color:#5e7f2e">zeleno ostane</span></figcaption>
+        <figcaption>1. Pred rezjo: <span style="color:#b3261e">rdeče odrežemo</span>, <span style="color:#5e7f2e">zeleno ostane</span>, <span style="color:#5e7f2e">črtkano oblika krošnje z listjem</span></figcaption>
       </figure>
       <figure class="slika po"><div id="rezSlikaPo"></div>
-        <figcaption>2. Po rezi: idealno obrezano</figcaption>
+        <figcaption>2. Po rezi: idealno obrezano, z okvirnimi merami</figcaption>
       </figure>
     </div>
     <div class="izid karta" id="rezOpis"></div>
@@ -1808,6 +1808,56 @@ const SKICE = {
     crta('M148 212 q-50 -4 -90 6', RZ.rez, 2.5) + `<ellipse class="rez" cx="50" cy="212" rx="12" ry="7" fill="${RZ.ost}"/>` + zarez(120, 210) +
     napis(160, 120, 'stari listi in vreže', RZ.rez) + napis(160, 136, 'srčika ne poškodujemo', RZ.ost)
 };
+/* kotirne črte v skici »po rezi«: ['v', x, y1, y2, ključ] navpična, ['h', x1, x2, y, ključ] vodoravna */
+const DIM = {
+  vreteno: [['v', 22, 228, 40, 'visina'], ['v', 46, 228, 175, 'deblo']],
+  piramida: [['v', 22, 228, 30, 'visina'], ['v', 46, 228, 170, 'deblo'], ['v', 292, 170, 115, 'etaza']],
+  kotlasta: [['v', 22, 228, 50, 'visina'], ['v', 46, 228, 150, 'deblo']],
+  oreh: [['v', 22, 228, 36, 'visina'], ['v', 46, 228, 160, 'deblo']],
+  grm: [['v', 22, 228, 75, 'visina']],
+  malina: [['v', 22, 228, 58, 'visina'], ['v', 46, 228, 80, 'zica']],
+  kivi: [['v', 22, 228, 72, 'zica'], ['h', 44, 108, 165, 'razmik']],
+  jagoda: []
+};
+const MERA_IME = { visina: 'Višina', deblo: 'Deblo do prvih vej', etaza: 'Razmik med etažami', zica: 'Višina žice', razmik: 'Razmik rodnih poganjkov' };
+function kote(skica, mere) {
+  const b = '#1d6a7a', k = (x, y, h) => h ? `M${x} ${y - 4}v8` : `M${x - 4} ${y}h8`;
+  return DIM[skica].filter(d => mere[d[4]]).map(([t, a, c, d, kl]) => {
+    const v = t === 'v', pot = v ? `M${a} ${c}V${d}${k(a, c, 0)}${k(a, d, 0)}` : `M${a} ${d}H${c}${k(a, d, 1)}${k(c, d, 1)}`;
+    const x = v ? a - 4 : (a + c) / 2, y = v ? (c + d) / 2 : d - 6;
+    return `<g class="mera"><path d="${pot}" stroke="${b}" stroke-width="1.5" fill="none"/><text x="${x}" y="${y}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${b}" paint-order="stroke" stroke="#fff" stroke-width="4"${v ? ` transform="rotate(-90 ${x} ${y})"` : ''}>${mere[kl]}</text></g>`;
+  }).join('');
+}
+/* oblika krošnje oziroma zelene mase (črtkano), za vsako skico */
+const KROSNJA = {
+  vreteno: 'M160 22C182 60 232 125 272 182Q160 198 48 182C88 125 138 60 160 22Z',
+  piramida: 'M160 16C215 44 264 80 256 124C232 152 190 162 160 170C130 162 88 152 64 124C56 80 105 44 160 16Z',
+  kotlasta: 'M46 34C56 110 120 154 160 158C200 154 264 110 274 34C240 50 200 72 160 74C120 72 80 50 46 34Z',
+  oreh: 'M160 18C252 12 304 60 292 122C282 166 210 174 160 170C110 174 38 166 28 122C16 60 68 12 160 18Z',
+  grm: 'M160 222C120 200 38 150 38 100C38 58 110 48 160 50C210 48 282 58 282 100C282 150 200 200 160 222Z',
+  malina: 'M52 226V60Q52 42 70 42H272Q290 42 290 60V226',
+  kivi: 'M18 60Q160 48 302 60V144Q160 158 18 144Z',
+  jagoda: 'M96 200C92 136 228 136 224 200'
+};
+const krosnja = sk => `<path d="${KROSNJA[sk]}" stroke="#5e7f2e" stroke-width="2" stroke-dasharray="7 5" fill="#5e7f2e" fill-opacity=".07"/>`;
+/* okvirne mere po vrstah: ključi iz MERA_IME in dodatno besedilo */
+const SAD_MERE = {
+  Jablana: { deblo: '60–80 cm', visina: '2,5–3 m', dod: 'Razmik med vejami na vodilnem poganjku 20–30 cm. Spodnje veje do 1 m, proti vrhu krajše.' },
+  Hruška: { deblo: '60–80 cm', visina: '3–3,5 m', dod: 'Razmik med vejami 20–30 cm.' },
+  Češnja: { deblo: '80–100 cm', visina: '3,5–4 m', etaza: '60–80 cm', dod: 'V etaži 3–4 ogrodne veje.' },
+  Sliva: { deblo: '60–80 cm', visina: '3–4 m', etaza: '50–70 cm' },
+  Marelica: { deblo: '60–80 cm', visina: '3–3,5 m', dod: '3–4 ogrodne veje pod kotom okoli 45°.' },
+  Breskev: { deblo: '50–70 cm', visina: '2,5–3 m', dod: '3–4 ogrodne veje pod kotom okoli 45°. Rodni poganjki po rezi okoli 30–50 cm.' },
+  Kaki: { deblo: '60–80 cm', visina: '3–4 m', etaza: '50–70 cm' },
+  Oreh: { deblo: '1,8–2 m', visina: '10 m in več', dod: 'Visoko deblo omogoča hojo in košnjo pod krošnjo.' },
+  Ribez: { visina: '1–1,5 m', dod: '8–12 poganjkov. Stare odrežite tik ob tleh, brez štrclja.' },
+  Kosmulja: { visina: '1–1,2 m', dod: '8–10 poganjkov, sredina odprta.' },
+  'Ameriška borovnica': { visina: '1,5–2 m', dod: '6–10 poganjkov različne starosti.' },
+  Malina: { visina: '1,5–1,8 m', zica: '1,2–1,5 m', dod: '8–10 poganjkov na meter vrste, razmik okoli 10 cm.' },
+  Robida: { visina: '2–3 m', zica: '1,5–1,8 m', dod: 'Stranske poganjke skrajšajte na 2–3 brste (okoli 10–15 cm).' },
+  Kivi: { zica: '1,8–2 m', razmik: '20–30 cm', dod: 'Rodni poganjki po rezi 8–12 brstov (okoli 40–60 cm). Ročici do 2–3 m na vsako stran.' },
+  Jagoda: { dod: 'Liste po obiranju porežite okoli 5–8 cm nad tlemi, nad srčikom. Razdalja med rastlinami okoli 30 cm.' }
+};
 /* [ime, skupina, skica, kdaj, oblika, koraki, pazite] — okvirno */
 const SAD_REZ = [
   ['Jablana', 'Drevesa', 'vreteno', 'Zimska rez februar–marec (pri mladih drevesih ob brstenju). Poleti julij–avgust odstranite vodne poganjke.', 'Vretenast grm: en vodilni poganjek, kratke vodoravne veje, spodaj daljše.',
@@ -1863,10 +1913,12 @@ const SAD_REZ = [
 });
 function prikaziRezSad() {
   const [ime, , skica, kdaj, oblika, koraki, pazite] = SAD_REZ[$('rezVrsta').value];
-  $('rezSlika').innerHTML = `<svg viewBox="0 0 320 240" role="img" aria-label="${ime} pred rezjo">${SKICE[skica]()}</svg>`;
-  $('rezSlikaPo').innerHTML = `<svg viewBox="0 0 320 240" role="img" aria-label="${ime} po rezi, idealna oblika">${SKICE[skica]()}</svg>`;   // ista skica, brez delov za rez
+  $('rezSlika').innerHTML = `<svg viewBox="0 0 320 240" role="img" aria-label="${ime} pred rezjo">${krosnja(skica)}${SKICE[skica]()}</svg>`;
+  const mere = SAD_MERE[ime] || {};
+  $('rezSlikaPo').innerHTML = `<svg viewBox="0 0 320 240" role="img" aria-label="${ime} po rezi, idealna oblika z okvirnimi merami">${krosnja(skica)}${SKICE[skica]()}${kote(skica, mere)}</svg>`;   // ista skica brez delov za rez, s kotami
   $('rezOpis').innerHTML = `<h3 style="margin-top:0">${ime}</h3><dl><dt>Kdaj</dt><dd>${kdaj}</dd><dt>Oblika</dt><dd>${oblika}</dd>
-    <dt>Kako</dt><dd><ol style="margin:.2rem 0 0; padding-left:1.1rem">${koraki.map(k => `<li>${k}</li>`).join('')}</ol></dd><dt>Pazite</dt><dd>${pazite}</dd></dl>`;
+    <dt>Kako</dt><dd><ol style="margin:.2rem 0 0; padding-left:1.1rem">${koraki.map(k => `<li>${k}</li>`).join('')}</ol></dd><dt>Okvirne mere</dt><dd><ul style="margin:.2rem 0 0; padding-left:1.1rem">${Object.keys(MERA_IME).filter(k => mere[k]).map(k => `<li>${MERA_IME[k]}: ${mere[k]}</li>`).join('')}${mere.dod ? `<li>${mere.dod}</li>` : ''}</ul></dd>
+    <dt>Pazite</dt><dd>${pazite}</dd></dl>`;
 }
 $('rezVrsta').addEventListener('change', prikaziRezSad);
 prikaziRezSad();
