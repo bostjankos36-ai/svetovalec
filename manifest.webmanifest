@@ -1,0 +1,14 @@
+{
+  "name": "Svetovalec za vinograd, sadovnjak, vrt in njivo",
+  "short_name": "Svetovalec",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef3f1",
+  "theme_color": "#1b7a8c",
+  "lang": "sl",
+  "icons": [
+    { "src": "ikona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

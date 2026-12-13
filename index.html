@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikona-192.png" type="image/png">
+<link rel="apple-touch-icon" href="ikona-180.png">
+<meta name="theme-color" content="#1b7a8c">
 <title>Svetovalec za vinograd, sadovnjak, vrt, njivo in živino</title>
 <style>
   :root {
@@ -1064,6 +1068,12 @@
     <h2 data-sl="Skrij menije in strani">Skrij menije in strani</h2>
     <p class="namig" style="margin:0 0 .8rem" data-sl="Označite, česa ne želite videti. Skrito lahko kadar koli znova prikažete tukaj."></p>
     <div id="nSkrij"></div>
+  </section>
+  <section>
+    <h2 data-sl="Ikona na telefonu in računalniku">Ikona na telefonu in računalniku</h2>
+    <p style="margin-top:0" data-sl="Dodajte svetovalca na začetni zaslon telefona ali med programe na računalniku (Windows, Mac) in ga odprite z enim dotikom.">Dodajte svetovalca na začetni zaslon telefona ali med programe na računalniku (Windows, Mac) in ga odprite z enim dotikom.</p>
+    <div class="gumbi"><button id="nIkona" type="button" data-sl="Dodaj ikono">Dodaj ikono</button></div>
+    <p class="namig" id="nIkonaOpis"></p>
   </section>
   <section>
     <h2 data-sl="Podatki">Podatki</h2>
@@ -2484,6 +2494,17 @@ const PREVOD = {
   "Večja": ["Larger", "Größer", "Veća", "Più grande", "Nagyobb"],
   "Največja": ["Largest", "Am größten", "Najveća", "Massima", "Legnagyobb"],
   "Prikaži vreme in opozorila na domači strani": ["Show weather and warnings on the home page", "Wetter und Warnungen auf der Startseite anzeigen", "Prikaži vrijeme i upozorenja na početnoj stranici", "Mostra meteo e avvisi nella pagina iniziale", "Időjárás és figyelmeztetések a kezdőlapon"],
+  "Ikona na telefonu in računalniku": ["Icon on phone and computer", "Symbol auf Handy und Computer", "Ikona na mobitelu i računalu", "Icona su telefono e computer", "Ikon a telefonon és a számítógépen"],
+  "Dodajte svetovalca na začetni zaslon telefona ali med programe na računalniku (Windows, Mac) in ga odprite z enim dotikom.": ["Add the advisor to your phone's home screen or to your computer's apps (Windows, Mac) and open it with one tap.", "Fügen Sie den Berater zum Startbildschirm oder zu den Programmen am Computer (Windows, Mac) hinzu und öffnen Sie ihn mit einem Tippen.", "Dodajte savjetnika na početni zaslon mobitela ili među programe na računalu (Windows, Mac) i otvorite ga jednim dodirom.", "Aggiungete il consulente alla schermata iniziale o tra i programmi del computer (Windows, Mac) e apritelo con un tocco.", "Adja hozzá a tanácsadót a telefon kezdőképernyőjéhez vagy a számítógép programjaihoz (Windows, Mac), és nyissa meg egy érintéssel."],
+  "Dodaj ikono": ["Add icon", "Symbol hinzufügen", "Dodaj ikonu", "Aggiungi icona", "Ikon hozzáadása"],
+  "Ikona je dodana.": ["The icon has been added.", "Das Symbol wurde hinzugefügt.", "Ikona je dodana.", "L'icona è stata aggiunta.", "Az ikon hozzá lett adva."],
+  "Svetovalec je že odprt z ikone.": ["The advisor is already open from its icon.", "Der Berater ist bereits über das Symbol geöffnet.", "Savjetnik je već otvoren s ikone.", "Il consulente è già aperto dall'icona.", "A tanácsadó már az ikonról van megnyitva."],
+  "V Chromu tapnite ⋮ zgoraj desno in nato »Dodaj na začetni zaslon« ali »Namesti aplikacijo«.": ["In Chrome tap ⋮ at the top right, then “Add to home screen” or “Install app”.", "Tippen Sie in Chrome oben rechts auf ⋮ und dann auf „Zum Startbildschirm hinzufügen“ oder „App installieren“.", "U Chromeu dodirnite ⋮ gore desno, zatim „Dodaj na početni zaslon” ili „Instaliraj aplikaciju”.", "In Chrome toccate ⋮ in alto a destra, poi «Aggiungi a schermata Home» o «Installa app».", "Chrome-ban koppintson a jobb felső ⋮ ikonra, majd a „Hozzáadás a kezdőképernyőhöz” vagy „Alkalmazás telepítése” lehetőségre."],
+  "V Safariju tapnite Deli (kvadrat s puščico) in nato »Dodaj na začetni zaslon«.": ["In Safari tap Share (square with arrow), then “Add to Home Screen”.", "Tippen Sie in Safari auf Teilen (Quadrat mit Pfeil) und dann auf „Zum Home-Bildschirm“.", "U Safariju dodirnite Dijeli (kvadrat sa strelicom), zatim „Dodaj na početni zaslon”.", "In Safari toccate Condividi (quadrato con freccia), poi «Aggiungi alla schermata Home».", "A Safariban koppintson a Megosztás gombra (négyzet nyíllal), majd a „Főképernyőhöz adás” lehetőségre."],
+  "V Safariju na Macu izberite meni Datoteka → »Dodaj v Dock«. Svetovalec se pojavi v Docku in med programi.": ["In Safari on Mac choose File → “Add to Dock”. The advisor appears in the Dock and among your apps.", "Wählen Sie in Safari auf dem Mac Ablage → „Zum Dock hinzufügen“. Der Berater erscheint im Dock und bei den Programmen.", "U Safariju na Macu odaberite Datoteka → „Dodaj u Dock”. Savjetnik se pojavi u Docku i među programima.", "In Safari su Mac scegliete File → «Aggiungi al Dock». Il consulente appare nel Dock e tra le app.", "Mac Safariban válassza a Fájl → „Hozzáadás a Dockhoz” menüt. A tanácsadó megjelenik a Dockban és a programok között."],
+  "V Edgu kliknite ··· zgoraj desno → Aplikacije → »Namesti to spletno mesto kot aplikacijo«. Ikona se pojavi v meniju Start, lahko jo pripnete v opravilno vrstico.": ["In Edge click ··· at the top right → Apps → “Install this site as an app”. The icon appears in the Start menu; you can pin it to the taskbar.", "Klicken Sie in Edge oben rechts auf ··· → Apps → „Diese Website als App installieren“. Das Symbol erscheint im Startmenü und kann an die Taskleiste angeheftet werden.", "U Edgeu kliknite ··· gore desno → Aplikacije → „Instaliraj ovo web-mjesto kao aplikaciju”. Ikona se pojavi u izborniku Start, možete je prikvačiti na programsku traku.", "In Edge fate clic su ··· in alto a destra → App → «Installa questo sito come app». L'icona appare nel menu Start e si può aggiungere alla barra delle applicazioni.", "Edge-ben kattintson a jobb felső ··· gombra → Alkalmazások → „A webhely telepítése alkalmazásként”. Az ikon megjelenik a Start menüben, és a tálcára rögzíthető."],
+  "V Chromu kliknite ikono za namestitev (zaslon s puščico) na desni strani naslovne vrstice ali ⋮ zgoraj desno → »Shrani in deli« → »Namesti stran kot aplikacijo«. Ikona se pojavi med programi (Windows: meni Start, Mac: mapa Aplikacije).": ["In Chrome click the install icon (screen with arrow) at the right of the address bar, or ⋮ at the top right → “Cast, save and share” → “Install page as app”. The icon appears among your apps (Windows: Start menu, Mac: Applications).", "Klicken Sie in Chrome rechts in der Adressleiste auf das Installationssymbol (Bildschirm mit Pfeil) oder oben rechts auf ⋮ → „Streamen, speichern und teilen“ → „Seite als App installieren“. Das Symbol erscheint bei den Programmen (Windows: Startmenü, Mac: Programme).", "U Chromeu kliknite ikonu za instalaciju (zaslon sa strelicom) desno u adresnoj traci ili ⋮ gore desno → „Emitiraj, spremi i dijeli” → „Instaliraj stranicu kao aplikaciju”. Ikona se pojavi među programima (Windows: izbornik Start, Mac: Aplikacije).", "In Chrome fate clic sull'icona di installazione (schermo con freccia) a destra della barra degli indirizzi, oppure ⋮ in alto a destra → «Trasmetti, salva e condividi» → «Installa pagina come app». L'icona appare tra le app (Windows: menu Start, Mac: Applicazioni).", "Chrome-ban kattintson a címsor jobb oldalán a telepítés ikonra (képernyő nyíllal), vagy a jobb felső ⋮ → „Átküldés, mentés és megosztás” → „Oldal telepítése alkalmazásként”. Az ikon megjelenik a programok között (Windows: Start menü, Mac: Alkalmazások)."],
+  "Firefox ikone ne podpira. Odprite stran v Chromu ali Edgu (Windows) oziroma v Safariju ali Chromu (Mac).": ["Firefox does not support this. Open the page in Chrome or Edge (Windows) or in Safari or Chrome (Mac).", "Firefox unterstützt das nicht. Öffnen Sie die Seite in Chrome oder Edge (Windows) bzw. Safari oder Chrome (Mac).", "Firefox to ne podržava. Otvorite stranicu u Chromeu ili Edgeu (Windows) odnosno u Safariju ili Chromeu (Mac).", "Firefox non lo supporta. Aprite la pagina in Chrome o Edge (Windows) oppure in Safari o Chrome (Mac).", "A Firefox ezt nem támogatja. Nyissa meg az oldalt Chrome-ban vagy Edge-ben (Windows), illetve Safariban vagy Chrome-ban (Mac)."],
   "Podatki": ["Data", "Daten", "Podaci", "Dati", "Adatok"],
   "Varnostna kopija v Dnevniku": ["Backup in the Diary", "Sicherung im Tagebuch", "Sigurnosna kopija u Dnevniku", "Backup nel Diario", "Biztonsági mentés a Naplóban"],
   "Izbriši vse podatke": ["Delete all data", "Alle Daten löschen", "Izbriši sve podatke", "Elimina tutti i dati", "Minden adat törlése"],
@@ -2759,6 +2780,26 @@ $('nGps').onclick = () => {
     Object.assign(NAST, { kraj: 'GPS', lat: la, lon: lo, regija: najblizji(la, lo)[3] });
     nastShrani(); prikaziNastavitve();
   }, napaka, { timeout: 15000, maximumAge: 36e5 });
+};
+/* ikona na telefonu in računalniku: okno brskalnika za namestitev (Chrome, Edge), sicer navodila za sistem in brskalnik */
+let namestitev = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); namestitev = e; });
+addEventListener('appinstalled', () => { namestitev = null; $('nIkonaOpis').textContent = T('Ikona je dodana.'); });
+const navodilaIkona = (u = navigator.userAgent) =>
+  /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'V Safariju tapnite Deli (kvadrat s puščico) in nato »Dodaj na začetni zaslon«.'
+  : /Android/.test(u) ? 'V Chromu tapnite ⋮ zgoraj desno in nato »Dodaj na začetni zaslon« ali »Namesti aplikacijo«.'
+  : /Firefox\//.test(u) ? 'Firefox ikone ne podpira. Odprite stran v Chromu ali Edgu (Windows) oziroma v Safariju ali Chromu (Mac).'
+  : /Edg\//.test(u) ? 'V Edgu kliknite ··· zgoraj desno → Aplikacije → »Namesti to spletno mesto kot aplikacijo«. Ikona se pojavi v meniju Start, lahko jo pripnete v opravilno vrstico.'
+  : /Macintosh/.test(u) && !/Chrome\//.test(u) ? 'V Safariju na Macu izberite meni Datoteka → »Dodaj v Dock«. Svetovalec se pojavi v Docku in med programi.'
+  : 'V Chromu kliknite ikono za namestitev (zaslon s puščico) na desni strani naslovne vrstice ali ⋮ zgoraj desno → »Shrani in deli« → »Namesti stran kot aplikacijo«. Ikona se pojavi med programi (Windows: meni Start, Mac: mapa Aplikacije).';
+$('nIkona').onclick = async () => {
+  const opis = t => $('nIkonaOpis').textContent = T(t);
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return opis('Svetovalec je že odprt z ikone.');
+  if (!namestitev) return opis(navodilaIkona());
+  namestitev.prompt();
+  const { outcome } = await namestitev.userChoice;
+  namestitev = null;
+  if (outcome === 'accepted') opis('Ikona je dodana.');
 };
 $('nBrisi').onclick = () => {
   if (!confirm(T('Izbrišem vse podatke na tem telefonu? Tega ni mogoče razveljaviti.'))) return;
