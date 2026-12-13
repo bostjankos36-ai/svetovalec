@@ -119,9 +119,10 @@
   .slika svg { width: 100%; height: auto; display: block; font-family: inherit; }
   .slika figcaption { font-size: .9rem; font-weight: 700; margin-top: .3rem; }
   /* meni: ikone, klik na glavni meni odpre podmeni */
-  header { position: sticky; top: 0; z-index: 20; transition: padding .2s; }
-  header h1 { padding-right: 6rem; transition: font-size .2s; }
-  header.mala { padding-top: .5rem; padding-bottom: .5rem; }
+  header { position: relative; z-index: 20; }
+  header h1 { padding-right: 6rem; }
+  /* ozka glava: pritrjena na vrh, ko velika glava odide z zaslona; prostor zanjo drži odmik telesa, zato se vsebina ne premakne */
+  header.mala { position: fixed; top: 0; left: 0; right: 0; padding-top: .5rem; padding-bottom: .5rem; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
   header.mala h1 { font-size: 1.05rem; margin: 0; padding-right: 5.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   header.mala #podnaslov { display: none; }
   header.mala .glavni { margin-top: .4rem; }
@@ -2517,11 +2518,14 @@ function zavihek(t) {
   document.title = NASLOVI[t][0];
   history.replaceState(null, '', t === 'domov' ? location.pathname + location.search : '#' + t);
 }
-/* glava se ob pomikanju skrči (s histerezo, da ne utripa) */
+/* ko velika glava odide z zaslona, se na vrhu pokaže ozka glava. Odmik telesa je enak višini velike glave,
+   zato se postavitev strani ne spremeni in glava ne utripa. */
+let visinaGlave = 0;
 addEventListener('scroll', () => {
-  const h = document.querySelector('header'), y = scrollY;
-  if (y > 140 && !h.classList.contains('mala')) h.classList.add('mala');
-  else if (y < 30 && h.classList.contains('mala')) h.classList.remove('mala');
+  const h = document.querySelector('header'), mala = h.classList.contains('mala');
+  if (!mala) visinaGlave = h.offsetHeight;
+  if (!mala && scrollY > visinaGlave) { document.body.style.paddingTop = visinaGlave + 'px'; h.classList.add('mala'); }
+  else if (mala && scrollY < visinaGlave - 40) { h.classList.remove('mala'); document.body.style.paddingTop = ''; }
 }, { passive: true });
 const oznaka = () => location.hash.slice(1) || 'domov';
 onhashchange = () => zavihek(oznaka());
