@@ -187,6 +187,27 @@
   #rastGraf g.izbrana rect:first-child { fill: var(--galica-t); fill-opacity: 1; }
   .opozorilo { background: #fbe9e4; border-left: 5px solid #b5452b; padding: .8rem 1rem; border-radius: 4px; }
   .po .rez { display: none; }
+  /* etikete za vino */
+  .etikete { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1rem; }
+  .et { width: 70mm; height: 95mm; box-sizing: border-box; background: #fff; border: 1px solid #c9c2b4; padding: 5mm; color: #2b2a26; font-size: 8pt; line-height: 1.3; overflow: hidden; }
+  .et-spr { display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; border: 2px solid #5a2444; outline: 1px solid #5a2444; outline-offset: -4mm; }
+  .et-spr .ik { width: 14mm; height: 14mm; color: #5a2444; margin-top: 4mm; }
+  .et-spr h4 { font-family: Georgia, serif; font-size: 18pt; margin: 0; color: #5a2444; line-height: 1.1; }
+  .et-spr .let { font-family: Georgia, serif; font-size: 14pt; }
+  .et-spr small { font-size: 7.5pt; margin-bottom: 3mm; letter-spacing: .05em; text-transform: uppercase; }
+  .et-zad p { margin: 0 0 1.4mm; }
+  .et-zad table { width: 100%; border-collapse: collapse; font-size: 7pt; margin: 1mm 0; }
+  .et-zad td { border-top: 1px solid #999; padding: .4mm 0; }
+  .et-zad td:last-child { text-align: right; }
+  .et-zad .vel { font-weight: 700; font-size: 9pt; }
+  #tisk { display: none; }
+  @media print {
+    @page { size: A4; margin: 10mm; }
+    body { background: #fff !important; }
+    body > *:not(#tisk) { display: none !important; }
+    #tisk { display: flex !important; flex-wrap: wrap; gap: 4mm; }
+    #tisk .et { break-inside: avoid; }
+  }
   .gnoj-m { padding: .7rem 0; border-top: 1px solid var(--crta); }
   .gnoj-m:first-child { border-top: 0; }
   /* koraki škropilnega svetovalca: razširi in skrči */
@@ -825,6 +846,32 @@
   </section>
 
   <section>
+    <h2>Etikete za steklenice</h2>
+    <div class="mreza">
+      <div><label for="etIme">Ime vina ali sorta</label><input id="etIme" value="Laški rizling"></div>
+      <div><label for="etLetnik">Letnik</label><input id="etLetnik" type="number" value="2025"></div>
+      <div><label for="etKat">Kategorija</label><select id="etKat">
+        <option>Vino</option><option>Deželno vino PGO</option><option selected>Kakovostno vino ZGP</option><option>Vrhunsko vino ZGP</option></select></div>
+      <div><label for="etObm">Zaščitena označba (vinorodni okoliš)</label><input id="etObm" value="Štajerska Slovenija"></div>
+      <div><label for="etAlk">Alkohol (vol. %)</label><input id="etAlk" type="number" step="0.5" value="12"></div>
+      <div><label for="etVol">Prostornina</label><select id="etVol"><option>0,75 l</option><option>1 l</option><option>0,5 l</option><option>0,375 l</option><option>2 l</option></select></div>
+      <div><label for="etSl">Sladkor (g/l)</label><input id="etSl" type="number" step="0.1" value="4"></div>
+      <div><label for="etKis">Skupne kisline (g/l)</label><input id="etKis" type="number" step="0.1" value="6"></div>
+      <div><label for="etGli">Glicerol (g/l)</label><input id="etGli" type="number" step="0.5" value="6"></div>
+      <div><label for="etLot">Serija (lot)</label><input id="etLot" value="L 1/2025"></div>
+      <div><label for="etOdl">Številka odločbe o oceni</label><input id="etOdl" placeholder="če jo imate"></div>
+      <div><label for="etSest">Sestavine</label><input id="etSest" value="grozdje, konzervans: sulfiti"></div>
+    </div>
+    <label for="etPoln">Polnilec (ime in naslov)</label><input id="etPoln" placeholder="Ime Priimek, naslov, kraj">
+    <div class="etikete" id="etPredogled"></div>
+    <div class="mreza" style="margin-top:.8rem">
+      <div><label for="etKos">Število kompletov (2 kompleta na list A4)</label><select id="etKos"><option>1</option><option selected>2</option><option>4</option><option>6</option><option>10</option></select></div>
+      <div style="align-self:end"><button id="etTiskaj" type="button" style="background:var(--galica); color:#fff; width:100%">Natisni etikete</button></div>
+    </div>
+    <p class="namig">Zadnja etiketa vsebuje obvezne podatke za vino v prometu: kategorijo, zaščiteno označbo, alkohol, izvor, polnilca, prostornino, serijo, alergene, hranilno vrednost in sestavine. Energijska vrednost je izračunana po navodilih MKGP (alkohol, sladkorji, glicerol in kisline). Za vino ZGP ali PGO potrebujete odločbo o oceni. Pred tiskom podatke preverite z analizo vina. Etikete natisnite na samolepilni papir A4 in izrežite.</p>
+  </section>
+
+  <section>
     <h2>Obveznosti vinarja</h2>
     <ul style="margin:0; padding-left:1.1rem">
       <li>Vpis v <b>register pridelovalcev grozdja in vina</b> je obvezen pri 0,05 ha vinograda ali več (ali manj, če grozdje ali vino prodajate).</li>
@@ -914,6 +961,7 @@
   <p>Zadnja posodobitev strani: december 2026.</p>
 </footer>
 
+<div id="tisk" aria-hidden="true"></div>
 <script>
 const FAZE = [
   { id: 1, kratko: 'Brstenje',    ime: 'Brstenje do 3 listov (BBCH 07–13)',        voda: [200, 300],  v: 12 },
@@ -1931,6 +1979,37 @@ function prikaziRezSad() {
 $('rezVrsta').addEventListener('change', prikaziRezSad);
 prikaziRezSad();
 
+/* ===== ETIKETE ZA VINO =====
+   energijska vrednost na 100 ml po navodilih MKGP: 29 × 0,787 × vol. % + 17 × sladkor/10 + 10 × glicerol/10 + 13 × kisline/10 (kJ); kcal s faktorji 7, 4, 2,4, 3 */
+const ET = ['etIme', 'etLetnik', 'etKat', 'etObm', 'etAlk', 'etVol', 'etSl', 'etKis', 'etGli', 'etLot', 'etOdl', 'etSest', 'etPoln'];
+try { const sh = JSON.parse(localStorage.getItem('etiketa')) || {}; ET.forEach(id => { if (sh[id] !== undefined) $(id).value = sh[id]; }); } catch (e) {}
+const ets = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+function etikete() {
+  const v = Object.fromEntries(ET.map(id => [id, $(id).value.trim()]));
+  try { localStorage.setItem('etiketa', JSON.stringify(v)); } catch (e) {}
+  const alk = +v.etAlk.replace(',', '.') || 0, sl = +v.etSl.replace(',', '.') || 0, ki = +v.etKis.replace(',', '.') || 0, gl = +v.etGli.replace(',', '.') || 0;
+  const kj = Math.round(29 * .787 * alk + 17 * sl / 10 + 10 * gl / 10 + 13 * ki / 10), kcal = Math.round(7 * .787 * alk + 4 * sl / 10 + 2.4 * gl / 10 + 3 * ki / 10);
+  const g = x => st(Math.round(x * 10) / 10);
+  const spr = `<div class="et et-spr">${ikona('vin')}<div><h4>${ets(v.etIme)}</h4><div class="let">${ets(v.etLetnik)}</div></div><small>${ets(v.etKat)}<br>${ets(v.etObm)}</small></div>`;
+  const zad = `<div class="et et-zad"><p class="vel">${ets(v.etIme)} ${ets(v.etLetnik)}</p>
+    <p><b>${ets(v.etKat)}</b>${v.etObm ? ' – ' + ets(v.etObm) : ''}</p>
+    <p class="vel">${g(alk)} % vol &nbsp; ${ets(v.etVol)}</p>
+    <p>Izvor: Slovenija</p>
+    <p>Polnilec: ${ets(v.etPoln) || '…'}</p>
+    <p>Serija: ${ets(v.etLot)}${v.etOdl ? ` &nbsp; Odločba št.: ${ets(v.etOdl)}` : ''}</p>
+    <p><b>Vsebuje sulfite.</b></p>
+    <p>Sestavine: ${ets(v.etSest)}.</p>
+    <table><tr><td><b>Hranilna vrednost na 100 ml</b></td><td></td></tr>
+      <tr><td>Energijska vrednost</td><td>${kj} kJ / ${kcal} kcal</td></tr>
+      <tr><td>Ogljikovi hidrati</td><td>${g(sl / 10)} g</td></tr><tr><td>– od tega sladkorji</td><td>${g(sl / 10)} g</td></tr></table>
+    <p style="font-size:6.5pt">Vsebuje zanemarljive količine maščob, nasičenih maščob, beljakovin in soli.</p></div>`;
+  $('etPredogled').innerHTML = spr + zad;
+  $('tisk').innerHTML = (spr + zad).repeat(+$('etKos').value);
+}
+[...ET, 'etKos'].forEach(id => $(id).addEventListener('input', etikete));
+$('etTiskaj').onclick = () => { etikete(); print(); };
+setTimeout(etikete);   // po koncu skripte, ko so ikone že definirane
+
 /* ===== GNOJENJE ===== */
 const GNOJ = {
   sad: { kdaj: [
@@ -2021,7 +2100,7 @@ const STRANI = [
   ['vin-gnoj', 'vin', 'gnoj', 'Gnojenje', 'Kdaj in koliko gnojil za vašo površino', 'gnoj', 'vin'],
   ['rez', 'vin', 'rez', 'Rez trte', 'Zimska rez po Guyotu s skicami', 'rez'],
   ['obnova', 'vin', 'obnova', 'Prenova vinograda', 'Pomlajevanje in nadomeščanje trsov', 'obnova'],
-  ['klet', 'vin', 'klet', 'Kletarjenje', 'Sladkor, žveplanje, postopek, obveznosti', 'klet'],
+  ['klet', 'vin', 'klet', 'Kletarjenje', 'Sladkor, žveplanje, postopek, etikete, obveznosti', 'klet'],
   ['sad-kol', 'sad', 'kol', 'Koledar opravil', 'Delo, sajenje, obiranje, varstvo, gnojenje', 'sezona', 'sad'],
   ['sad-bol', 'sad', 'bol', 'Škropljenje in bolezni', 'Kdaj je nevarnost največja in kaj narediti', 'bolezni', 'sad'],
   ['sad-gnoj', 'sad', 'gnoj', 'Gnojenje', 'Kdaj in kako gnojiti sadno drevje', 'gnoj', 'sad'],
