@@ -24,8 +24,8 @@
     font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
     font-size: 17px; line-height: 1.5;
   }
-  header { background: var(--galica); color: #fff; padding: 1.2rem 1.25rem 1.1rem; }
-  header h1 { margin: 0 0 .4rem; font-size: clamp(1.5rem, 5vw, 2.6rem); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+  header { position: relative; z-index: 20; background: var(--galica); color: #fff; padding: 1.2rem 1.25rem 1.1rem; }
+  header h1 { margin: 0 0 .4rem; padding-right: 9rem; min-height: 2.8rem; font-size: clamp(1.5rem, 5vw, 2.6rem); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
   header p { margin: 0; max-width: 40rem; }
   header, main, footer { padding-left: max(1.25rem, calc((100vw - 52rem) / 2)); padding-right: max(1.25rem, calc((100vw - 52rem) / 2)); }
   main { padding-top: 1.5rem; padding-bottom: 1rem; }
@@ -71,8 +71,6 @@
   .izid.karta dd:last-child { margin-bottom: 0; }
   details { margin-top: 1.4rem; }
   summary { cursor: pointer; font-weight: 800; font-size: 1.1rem; padding: .7rem 0; color: var(--galica); }
-  #vnosi { list-style: none; margin: 0 0 1rem; padding: 0; }
-  #vnosi li { display: flex; flex-wrap: wrap; gap: .2rem .8rem; align-items: center; justify-content: space-between; padding: .7rem 0; border-top: 1px solid var(--crta); }
   .gumbi { display: flex; flex-wrap: wrap; gap: .6rem; }
 
   .bol li summary { font-size: 1rem; padding: 0; color: inherit; }
@@ -119,8 +117,6 @@
   .slika svg { width: 100%; height: auto; display: block; font-family: inherit; }
   .slika figcaption { font-size: .9rem; font-weight: 700; margin-top: .3rem; }
   /* meni: ikone, klik na glavni meni odpre podmeni */
-  header { position: relative; z-index: 20; }
-  header h1 { padding-right: 9rem; min-height: 2.8rem; }
   /* ozka glava: pritrjena na vrh, ko velika glava odide z zaslona; prostor zanjo drži odmik telesa, zato se vsebina ne premakne */
   header.mala { position: fixed; top: 0; left: 0; right: 0; padding-top: .5rem; padding-bottom: .5rem; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
   header.mala h1 { font-size: 1.05rem; margin: 0; min-height: 0; padding-right: 8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -130,7 +126,6 @@
   header.mala .glavni .ik { width: 1.2rem; height: 1.2rem; }
   header.mala .glavni b { display: none; }
   header.mala .domov-g, header.mala .dnev-g, header.mala .nast-g { top: .3rem; width: 2.1rem; height: 2.1rem; padding: .3rem; }
-  .zavihki { max-height: 65vh; overflow-y: auto; }
   main section, main details, #kolSeznam { scroll-margin-top: 6rem; }
   .dnev-g.aktiven { background: #fff; color: var(--galica); }
   .nast-g { position: absolute; top: 1rem; right: calc(max(1.25rem, calc((100vw - 52rem) / 2)) + 6rem); width: 2.6rem; height: 2.6rem; padding: .45rem; background: rgba(255,255,255,.15); color: #fff; border-color: #fff; }
@@ -147,23 +142,19 @@
   .glavni button.aktiven { background: #fff; color: var(--galica); border-color: #fff; }
   .glavni button[aria-expanded=true] { box-shadow: 0 0 0 3px var(--grozd); }
   /* vrstica strani izbranega menija (zavihki), vodoravno drsenje */
-  .zavihki { display: flex; gap: .4rem; margin-top: .6rem; max-width: 44rem; overflow-x: auto; scrollbar-width: none; padding-bottom: .1rem; }
+  .zavihki { display: flex; gap: .4rem; margin-top: .6rem; max-width: 44rem; overflow-x: auto; scrollbar-width: none; padding-bottom: .1rem; max-height: 65vh; overflow-y: auto; }
   .zavihki button { flex: 0 0 auto; display: inline-flex; gap: .35rem; align-items: center; background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.6); font-size: .85rem; font-weight: 600; padding: .35rem .7rem; }
   .zavihki button[aria-selected=true] { background: #fff; color: var(--galica); border-color: #fff; }
   .zavihki .ik { width: 1.1rem; height: 1.1rem; }
   header.mala .zavihki { margin-top: .35rem; }
   header.mala .zavihki button { font-size: .78rem; padding: .25rem .55rem; }
-  .ploscica { cursor: pointer; }
   /* domača stran in povezane strani */
   .ploscice { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
-  .ploscica { background: #fff; border-radius: 8px; border-top: 6px solid var(--b); padding: .9rem 1rem 1rem; }
+  .ploscica { background: #fff; border-radius: 8px; border-top: 6px solid var(--b); padding: .9rem 1rem 1rem; cursor: pointer; }
   .ploscica > button { display: flex; gap: .7rem; align-items: center; width: 100%; padding: 0; border: 0; background: none; color: var(--zemlja); font-size: 1.25rem; font-weight: 800; text-align: left; }
   .ploscica > button .ik { width: 2.8rem; height: 2.8rem; padding: .5rem; border-radius: 50%; background: var(--b); color: #fff; }
   .ploscica p { margin: .6rem 0; font-size: .95rem; }
   .ploscica .stevec { font-size: 2rem; font-weight: 800; color: var(--b); line-height: 1; }
-  .cipi { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
-  .cipi button { display: inline-flex; gap: .35rem; align-items: center; font-size: .85rem; padding: .35rem .6rem; }
-  .cipi .ik { width: 1.1rem; height: 1.1rem; }
   .zavihki[hidden] { display: none; }
   .kol-skupina h3 a { font-size: .85rem; font-weight: 600; margin-left: .4rem; color: var(--galica); }
   .meseci { display: flex; gap: .35rem; overflow-x: auto; padding-bottom: .4rem; margin: 1rem 0 0; }
@@ -181,7 +172,6 @@
   .bol ul { list-style: none; margin: .4rem 0 0; padding: 0; }
   .bol li { display: grid; grid-template-columns: 4.2rem 1fr auto; gap: .6rem; align-items: start; padding: .5rem 0; border-top: 1px solid var(--crta); }
   .bol li > button { font-size: .8rem; padding: .3rem .5rem; }
-  .bol .ista .opis { color: var(--grozd); font-weight: 600; }
   .roki { list-style: none; margin: .3rem 0 0; padding: 0; }
   .roki li { padding: .35rem 0; border-top: 1px solid var(--crta); }
   .roki li:first-child { border-top: 0; }
@@ -202,8 +192,7 @@
   .graf .trak { font-size: .62rem; }
   .graf .trak span { padding: 0; min-height: 1.1rem; }
   .graf .trak:not(.glava) span { font-size: 0; }
-  .graf .glava span { font-size: .7rem; }
-  .graf .glava span { background: none; border: 0; cursor: pointer; font-weight: 700; color: var(--zemlja); }
+  .graf .glava span { font-size: .7rem; background: none; border: 0; cursor: pointer; font-weight: 700; color: var(--zemlja); }
   .graf .trak .izbran { outline: 2px solid var(--zemlja); outline-offset: 0; }
   .graf .g { background: #c9b27a; border-color: #c9b27a; color: var(--zemlja); }
   #rastGraf g.izbrana text { font-weight: 800; fill: var(--galica); }
@@ -266,9 +255,8 @@
   details.poglavje { background: #fff; border-radius: 8px; padding: 1rem; margin: .8rem 0 0; }
   details.poglavje > summary h2 { font-size: 1.3rem; }
   .skrij-meni { margin: 0 0 .8rem; padding: 0; border: 0; }
-  .skrij-meni label { display: flex; gap: .5rem; align-items: center; font-weight: 400; margin: 0; padding: .3rem 0; }
+  .skrij-meni label { display: flex; gap: .5rem; align-items: center; font-weight: 400; margin: 0; padding: .3rem 0 .3rem 1.6rem; }
   .skrij-meni legend { font-weight: 700; padding: 0; }
-  .skrij-meni label { padding-left: 1.6rem; }
   .skrij-meni input { width: 1.2rem; height: 1.2rem; accent-color: var(--grozd); }
   .izbor[hidden], .izbor label[hidden] { display: none; }
   .izbor label { display: flex; gap: .35rem; align-items: center; font-weight: 400; margin: 0; }
@@ -1482,9 +1470,10 @@ function prikaziZdaj() {
   } else {
     t = `Trta miruje, škropljenje ni potrebno. Prvo škropljenje bo ob brstenju (okvirno ${FAZE_K[0].cas}). Spodaj si lahko ogledate program za vse faze.`;
   }
+  const rk = rokiHtml(roki('vin'));
   $('zdaj').innerHTML = `<h2>Kaj je zdaj (${d.toLocaleDateString('sl-SI')})</h2><p>${t}</p>
     <p><strong>V vinogradu ta mesec:</strong> ${OPRAVILA[d.getMonth()][0]}</p>
-    ${rokiHtml(roki('vin')) ? `<h3>Roki iz dnevnika</h3>${rokiHtml(roki('vin'))}` : ''}
+    ${rk ? `<h3>Roki iz dnevnika</h3>${rk}` : ''}
     <p><a href="#vin-kol">Opravila tega meseca s kljukicami (Koledar opravil) →</a></p>`;
 }
 
@@ -2749,8 +2738,8 @@ function prikaziZapise() {
   const leta = [...new Set(vsiZapisi().map(z => z.d.slice(0, 4)))].sort().reverse(), izb = $('fLeto').value || String(new Date().getFullYear());
   $('fLeto').innerHTML = '<option value="">Vsa leta</option>' + [...new Set([String(new Date().getFullYear()), ...leta])].sort().reverse().map(l => `<option${l === izb ? ' selected' : ''}>${l}</option>`).join('');
   const z = filtrirani();
-  $('zSeznam').innerHTML = z.length ? `<ul>${z.map(x => `<li><div><strong>${zDatum(x.d)}</strong> · ${MENIJI[x.p]?.[0] || ''} · ${x.v}
-      <span class="opis">${x.o || ''}${x.k ? ` · ${zSt(x.k)} ${x.e}` : ''}${x.s ? ` · ${zSt(x.s)} €` : ''}</span></div>${x.i !== undefined ? `<button data-zi="${x.i}" type="button">Odstrani</button>` : ''}</li>`).join('')}</ul>`
+  $('zSeznam').innerHTML = z.length ? `<ul>${z.map(x => `<li><div><strong>${zDatum(x.d)}</strong> · ${MENIJI[x.p]?.[0] || ''} · ${ets(x.v)}
+      <span class="opis">${ets(x.o || '')}${x.k ? ` · ${zSt(x.k)} ${ets(x.e)}` : ''}${x.s ? ` · ${zSt(x.s)} €` : ''}</span></div>${x.i !== undefined ? `<button data-zi="${x.i}" type="button">Odstrani</button>` : ''}</li>`).join('')}</ul>`
     : '<p class="namig">Ni zapisov za izbrano obdobje.</p>';
   /* statistika */
   const meseci = Array(12).fill(0); z.forEach(x => meseci[+x.d.slice(5, 7) - 1]++);
@@ -2761,10 +2750,10 @@ function prikaziZapise() {
   z.filter(x => x.v === 'Pobiranje in pridelek' && x.k).forEach(x => { const k = `${MENIJI[x.p]?.[0] || ''}|${x.e}`; pridelek[k] = (pridelek[k] || 0) + +x.k; });
   const sredstva = {};
   z.filter(x => x.v === 'Škropljenje').forEach(x => { const n = x.n || x.o; sredstva[n] = (sredstva[n] || 0) + 1; });
-  const pas = (ime, n, vse, b) => `<div class="pas"><span>${ime}</span><i style="width:${Math.max(4, n / vse * 100)}%; ${b ? `--b:${b}` : ''}"></i><b>${n}</b></div>`;
+  const pas = (ime, n, vse, b) => `<div class="pas"><span>${ets(ime)}</span><i style="width:${Math.max(4, n / vse * 100)}%; ${b ? `--b:${b}` : ''}"></i><b>${n}</b></div>`;
   $('zStat').innerHTML = !z.length ? '<p class="namig">Statistika se pokaže, ko imate zapise.</p>' : `
     <div class="izid" style="margin-top:0"><dl><dt>Zapisov</dt><dd>${z.length}</dd><dt>Stroški</dt><dd>${st(Math.round(str * 100) / 100)} €</dd>
-      ${Object.entries(pridelek).map(([k, n]) => `<dt>Pridelek: ${k.split('|')[0]}</dt><dd>${st(n)} ${k.split('|')[1]}</dd>`).join('')}</dl></div>
+      ${Object.entries(pridelek).map(([k, n]) => `<dt>Pridelek: ${k.split('|')[0]}</dt><dd>${st(n)} ${ets(k.split('|')[1])}</dd>`).join('')}</dl></div>
     <h3>Zapisi po mesecih</h3>
     <div class="stolpci">${meseci.map(n => `<div style="height:${n / mx * 100}%" title="${n}"></div>`).join('')}</div>
     <div class="stolpci-o">${[...'JFMAMJJASOND'].map(c => `<span>${c}</span>`).join('')}</div>
@@ -2786,10 +2775,10 @@ $('zSeznam').addEventListener('click', e => {
 });
 ['fLeto', 'fPod'].forEach(id => $(id).addEventListener('change', prikaziZapise));
 $('zTisk').onclick = () => {
-  const z = filtrirani(), esc = t => String(t ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  const z = filtrirani(), esc = t => ets(t ?? '');
   $('tisk').innerHTML = `<div style="width:100%"><h2 style="margin:0 0 4mm">Dnevnik ${esc($('fLeto').value || 'vsa leta')}${$('fPod').value ? ' – ' + MENIJI[$('fPod').value][0] : ''}</h2>
     <table><tr><th>Datum</th><th>Področje</th><th>Delo</th><th>Opis</th><th>Količina</th><th>Strošek</th></tr>
-    ${z.map(x => `<tr><td>${zDatum(x.d)}</td><td>${MENIJI[x.p]?.[0] || ''}</td><td>${esc(x.v)}</td><td>${esc(x.o)}</td><td>${x.k ? zSt(x.k) + ' ' + x.e : ''}</td><td>${x.s ? zSt(x.s) + ' €' : ''}</td></tr>`).join('')}</table>
+    ${z.map(x => `<tr><td>${zDatum(x.d)}</td><td>${MENIJI[x.p]?.[0] || ''}</td><td>${esc(x.v)}</td><td>${esc(x.o)}</td><td>${x.k ? zSt(x.k) + ' ' + esc(x.e) : ''}</td><td>${x.s ? zSt(x.s) + ' €' : ''}</td></tr>`).join('')}</table>
     <p style="font-size:8pt">Natisnjeno ${new Date().toLocaleDateString('sl-SI')}. Zapisov: ${z.length}.</p></div>`;
   print();
   setTimeout(etikete, 500);   // po tisku vrni etikete v pripravo za tisk
