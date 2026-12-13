@@ -119,8 +119,20 @@
   .slika svg { width: 100%; height: auto; display: block; font-family: inherit; }
   .slika figcaption { font-size: .9rem; font-weight: 700; margin-top: .3rem; }
   /* meni: ikone, klik na glavni meni odpre podmeni */
-  header { position: relative; }
-  header h1 { padding-right: 3rem; }
+  header { position: sticky; top: 0; z-index: 20; transition: padding .2s; }
+  header h1 { padding-right: 6rem; transition: font-size .2s; }
+  header.mala { padding-top: .5rem; padding-bottom: .5rem; }
+  header.mala h1 { font-size: 1.05rem; margin: 0; padding-right: 5.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  header.mala #podnaslov { display: none; }
+  header.mala .glavni { margin-top: .4rem; }
+  header.mala .glavni button { flex-direction: row; justify-content: center; padding: .3rem .1rem; font-size: .7rem; }
+  header.mala .glavni .ik { width: 1.2rem; height: 1.2rem; }
+  header.mala .glavni b { display: none; }
+  header.mala .domov-g, header.mala .dnev-g { top: .3rem; width: 2.1rem; height: 2.1rem; padding: .3rem; }
+  .zavihki { max-height: 65vh; overflow-y: auto; }
+  main section, main details, #kolSeznam { scroll-margin-top: 6rem; }
+  .dnev-g.aktiven { background: #fff; color: var(--galica); }
+  .dnev-g { position: absolute; top: 1rem; right: calc(max(1.25rem, calc((100vw - 52rem) / 2)) + 3rem); width: 2.6rem; height: 2.6rem; padding: .45rem; background: rgba(255,255,255,.15); color: #fff; border-color: #fff; }
   .ik svg { width: 100%; height: 100%; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .domov-g { position: absolute; top: 1rem; right: max(1.25rem, calc((100vw - 52rem) / 2)); width: 2.6rem; height: 2.6rem; padding: .45rem; background: rgba(255,255,255,.15); color: #fff; border-color: #fff; }
   .glavni { display: grid; grid-template-columns: repeat(5, 1fr); gap: .45rem; margin-top: 1rem; max-width: 44rem; }
@@ -208,6 +220,17 @@
     #tisk { display: flex !important; flex-wrap: wrap; gap: 4mm; }
     #tisk .et { break-inside: avoid; }
   }
+  button.ics { font-size: .78rem; padding: .2rem .5rem; margin-left: .2rem; white-space: nowrap; }
+  #zSeznam ul { list-style: none; margin: .8rem 0 0; padding: 0; }
+  #zSeznam li { display: flex; gap: .6rem; justify-content: space-between; align-items: start; padding: .55rem 0; border-top: 1px solid var(--crta); font-size: .92rem; }
+  #zSeznam li .opis { display: block; }
+  .stolpci { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; align-items: end; height: 7rem; margin: .4rem 0 .2rem; }
+  .stolpci div { background: var(--galica); border-radius: 2px 2px 0 0; min-height: 2px; }
+  .stolpci-o { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; font-size: .7rem; text-align: center; color: #55605c; }
+  .pas { display: grid; grid-template-columns: 7rem 1fr 3rem; gap: .5rem; align-items: center; font-size: .88rem; margin: .25rem 0; }
+  .pas i { display: block; height: .8rem; border-radius: 2px; background: var(--b, var(--galica)); }
+  #tisk table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  #tisk th, #tisk td { border: 1px solid #999; padding: 1.5mm; text-align: left; }
   .gnoj-m { padding: .7rem 0; border-top: 1px solid var(--crta); }
   .gnoj-m:first-child { border-top: 0; }
   /* koraki škropilnega svetovalca: razširi in skrči */
@@ -235,6 +258,7 @@
 
 <header>
   <button class="domov-g" id="domovGumb" aria-label="Domov"></button>
+  <button class="dnev-g" id="dnevGumb" aria-label="Dnevnik"></button>
   <h1 id="naslov">Škropilni svetovalec za vinsko trto</h1>
   <p id="podnaslov">Pet korakov: faza trte, kaj škropiti, katero sredstvo, koliko in zapis v dnevnik.</p>
   <nav class="glavni" id="glavni" aria-label="Glavni meni"></nav>
@@ -875,8 +899,8 @@
     <h2>Obveznosti vinarja</h2>
     <ul style="margin:0; padding-left:1.1rem">
       <li>Vpis v <b>register pridelovalcev grozdja in vina</b> je obvezen pri 0,05 ha vinograda ali več (ali manj, če grozdje ali vino prodajate).</li>
-      <li><b>Prijava letnega pridelka</b> grozdja, mošta in vina na upravni enoti do <b>20. novembra</b>, za vse z najmanj 0,1 ha ali s prodajo. Obvezna je tudi prijava izpada (količina 0).</li>
-      <li><b>Prijava zalog vina</b> na dan 31. julija do <b>7. septembra</b>.</li>
+      <li><b>Prijava letnega pridelka</b> grozdja, mošta in vina na upravni enoti do <b>20. novembra</b>, za vse z najmanj 0,1 ha ali s prodajo. Obvezna je tudi prijava izpada (količina 0). <span class="rok" data-m="10" data-d="20" data-n="Prijava pridelka grozdja in vina (rok)"></span></li>
+      <li><b>Prijava zalog vina</b> na dan 31. julija do <b>7. septembra</b>. <span class="rok" data-m="8" data-d="7" data-n="Prijava zalog vina (rok)"></span></li>
       <li>Vodite <b>kletarsko evidenco</b>: pridelane, prodane, porabljene in skladiščene količine ter enološke postopke.</li>
     </ul>
     <ul class="povezave">
@@ -904,6 +928,37 @@
   </section>
 </main>
 
+<main id="zzdr" role="tabpanel" hidden>
+  <section>
+    <h2>Preprečevanje (biovarnost)</h2>
+    <ul style="margin:0; padding-left:1.1rem">
+      <li>Nove živali najprej 2–3 tedne držite ločeno od črede ali jate.</li>
+      <li>Obiskovalcem omejite dostop do hleva. Za hlev imejte posebno obutev in oblačila.</li>
+      <li>Krmo in vodo zaščitite pred pticami in glodavci. Perutnine ne krmite tam, kjer se zbirajo divje ptice.</li>
+      <li>Hleve redno čistite, razkužujte in prezračujte. Nastilja naj bo suha.</li>
+      <li>Prašičev ne krmite s kuhinjskimi ostanki in ostanki mesa (širjenje afriške prašičje kuge).</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Znaki bolezni</h2>
+    <ul style="margin:0; padding-left:1.1rem">
+      <li>Žival ne je ali ne pije, je osamljena, otopela ali leži.</li>
+      <li>Vročina, kašelj, izcedek iz nosu ali oči, driska, šepanje.</li>
+      <li>Nenaden padec mlečnosti ali nesnosti, nenaden pogin.</li>
+    </ul>
+    <div class="opozorilo" style="margin-top:1rem">Ob sumu na kužno bolezen (na primer afriška prašičja kuga, aviarna influenca) ali ob več poginih živali takoj pokličite veterinarja. Živali ne premikajte in ne prodajajte.</div>
+  </section>
+  <section>
+    <h2>Zdravila in poginule živali</h2>
+    <ul style="margin:0; padding-left:1.1rem">
+      <li>Zdravila uporabljajte samo po navodilu veterinarja. Upoštevajte karenco za meso, mleko in jajca.</li>
+      <li>Zdravljenja vpisujte v dnevnik veterinarskih posegov.</li>
+      <li>Poginulih živali ne zakopavajte in ne mečite v smeti. Predajte jih pooblaščenemu zbiralcu. Postopek preverite pri UVHVVR ali veterinarju.</li>
+    </ul>
+    <p class="namig">Splošna navodila za male reje. Ne nadomestijo nasveta veterinarja.</p>
+  </section>
+</main>
+
 <main id="zobv" role="tabpanel" hidden>
   <section>
     <h2>Vpis v evidenco imetnikov</h2>
@@ -911,7 +966,7 @@
       <li>V <b>Evidenco imetnikov rejnih živali (EIRŽ)</b> se morajo vpisati imetniki goveda, kopitarjev, drobnice, prašičev, perutnine, kuncev in čebel. Vpis je brezplačen.</li>
       <li>Pri perutnini in kuncih za lastno domačo porabo (hkrati največ 50 kljunov perutnine ali 50 kuncev, živali ne premikate, razen v klavnico za lastno porabo) lahko velja izjema. Preverite pri UVHVVR.</li>
       <li>Spremembe podatkov sporočite najpozneje v <b>30 dneh</b>.</li>
-      <li>Vsako leto sporočite <b>število živali na dan 1. februarja</b> (Evidenca rejnih živali). Za govedo, kopitarje, prašiče in drobnico se podatki prevzamejo iz centralnih registrov.</li>
+      <li>Vsako leto sporočite <b>število živali na dan 1. februarja</b> (Evidenca rejnih živali). <span class="rok" data-m="1" data-d="1" data-n="Stalež živali na dan 1. februarja"></span> Za govedo, kopitarje, prašiče in drobnico se podatki prevzamejo iz centralnih registrov.</li>
     </ul>
   </section>
   <section>
@@ -929,6 +984,43 @@
       <li><a href="https://www.gov.si/zbirke/storitve/dostop-do-portala-volos" target="_blank" rel="noopener">Portal Volos</a></li>
     </ul>
     <p class="namig">Povzetek uradnih strani UVHVVR (december 2026). Pred začetkom reje preverite aktualne pogoje.</p>
+  </section>
+</main>
+
+<main id="dnevnik-str" role="tabpanel" hidden>
+  <section>
+    <h2>Nov zapis</h2>
+    <div class="mreza">
+      <div><label for="zDat">Datum</label><input type="date" id="zDat"></div>
+      <div><label for="zPod">Področje</label><select id="zPod"></select></div>
+      <div><label for="zVrs">Vrsta dela</label><select id="zVrs"></select></div>
+      <div><label for="zKol">Količina</label><input type="number" id="zKol" step="any" min="0"></div>
+      <div><label for="zEn">Enota</label><select id="zEn"><option>kg</option><option>l</option><option>kos</option><option>h</option><option>m²</option></select></div>
+      <div><label for="zStr">Strošek (€)</label><input type="number" id="zStr" step="0.01" min="0"></div>
+    </div>
+    <label for="zOpis">Opis</label><input id="zOpis" placeholder="npr. pobrali jabolka idared, kupili 20 kg semenskega krompirja">
+    <div class="gumbi" style="margin-top:.8rem"><button id="zDodaj" type="button" style="background:var(--galica); color:#fff">Shrani zapis</button></div>
+    <p class="namig">Škropljenja, ki jih zabeležite v Škropilnem svetovalcu, se tukaj pokažejo samodejno.</p>
+  </section>
+  <section>
+    <h2>Zapisi</h2>
+    <div class="mreza">
+      <div><label for="fLeto">Leto</label><select id="fLeto"></select></div>
+      <div><label for="fPod">Področje</label><select id="fPod"></select></div>
+    </div>
+    <div id="zSeznam"></div>
+    <div class="gumbi" style="margin-top:.8rem"><button id="zTisk" type="button">Natisni zapise</button></div>
+  </section>
+  <section>
+    <h2>Statistika</h2>
+    <div id="zStat"></div>
+  </section>
+  <section>
+    <h2>Varnostna kopija vseh podatkov</h2>
+    <p style="margin-top:0">Vsi podatki (dnevnik, zapisi, kljukice v koledarjih, etikete) so shranjeni samo v tem brskalniku. Shranite kopijo v datoteko, da jih ne izgubite in jih lahko prenesete na drug telefon.</p>
+    <div class="gumbi"><button id="kopijaShrani" type="button">Shrani kopijo</button><button id="kopijaNalozi" type="button">Naloži kopijo</button>
+      <input type="file" id="kopijaDat" accept=".json,application/json" hidden aria-label="Datoteka s kopijo"></div>
+    <p class="namig" id="kopijaSporocilo"></p>
   </section>
 </main>
 
@@ -986,11 +1078,17 @@
   <section>
     <h2 id="kolNaslov">Koledar in opravila po mesecih</h2>
     <fieldset class="izbor" id="kolIzbor">
-      <legend>Kaj imate na vrtu</legend>
+      <legend id="kolLegenda">Kaj imate na vrtu</legend>
       <label><input type="checkbox" value="rast" checked> Rastlinjak</label>
       <label><input type="checkbox" value="greda" checked> Visoka greda</label>
       <label><input type="checkbox" value="notri" checked> Sadike v hiši</label>
       <label><input type="checkbox" value="zel" checked> Zelišča</label>
+      <label><input type="checkbox" value="per" checked> Perutnina</label>
+      <label><input type="checkbox" value="pras" checked> Prašiči</label>
+      <label><input type="checkbox" value="gov" checked> Govedo</label>
+      <label><input type="checkbox" value="drob" checked> Ovce in koze</label>
+      <label><input type="checkbox" value="kun" checked> Kunci</label>
+      <label><input type="checkbox" value="ceb" checked> Čebele</label>
     </fieldset>
     <div class="graf" id="kolGraf"></div>
     <div class="meseci" id="kolMeseci"></div>
@@ -1324,6 +1422,28 @@ function izracun() {
 const lokalno = iso => { const [l, m, d] = iso.split('-').map(Number); return new Date(l, m - 1, d); };
 const isoDanes = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
 const datum = (iso, dni) => { const d = lokalno(iso); d.setDate(d.getDate() + dni); return d; };
+/* dogodek za koledar telefona (.ics), celodnevni, z opomnikom ob 9.00 dan prej */
+const isoDan = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+const icsTxt = t => String(t).replace(/[\\,;]/g, c => '\\' + c).replace(/\n/g, '\\n');
+function vKoledar(naslov, d, opis = '') {
+  const kon = new Date(d); kon.setDate(kon.getDate() + 1);
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//svetovalec//SL', 'BEGIN:VEVENT', `UID:${Date.now()}-${Math.random().toString(36).slice(2)}@svetovalec`,
+    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`, `DTSTART;VALUE=DATE:${isoDan(d)}`, `DTEND;VALUE=DATE:${isoDan(kon)}`,
+    `SUMMARY:${icsTxt(naslov)}`, `DESCRIPTION:${icsTxt(opis + ' (Svetovalec)')}`, 'BEGIN:VALARM', 'TRIGGER:-PT15H', 'ACTION:DISPLAY', `DESCRIPTION:${icsTxt(naslov)}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.download = naslov.replace(/[^\p{L}\d]+/gu, '-').slice(0, 40) + '.ics';
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+/* gumb: data-ics = naslov, data-d = datum yyyy-mm-dd, data-o = opis */
+const gumbKoledar = (naslov, d, opis = '') => `<button class="ics" type="button" data-ics="${naslov.replace(/"/g, '&quot;')}" data-d="${typeof d === 'string' ? d : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`}" data-o="${opis.replace(/"/g, '&quot;')}">+ v koledar</button>`;
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.ics');
+  if (b) vKoledar(b.dataset.ics, new Date(b.dataset.d + 'T12:00'), b.dataset.o);
+});
+/* naslednji datum za vsakoletni rok (mesec 0–11, dan) */
+const naslednjiRok = (m, d) => { const x = new Date(), r = new Date(x.getFullYear(), m, d, 12); if (r < x) r.setFullYear(r.getFullYear() + 1); return r; };
+
 function naslednje() {
   const danes = lokalno(isoDanes());
   return Object.keys(BOLEZNI).map(b => {
@@ -1338,7 +1458,7 @@ function naslednje() {
     const pozno = doo < danes ? ' <strong style="color:var(--grozd)">Rok je že potekel.</strong>' : '';
     const cas = od.getTime() === doo.getTime() ? `najpozneje ${doo.toLocaleDateString('sl-SI')}` :
       `med ${od.toLocaleDateString('sl-SI')} in ${doo.toLocaleDateString('sl-SI')}`;
-    return `<li><strong>${BOLEZNI[b]}:</strong> ${cas} (zadnjič ${z.n}).${pozno} <span class="opis">${opomba}</span></li>`;
+    return `<li><strong>${BOLEZNI[b]}:</strong> ${cas} (zadnjič ${z.n}).${pozno} <span class="opis">${opomba}</span> ${doo >= danes ? gumbKoledar('Škropljenje: ' + BOLEZNI[b], od < danes ? danes : od, `Priporočeno med ${od.toLocaleDateString('sl-SI')} in ${doo.toLocaleDateString('sl-SI')}. Zadnjič ${z.n}.`) : ''}</li>`;
   }).join('');
 }
 
@@ -1349,7 +1469,7 @@ function trgatev(z) {
   let zadnji = 0;
   const t = k[1].replace(/(\d+) (dni|dan)/g, (_, n) => { zadnji = Math.max(zadnji, +n); return datum(z.d, +n).toLocaleDateString('sl-SI'); });
   if (datum(z.d, zadnji) < lokalno(isoDanes())) return '';
-  return `<br><span class="opis">Trgatev najprej: <strong>${t}</strong> (karenca za ${k[0].split(' (')[0]}; pri drugem sredstvu glejte etiketo)</span>`;
+  return `<br><span class="opis">Trgatev najprej: <strong>${t}</strong> (karenca za ${k[0].split(' (')[0]}; pri drugem sredstvu glejte etiketo)</span> ${gumbKoledar('Konec karence: ' + z.n, datum(z.d, zadnji), 'Trgatev najprej ta dan (karenca). Preverite etiketo sredstva.')}`;
 }
 
 function prikaziDnevnik() {
@@ -1425,13 +1545,16 @@ document.querySelectorAll('main > section').forEach((sec, i) => {
   const h = [...sec.children].find(e => e.tagName === 'H2');
   if (!h) return;   // razdelki brez stalnega naslova (npr. domača stran) ostanejo odprti
   const d = document.createElement('details'), sum = document.createElement('summary');
-  d.className = 'korak'; d.open = true; d.dataset.k = sec.closest('main').id + '-' + i;
+  d.className = 'korak'; d.dataset.k = sec.closest('main').id + '-' + i;
+  d.open = sec.closest('main').id === 'dnevnik-str' || sec === sec.closest('main').querySelector(':scope > section');   // privzeto odprt le prvi razdelek strani (v dnevniku vsi)
   h.before(d); sum.appendChild(h); d.appendChild(sum);
   while (d.nextSibling) d.appendChild(d.nextSibling);
 });
 const KORAKI = document.querySelectorAll('details.korak');
-try { (JSON.parse(localStorage.getItem('koraki-zaprti')) || []).forEach(k => document.querySelector(`details.korak[data-k="${k}"]`)?.removeAttribute('open')); } catch (e) {}
-const korakiShrani = () => { try { localStorage.setItem('koraki-zaprti', JSON.stringify([...KORAKI].filter(d => !d.open).map(d => d.dataset.k))); } catch (e) {} };
+let korakiStanje = {};
+try { korakiStanje = JSON.parse(localStorage.getItem('koraki-stanje')) || {}; } catch (e) {}
+KORAKI.forEach(d => { if (d.dataset.k in korakiStanje) d.open = !!korakiStanje[d.dataset.k]; });
+const korakiShrani = () => { KORAKI.forEach(d => korakiStanje[d.dataset.k] = d.open ? 1 : 0); try { localStorage.setItem('koraki-stanje', JSON.stringify(korakiStanje)); } catch (e) {} };
 KORAKI.forEach(d => d.addEventListener('toggle', korakiShrani));
 
 /* ===== VRT: rastlinjak in visoka greda ===== */
@@ -1624,13 +1747,16 @@ const NJIVA = [
   'Težka tla preorjite pred zimo, da jih zmrzal zdrobi. Upoštevajte zimsko prepoved gnojenja.',
   'Mirovanje. Preglejte shranjen krompir in odstranite gnile gomolje.'
 ];
-const KOL_VRT = ['rast', 'greda', 'notri', 'zel'];
-const KOL_IME = { vrtvar: 'Varstvo in gnojenje', vin: 'Vinograd', sad: 'Sadovnjak', rast: 'Rastlinjak', greda: 'Visoka greda', notri: 'Sadike v hiši', zel: 'Zelišča', njiva: 'Njiva', ziv: 'Živina' };
+const KOL_VRT = ['rast', 'greda', 'notri', 'zel'], KOL_ZIV = ['per', 'pras', 'gov', 'drob', 'kun', 'ceb'];
+const KOL_SKUP = { vrt: [KOL_VRT, 'vrtvar', 'Kaj imate na vrtu'], ziv: [KOL_ZIV, 'ziv', 'Katere živali redite'] };
+const KOL_IME = { vrtvar: 'Varstvo in gnojenje', vin: 'Vinograd', sad: 'Sadovnjak', rast: 'Rastlinjak', greda: 'Visoka greda', notri: 'Sadike v hiši', zel: 'Zelišča', njiva: 'Njiva', ziv: 'Vsa živina', per: 'Perutnina', pras: 'Prašiči', gov: 'Govedo', drob: 'Ovce in koze', kun: 'Kunci', ceb: 'Čebele' };
 const VRT_STOLPCI = ['Sejemo', 'Sadimo', 'Pobiramo', 'Opravila'];
 const KOL_KLJUC = 'koledar-opravil';
 let kol;
 try { kol = JSON.parse(localStorage.getItem(KOL_KLJUC)) || {}; } catch (e) { kol = {}; }
 kol.izbor = kol.izbor || Object.keys(KOL_IME);
+if (!kol.izbor.some(k => KOL_ZIV.includes(k)) && !kol.zivIzbran) kol.izbor.push(...KOL_ZIV);   // starejši shranjeni izbor še ni poznal živali
+kol.zivIzbran = 1;
 let kolPodrocje = 'vin';   // vin, sad, vrt ali njiva
 kol.kljukice = kol.kljukice || {};
 const kolShrani = () => { try { localStorage.setItem(KOL_KLJUC, JSON.stringify(kol)); } catch (e) {} };
@@ -1643,7 +1769,8 @@ function kolOpravila(k, m) {
     : k === 'sad' ? [['Delo', SADOVNJAK[m]], ['Sajenje', imena('sad', 2)], ['Obiramo', imena('sad', 3)], ...varstvo('sad', m), ['Gnojenje', gnojenje('sad', m)]]
     : k === 'njiva' ? [['Delo', NJIVA[m]], ['Setev in sajenje', imena('njiva', 2)], ['Spravilo', imena('njiva', 3)], ...varstvo('njiva', m), ['Gnojenje', gnojenje('njiva', m)]]
     : k === 'vrtvar' ? [...varstvo('vrt', m), ['Gnojenje', gnojenje('vrt', m)]]
-    : k === 'ziv' ? [['Delo', ZIV[m]]]
+    : k === 'ziv' ? [['Splošno', ZIV[m]]]
+    : ZIV_VRSTE[k] ? [['', ZIV_VRSTE[k][m]]]
     : k === 'notri' || k === 'zel' ? [['', VRT[m][k]]]
     : VRT[m][k].map((t, i) => [VRT_STOLPCI[i], t]);
   return o.filter(([, t]) => t && t !== '—' && t !== 'Prepovedano.');
@@ -1713,8 +1840,9 @@ function prikaziKoledar() {
   $('kolMeseci').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === m));
   prikaziGraf(kolPodrocje, m);
   let vse = 0, narejeno = 0, html = '';
-  const p = kolPodrocje, izbor = p === 'vrt' ? [...KOL_VRT.filter(k => kol.izbor.includes(k)), 'vrtvar'] : [p];
-  $('kolIzbor').hidden = p !== 'vrt';
+  const p = kolPodrocje, sk = KOL_SKUP[p], izbor = sk ? [...sk[0].filter(k => kol.izbor.includes(k)), sk[1]] : [p];
+  $('kolIzbor').hidden = !sk;
+  if (sk) { $('kolLegenda').textContent = sk[2]; $('kolIzbor').querySelectorAll('label').forEach(l => l.hidden = !sk[0].includes(l.firstElementChild.value)); }
     izbor.forEach(k => {
     const o = kolOpravila(k, m);
     if (!o.length) return;
@@ -2074,6 +2202,15 @@ const ZIV = [
   'Koline v hladnem vremenu. Zaščita napajalnikov pred zmrzaljo.',
   'Kratki dnevi: kokoši nesejo manj. Pregled zalog krme in nastilja.'
 ];
+/* opravila po vrstah in mesecih (okvirno) */
+const ZIV_VRSTE = {
+  per: ['Voda ne sme zamrzniti. Dodatna svetloba podaljša nesnost.', 'Nasad jajc za zgodnje piščance. Pregled na pršice.', 'Valjenje. Čiščenje in beljenje kokošnjaka, nova nastilja.', 'Piščance vzrejajte na toplem, prvi teden okoli 32–35 °C, nato postopno manj.', 'Izpust na prosto, zaščita pred ujedami in lisico.', 'Senca in sveža voda. Jajca pobirajte vsak dan.', 'Vročina: zračenje in voda večkrat na dan. Zatiranje pršic.', 'Izločite kokoši, ki slabo nesejo.', 'Golitev: manj jajc, v krmi več beljakovin.', 'Kokošnjak pripravite na zimo, brez prepiha.', 'Ob razglašenih ukrepih zaradi aviarne influence perutnino zaprite.', 'Kratki dnevi, manj jajc. Suha nastilja.'],
+  pras: ['Suh hlev brez prepiha, voda ne sme zamrzniti.', 'Sporočite stalež. Priprava na prasitve.', 'Nakup pujskov za pitanje. Dogodke vpišite v register v 7 dneh.', 'Med turnusi boks očistite in razkužite.', 'Pitancem postopno povečujte obrok.', 'Senca in hlajenje, prašiči slabo prenašajo vročino.', 'Vročina: voda vedno na voljo, kaljužnica ali prha.', 'Ob znakih bolezni ali poginu takoj pokličite veterinarja (afriška prašičja kuga).', 'Priprava krme za zimo: koruza, krompir, buče.', 'Načrtujte koline.', 'Koline v hladnem vremenu.', 'Koline. Vodite register prašičev na gospodarstvu.'],
+  gov: ['Zimsko krmljenje (seno, silaža) in dovolj vode.', 'Sporočite stalež. Pregled parkljev.', 'Telitve: pripravite čisto teletišče.', 'Postopen prehod na pašo v 1–2 tednih.', 'Paša in košnja za seno ter silažo.', 'Senca in voda na pašniku. Zatiranje muh.', 'Vročina: dovolj vode in sence.', 'Spravilo krme za zimo.', 'Jesenska paša, pregled ograj.', 'Prehod na zimsko krmo, čiščenje hleva.', 'Zasušitev krav pred telitvijo po rodnem koledarju.', 'Teleta označite in prijavite v Centralni register goveda v predpisanem roku.'],
+  drob: ['Jagnjitve in jaritve pri zgodnjem pripustu.', 'Sporočite stalež. Za jagnjitve suh in topel prostor.', 'Obrezovanje parkljev pred pašo.', 'Začetek paše. Zajedavce zatirajte po posvetu z veterinarjem.', 'Striženje ovc.', 'Senca in voda, pregled na muhe in zajedavce.', 'Odstavitev jagnjet in kozličev.', 'Priprava plemenic na pripust.', 'Pripust pri sezonskih pasmah.', 'Obrezovanje parkljev, konec paše.', 'Brejim plemenicam dovolj kakovostnega sena.', 'Suh hlev brez prepiha.'],
+  kun: ['Zaščita pred mrazom in prepihom, voda ne sme zamrzniti.', 'Pripust samic.', 'Kotitve: gnezdilnik in mir.', 'Cepljenje proti miksomatozi in RHD po posvetu z veterinarjem.', 'Svežo zeleno krmo uvajajte postopno.', 'Vročina: senca in zračenje.', 'Kunci slabo prenašajo vročino nad 30 °C.', 'Odstavitev mladičev.', 'Jesenski pripust.', 'Priprava zimskih kletk.', 'Sušenje sena in vej za zimo.', 'Seno naj bo vedno na voljo.'],
+  ceb: ['Mir v čebelnjaku, panjev ne odpirajte.', 'Opazujte čistilni izlet in mrtvice na podnici.', 'Prvi pregled ob toplem vremenu, preverite zaloge hrane.', 'Razvoj družin, dodajanje satnic.', 'Rojilni nagon. Točenje cvetličnega medu.', 'Točenje in preprečevanje rojenja.', 'Točenje gozdnega medu, po zadnjem točenju zatiranje varoje po navodilih.', 'Zimsko krmljenje in zatiranje varoje.', 'Zožajte žrela, zaščita pred osami.', 'Priprava na zimo, mrežice proti mišim.', 'Zimsko zatiranje varoje v breztrotovju po navodilih.', 'Mir. Urejanje evidenc.']
+};
 /* [žival, trajanje v dneh, beseda za začetek, beseda za rojstvo, mejniki [dan pred koncem ali od začetka, besedilo]] */
 const ROD = [
   ['Krava', 283, 'pripusta ali osemenitve', 'telitev', [[-56, 'zasušitev krave (okoli 8 tednov pred telitvijo)']]],
@@ -2098,7 +2235,7 @@ function prikaziRod() {
   $('rodDatumL').textContent = 'Datum ' + zac;
   if (!d) { $('rodIzid').innerHTML = '<p>Vnesite datum.</p>'; return; }
   const z = new Date(d + 'T12:00'), k = rodDan(z, dni), danes = new Date(), ostane = Math.round((k - danes) / 864e5);
-  $('rodIzid').innerHTML = `<dl><dt>Pričakovana ${kon}</dt><dd>${rodFmt(k)}</dd><dt>Trajanje</dt><dd>${dni} dni</dd>
+  $('rodIzid').innerHTML = `<dl><dt>Pričakovana ${kon}</dt><dd>${rodFmt(k)} ${ostane >= 0 ? gumbKoledar(`${ime}: pričakovana ${kon}`, k, `Začetek: ${rodFmt(z)}. Trajanje ${dni} dni.`) : ''}</dd><dt>Trajanje</dt><dd>${dni} dni</dd>
     <dt>Do ${kon === 'izvalitev' ? 'izvalitve' : 'tega dne'}</dt><dd>${ostane > 0 ? `še ${ostane} dni` : ostane === 0 ? 'danes' : `pred ${-ostane} dnevi`}</dd>
     ${mej.map(([n, t]) => `<dt>${rodFmt(rodDan(n < 0 ? k : z, n))}</dt><dd style="text-align:left; font-weight:400">${t}</dd>`).join('')}</dl>`;
 }
@@ -2166,8 +2303,9 @@ const NASLOVI = {
   'njiva-kol': ['Koledar opravil na njivi', 'Vsa opravila po mesecih: delo, setev, spravilo, varstvo in gnojenje.'],
   'njiva-bol': ['Bolezni in škodljivci na njivi', 'Kdaj je nevarnost največja in kaj narediti.'],
   'njiva-gnoj': ['Gnojenje njive', 'Hlevski gnoj, dušik in kolobar.'],
-  'ziv-kol': ['Koledar opravil v živinoreji', 'Opravila po mesecih za perutnino, prašiče, govedo, drobnico in kunce.'],
+  'ziv-kol': ['Koledar opravil v živinoreji', 'Opravila po mesecih za perutnino, prašiče, govedo, drobnico, kunce in čebele.'],
   'ziv-rod': ['Brejost in valjenje', 'Vnesite datum pripusta ali nasada jajc in izveste, kdaj pričakovati mladiče.'],
+  'ziv-zdr': ['Zdravje in preventiva', 'Kako preprečiti bolezni in kdaj poklicati veterinarja.'],
   'ziv-obv': ['Obveznosti rejca', 'Vpis v evidenco imetnikov, označevanje živali in sporočanje staleža.'],
   'njiva-baza': ['Poljščine', 'Setev, spravilo, razdalje in nasveti za posamezne poljščine.']
 };
@@ -2186,6 +2324,7 @@ const IK = {
   gnoj: 'M6 8h12l-1 12H7zM8 8V6a4 4 0 0 1 8 0v2M10 13c0 2 1 3 2 4 1-1 2-2 2-4-1-1-3-1-4 0z',
   rez: 'M6 6m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M6 18m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M8 8l12 10M8 16 20 6',
   ziv: 'M6 7 3 4M18 7l3-3M7 7h10v6a5 5 0 0 1-10 0zM9.5 16h5M10 10.5h.01M14 10.5h.01M8 7c0-2 1-3 2-3M16 7c0-2-1-3-2-3',
+  dnev: 'M5 4a1 1 0 0 1 1-1h13v15H6a1 1 0 0 0-1 1zM5 19a2 2 0 0 0 2 2h12v-3M9 7h6M9 10.5h6',
   rod: 'M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z',
   klet: 'M7 3h10c2 4 2 14 0 18H7C5 17 5 7 7 3zM5.6 8h12.8M5.6 16h12.8M12 3v18',
   obnova: 'M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5',
@@ -2217,14 +2356,18 @@ const STRANI = [
   ['njiva-baza', 'njiva', 'baza', 'Poljščine', 'Setev, spravilo, razdalje, nasveti', 'baza', 'njiva'],
   ['ziv-kol', 'ziv', 'kol', 'Koledar opravil', 'Opravila v hlevu in kokošnjaku po mesecih', 'sezona', 'ziv'],
   ['ziv-rod', 'ziv', 'rod', 'Brejost in valjenje', 'Izračun datuma telitve, prasitve, izvalitve', 'rod'],
+  ['ziv-zdr', 'ziv', 'bol', 'Zdravje in preventiva', 'Biovarnost, znaki bolezni, kdaj veterinar', 'zzdr'],
   ['ziv-obv', 'ziv', 'klet', 'Obveznosti rejca', 'Vpis v evidenco, označevanje, stalež', 'zobv']
 ];
+NASLOVI.dnevnik = ['Dnevnik', 'Vsi zapisi na enem mestu: dela, pridelek, stroški, škropljenja. S tiskom in statistiko.'];
 NASLOVI.domov = ['Svetovalec za vinograd, sadovnjak, vrt, njivo in živino', 'Kaj je na vrsti ta mesec. Tapnite meni za podrobnosti.'];
 const STRAN = Object.fromEntries(STRANI.map(r => [r[0], r]));
 const gumbStrani = (t, cel) => { const [, , ik, ime, opis] = STRAN[t];
   return `<button data-t="${t}"${cel ? ' role="tab"' : ''}>${ikona(ik)}${cel ? `<span><b>${ime}</b><small>${opis}</small></span>` : ime}</button>`; };
 
 $('domovGumb').innerHTML = ikona('domov');
+$('dnevGumb').innerHTML = ikona('dnev');
+$('dnevGumb').onclick = () => zavihek('dnevnik');
 $('domovGumb').onclick = () => zavihek('domov');
 $('glavni').innerHTML = Object.entries(MENIJI).map(([g, [ime]]) => `<button data-g="${g}" aria-expanded="false" aria-controls="podmeni">${ikona(g)}<b>${ime}</b></button>`).join('');
 let odprt = '';
@@ -2242,6 +2385,92 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button[data-t]');
   if (b) { zavihek(b.dataset.t); if (!b.closest('header')) scrollTo(0, 0); }
 });
+
+/* ===== DNEVNIK: zapisi, statistika, tisk, varnostna kopija ===== */
+const VRSTE_DELA = ['Škropljenje', 'Gnojenje', 'Rez', 'Setev in sajenje', 'Pobiranje in pridelek', 'Krmljenje in živali', 'Nakup', 'Prodaja', 'Drugo'];
+let zapisi;
+try { zapisi = JSON.parse(localStorage.getItem('zapisi')) || []; } catch (e) { zapisi = []; }
+const zShrani = () => { try { localStorage.setItem('zapisi', JSON.stringify(zapisi)); } catch (e) {} };
+Object.entries(MENIJI).forEach(([g, [ime]]) => { $('zPod').add(new Option(ime, g)); });
+VRSTE_DELA.forEach(v => $('zVrs').add(new Option(v)));
+$('zDat').value = isoDanes();
+$('fPod').add(new Option('Vsa področja', ''));
+Object.entries(MENIJI).forEach(([g, [ime]]) => $('fPod').add(new Option(ime, g)));
+/* vsi zapisi: lastni in škropljenja iz škropilnega svetovalca */
+const vsiZapisi = () => [...zapisi.map((z, i) => ({ ...z, i })),
+  ...dnevnik.map(z => ({ d: z.d, p: 'vin', v: 'Škropljenje', o: `${BOLEZNI[z.b]}: ${z.n} (${z.faza})`, k: '', e: '', s: '' }))].sort((a, b) => b.d.localeCompare(a.d));
+const zDatum = d => d.split('-').reverse().join('. ');
+const zSt = x => x === '' || x === undefined ? '' : st(+x);
+function filtrirani() {
+  const l = $('fLeto').value, p = $('fPod').value;
+  return vsiZapisi().filter(z => (!l || z.d.startsWith(l)) && (!p || z.p === p));
+}
+function prikaziZapise() {
+  const leta = [...new Set(vsiZapisi().map(z => z.d.slice(0, 4)))].sort().reverse(), izb = $('fLeto').value || String(new Date().getFullYear());
+  $('fLeto').innerHTML = '<option value="">Vsa leta</option>' + [...new Set([String(new Date().getFullYear()), ...leta])].sort().reverse().map(l => `<option${l === izb ? ' selected' : ''}>${l}</option>`).join('');
+  const z = filtrirani();
+  $('zSeznam').innerHTML = z.length ? `<ul>${z.map(x => `<li><div><strong>${zDatum(x.d)}</strong> · ${MENIJI[x.p]?.[0] || ''} · ${x.v}
+      <span class="opis">${x.o || ''}${x.k ? ` · ${zSt(x.k)} ${x.e}` : ''}${x.s ? ` · ${zSt(x.s)} €` : ''}</span></div>${x.i !== undefined ? `<button data-zi="${x.i}" type="button">Odstrani</button>` : ''}</li>`).join('')}</ul>`
+    : '<p class="namig">Ni zapisov za izbrano obdobje.</p>';
+  /* statistika */
+  const meseci = Array(12).fill(0); z.forEach(x => meseci[+x.d.slice(5, 7) - 1]++);
+  const mx = Math.max(1, ...meseci), str = z.reduce((v, x) => v + (+x.s || 0), 0);
+  const poPod = Object.entries(MENIJI).map(([g, [ime, b]]) => [ime, b, z.filter(x => x.p === g).length]).filter(r => r[2]);
+  const poVrsti = VRSTE_DELA.map(v => [v, z.filter(x => x.v === v).length]).filter(r => r[1]);
+  const pridelek = {};
+  z.filter(x => x.v === 'Pobiranje in pridelek' && x.k).forEach(x => { const k = `${MENIJI[x.p]?.[0] || ''}|${x.e}`; pridelek[k] = (pridelek[k] || 0) + +x.k; });
+  const sredstva = {};
+  z.filter(x => x.v === 'Škropljenje').forEach(x => { const n = x.o.split(': ')[1]?.split(' (')[0] || x.o; sredstva[n] = (sredstva[n] || 0) + 1; });
+  const pas = (ime, n, vse, b) => `<div class="pas"><span>${ime}</span><i style="width:${Math.max(4, n / vse * 100)}%; ${b ? `--b:${b}` : ''}"></i><b>${n}</b></div>`;
+  $('zStat').innerHTML = !z.length ? '<p class="namig">Statistika se pokaže, ko imate zapise.</p>' : `
+    <div class="izid" style="margin-top:0"><dl><dt>Zapisov</dt><dd>${z.length}</dd><dt>Stroški</dt><dd>${st(Math.round(str * 100) / 100)} €</dd>
+      ${Object.entries(pridelek).map(([k, n]) => `<dt>Pridelek: ${k.split('|')[0]}</dt><dd>${st(n)} ${k.split('|')[1]}</dd>`).join('')}</dl></div>
+    <h3>Zapisi po mesecih</h3>
+    <div class="stolpci">${meseci.map(n => `<div style="height:${n / mx * 100}%" title="${n}"></div>`).join('')}</div>
+    <div class="stolpci-o">${[...'JFMAMJJASOND'].map(c => `<span>${c}</span>`).join('')}</div>
+    <h3>Po področjih</h3>${poPod.map(([ime, b, n]) => pas(ime, n, z.length, b)).join('')}
+    <h3>Po vrsti dela</h3>${poVrsti.map(([v, n]) => pas(v, n, z.length)).join('')}
+    ${Object.keys(sredstva).length ? `<h3>Škropljenja po sredstvih</h3>${Object.entries(sredstva).sort((a, b) => b[1] - a[1]).map(([n, k]) => pas(n, k, Math.max(...Object.values(sredstva)))).join('')}` : ''}`;
+}
+$('zDodaj').onclick = () => {
+  const d = /^\d{4}-\d{2}-\d{2}$/.test($('zDat').value) ? $('zDat').value : isoDanes();
+  zapisi.push({ d, p: $('zPod').value, v: $('zVrs').value, o: $('zOpis').value.trim(), k: $('zKol').value, e: $('zKol').value ? $('zEn').value : '', s: $('zStr').value });
+  zShrani(); $('zOpis').value = $('zKol').value = $('zStr').value = ''; $('fLeto').value = d.slice(0, 4); prikaziZapise();
+};
+$('zSeznam').addEventListener('click', e => {
+  const b = e.target.closest('[data-zi]');
+  if (b && confirm('Odstranim ta zapis?')) { zapisi.splice(+b.dataset.zi, 1); zShrani(); prikaziZapise(); }
+});
+['fLeto', 'fPod'].forEach(id => $(id).addEventListener('change', prikaziZapise));
+$('zTisk').onclick = () => {
+  const z = filtrirani(), esc = t => String(t ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  $('tisk').innerHTML = `<div style="width:100%"><h2 style="margin:0 0 4mm">Dnevnik ${esc($('fLeto').value || 'vsa leta')}${$('fPod').value ? ' – ' + MENIJI[$('fPod').value][0] : ''}</h2>
+    <table><tr><th>Datum</th><th>Področje</th><th>Delo</th><th>Opis</th><th>Količina</th><th>Strošek</th></tr>
+    ${z.map(x => `<tr><td>${zDatum(x.d)}</td><td>${MENIJI[x.p]?.[0] || ''}</td><td>${esc(x.v)}</td><td>${esc(x.o)}</td><td>${x.k ? zSt(x.k) + ' ' + x.e : ''}</td><td>${x.s ? zSt(x.s) + ' €' : ''}</td></tr>`).join('')}</table>
+    <p style="font-size:8pt">Natisnjeno ${new Date().toLocaleDateString('sl-SI')}. Zapisov: ${z.length}.</p></div>`;
+  print();
+  setTimeout(etikete, 500);   // po tisku vrni etikete v pripravo za tisk
+};
+/* varnostna kopija vseh podatkov aplikacije */
+const KLJUCI = [KLJUC, 'zapisi', KOL_KLJUC, 'etiketa', 'koraki-stanje'];
+$('kopijaShrani').onclick = () => {
+  const podatki = Object.fromEntries(KLJUCI.map(k => [k, localStorage.getItem(k)]).filter(([, v]) => v !== null));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ svetovalec: 1, datum: new Date().toISOString(), podatki }, null, 1)], { type: 'application/json' }));
+  a.download = `svetovalec-kopija-${isoDanes()}.json`; a.click();
+  $('kopijaSporocilo').textContent = 'Kopija je shranjena v mapo Prenosi.';
+};
+$('kopijaNalozi').onclick = () => $('kopijaDat').click();
+$('kopijaDat').onchange = async e => {
+  try {
+    const x = JSON.parse(await e.target.files[0].text());
+    if (Array.isArray(x)) localStorage.setItem(KLJUC, JSON.stringify(x));   // starejša kopija samo dnevnika škropljenj
+    else if (x && x.podatki) Object.entries(x.podatki).forEach(([k, v]) => KLJUCI.includes(k) && localStorage.setItem(k, v));
+    else throw 0;
+    $('kopijaSporocilo').textContent = 'Kopija je naložena. Stran se bo osvežila.';
+    setTimeout(() => location.reload(), 800);
+  } catch (err) { $('kopijaSporocilo').textContent = 'Datoteke ni bilo mogoče prebrati. Izberite kopijo, shranjeno s to stranjo.'; }
+};
 
 /* domača stran: ploščica za vsak glavni meni */
 function prikaziDomov() {
@@ -2266,9 +2495,10 @@ function prikaziDomov() {
 let trenutna = '';
 function zavihek(t) {
   t = STARE[t] || t;
-  if (t !== 'domov' && !STRAN[t]) t = 'domov';
+  const POSEBNE = { domov: 'domov', dnevnik: 'dnevnik-str' };   // strani zunaj glavnih menijev
+  if (!POSEBNE[t] && !STRAN[t]) t = 'domov';
   trenutna = t;
-  const [, g, , , , plosca, p] = STRAN[t] || ['domov', '', '', '', '', 'domov'];
+  const [, g, , , , plosca, p] = STRAN[t] || [t, '', '', '', '', POSEBNE[t]];
   document.querySelectorAll('[role=tabpanel]').forEach(x => x.hidden = x.id !== plosca);
   $('glavni').querySelectorAll('button').forEach(b => b.classList.toggle('aktiven', b.dataset.g === g));
   podmeni('');
@@ -2277,6 +2507,9 @@ function zavihek(t) {
   if (plosca === 'gnoj') prikaziGnoj(p);
   if (plosca === 'baza') prikaziBazo(p);
   if (plosca === 'domov') prikaziDomov();
+  if (plosca === 'dnevnik-str') prikaziZapise();
+  if (plosca === 'zobv' || plosca === 'klet') document.querySelectorAll(`#${plosca} .rok`).forEach(r => r.innerHTML = gumbKoledar(r.dataset.n, naslednjiRok(+r.dataset.m, +r.dataset.d)));
+  $('dnevGumb').classList.toggle('aktiven', t === 'dnevnik');
   /* povezane strani: ostale strani istega menija in domov */
   $('sorodne').innerHTML = g ? `<h2>Še v meniju ${MENIJI[g][0]}</h2><ul class="cipi">${STRANI.filter(r => r[1] === g && r[0] !== t).map(r => `<li>${gumbStrani(r[0])}</li>`).join('')}<li><button data-t="domov">${ikona('domov')}Domov</button></li></ul>` : '';
   $('nogaTrta').hidden = t !== 'trta';
@@ -2284,6 +2517,12 @@ function zavihek(t) {
   document.title = NASLOVI[t][0];
   history.replaceState(null, '', t === 'domov' ? location.pathname + location.search : '#' + t);
 }
+/* glava se ob pomikanju skrči (s histerezo, da ne utripa) */
+addEventListener('scroll', () => {
+  const h = document.querySelector('header'), y = scrollY;
+  if (y > 140 && !h.classList.contains('mala')) h.classList.add('mala');
+  else if (y < 30 && h.classList.contains('mala')) h.classList.remove('mala');
+}, { passive: true });
 const oznaka = () => location.hash.slice(1) || 'domov';
 onhashchange = () => zavihek(oznaka());
 zavihek(oznaka());   // brez oznake: domača stran
