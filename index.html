@@ -146,13 +146,14 @@
   .glavni b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .glavni button.aktiven { background: #fff; color: var(--galica); border-color: #fff; }
   .glavni button[aria-expanded=true] { box-shadow: 0 0 0 3px var(--grozd); }
-  .zavihki { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .4rem; margin-top: .6rem; max-width: 44rem; background: #fff; border-radius: 8px; padding: .5rem; }
-  .zavihki button { display: grid; grid-template-columns: 2.4rem 1fr; gap: .7rem; align-items: center; text-align: left; border: 0; border-left: 4px solid transparent; border-radius: 6px; padding: .55rem .6rem; color: var(--zemlja); font-weight: 400; }
-  .zavihki button:hover { background: var(--apno); }
-  .zavihki button[aria-selected=true] { border-left-color: var(--list); background: #e1ecd3; }
-  .zavihki .ik { width: 2.4rem; height: 2.4rem; padding: .45rem; border-radius: 50%; background: var(--galica-t); color: var(--galica); }
-  .zavihki b { display: block; font-size: 1rem; }
-  .zavihki small { display: block; font-size: .82rem; color: #55605c; line-height: 1.3; }
+  /* vrstica strani izbranega menija (zavihki), vodoravno drsenje */
+  .zavihki { display: flex; gap: .4rem; margin-top: .6rem; max-width: 44rem; overflow-x: auto; scrollbar-width: none; padding-bottom: .1rem; }
+  .zavihki button { flex: 0 0 auto; display: inline-flex; gap: .35rem; align-items: center; background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.6); font-size: .85rem; font-weight: 600; padding: .35rem .7rem; }
+  .zavihki button[aria-selected=true] { background: #fff; color: var(--galica); border-color: #fff; }
+  .zavihki .ik { width: 1.1rem; height: 1.1rem; }
+  header.mala .zavihki { margin-top: .35rem; }
+  header.mala .zavihki button { font-size: .78rem; padding: .25rem .55rem; }
+  .ploscica { cursor: pointer; }
   /* domača stran in povezane strani */
   .ploscice { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
   .ploscica { background: #fff; border-radius: 8px; border-top: 6px solid var(--b); padding: .9rem 1rem 1rem; }
@@ -163,8 +164,6 @@
   .cipi { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
   .cipi button { display: inline-flex; gap: .35rem; align-items: center; font-size: .85rem; padding: .35rem .6rem; }
   .cipi .ik { width: 1.1rem; height: 1.1rem; }
-  .sorodne { padding: 1.2rem 0 .4rem; }
-  .sorodne h2 { font-size: 1rem; margin-bottom: .6rem; }
   .zavihki[hidden] { display: none; }
   .kol-skupina h3 a { font-size: .85rem; font-weight: 600; margin-left: .4rem; color: var(--galica); }
   .meseci { display: flex; gap: .35rem; overflow-x: auto; padding-bottom: .4rem; margin: 1rem 0 0; }
@@ -263,6 +262,9 @@
   details.korak > summary::after { content: "−"; flex: 0 0 2rem; height: 2rem; line-height: 1.8rem; text-align: center; border: 2px solid var(--galica); border-radius: 50%; color: var(--galica); font-weight: 800; font-size: 1.2rem; }
   details.korak:not([open]) > summary::after { content: "+"; }
   details.korak[open] > summary { margin-bottom: 1rem; }
+  main:has(> details.poglavje) { padding-top: 0; padding-bottom: 0; }
+  details.poglavje { background: #fff; border-radius: 8px; padding: 1rem; margin: .8rem 0 0; }
+  details.poglavje > summary h2 { font-size: 1.3rem; }
   .skrij-meni { margin: 0 0 .8rem; padding: 0; border: 0; }
   .skrij-meni label { display: flex; gap: .5rem; align-items: center; font-weight: 400; margin: 0; padding: .3rem 0; }
   .skrij-meni label:first-child { font-weight: 700; }
@@ -1149,7 +1151,6 @@
 </main>
 
 <footer>
-  <nav class="sorodne" id="sorodne" aria-label="Povezane strani"></nav>
   <p id="nogaTrta"><strong>Podatki so okvirni in služijo kot primer.</strong> Registracije sredstev se spreminjajo. Pred uporabo preverite register FFS in upoštevajte etiketo sredstva: odmerek, karenco, največje število škropljenj in dovoljene razvojne faze. Roke škropljenj uskladite z obvestili opazovalno-napovedovalne službe.</p>
   <p><span data-sl="Različica">Različica</span>: <span class="razlicica"></span></p>
 </footer>
@@ -2436,6 +2437,11 @@ function prikaziGnoj(p) {
 
 /* --- glavni meni (vinograd, sadovnjak, vrt, njiva) in podstrani --- */
 const NASLOVI = {
+  'vin-pri': ['Priročnik za vinograd', 'Gnojenje, rez trte, prenova vinograda in kletarjenje. Tapnite poglavje.'],
+  'sad-pri': ['Priročnik za sadovnjak', 'Gnojenje, rez in sadne vrste. Tapnite poglavje.'],
+  'vrt-pri': ['Priročnik za vrt', 'Gnojenje, vrtnine in zelišča. Tapnite poglavje.'],
+  'njiva-pri': ['Priročnik za njivo', 'Gnojenje in poljščine. Tapnite poglavje.'],
+  'ziv-pri': ['Priročnik za živino', 'Brejost in valjenje, obveznosti rejca. Tapnite poglavje.'],
   'vin-kol': ['Koledar opravil v vinogradu', 'Delo in gnojenje po mesecih. Odkljukajte, kar ste naredili.'],
   trta: ['Škropilni svetovalec za vinsko trto', $('podnaslov').textContent],
   'vin-gnoj': ['Gnojenje vinograda', 'Kdaj in koliko gnojil za vašo površino.'],
@@ -2497,6 +2503,10 @@ const PREVOD = {
   "Nastavitve": ["Settings", "Einstellungen", "Postavke", "Impostazioni", "Beállítások"],
   "Še v meniju": ["More in", "Mehr unter", "Još u izborniku", "Altro in", "További:"],
   "Koledar opravil": ["Task calendar", "Arbeitskalender", "Kalendar radova", "Calendario lavori", "Munkanaptár"],
+  "Koledar": ["Calendar", "Kalender", "Kalendar", "Calendario", "Naptár"],
+  "Varstvo": ["Protection", "Pflanzenschutz", "Zaštita", "Difesa", "Növényvédelem"],
+  "Zdravje": ["Health", "Gesundheit", "Zdravlje", "Salute", "Egészség"],
+  "Priročnik": ["Handbook", "Handbuch", "Priručnik", "Manuale", "Kézikönyv"],
   "Škropilni svetovalec": ["Spraying advisor", "Spritzberater", "Savjetnik za prskanje", "Consulente trattamenti", "Permetezési tanácsadó"],
   "Gnojenje": ["Fertilising", "Düngung", "Gnojidba", "Concimazione", "Trágyázás"],
   "Rez trte": ["Vine pruning", "Rebschnitt", "Rezidba loze", "Potatura della vite", "Szőlőmetszés"],
@@ -2648,39 +2658,48 @@ const imeLokacije = () => NAST.kraj === 'GPS' ? `${T('Moja lokacija')} (${najbli
 /* glavni meniji in podstrani: [ključ, glavni meni, ikona, ime v podmeniju, kratek opis, plošča, področje] */
 const MENIJI = { vin: ['Vinograd', '#5a2444'], sad: ['Sadovnjak', '#b5452b'], vrt: ['Vrt', '#5e7f2e'], njiva: ['Njiva', '#a07a1c'], ziv: ['Živina', '#7a5230'] };
 const STRANI = [
-  ['vin-kol', 'vin', 'kol', 'Koledar opravil', 'Delo in gnojenje po mesecih, s kljukicami', 'sezona', 'vin'],
-  ['trta', 'vin', 'skr', 'Škropilni svetovalec', 'Faza trte, sredstva, odmerki, dnevnik, koledar bolezni', 'trta'],
+  ['vin-kol', 'vin', 'kol', 'Koledar', 'Delo in gnojenje po mesecih, s kljukicami', 'sezona', 'vin'],
+  ['trta', 'vin', 'skr', 'Varstvo', 'Faza trte, sredstva, odmerki, dnevnik, koledar bolezni', 'trta'],
   ['vin-gnoj', 'vin', 'gnoj', 'Gnojenje', 'Kdaj in koliko gnojil za vašo površino', 'gnoj', 'vin'],
   ['rez', 'vin', 'rez', 'Rez trte', 'Zimska rez po Guyotu s skicami', 'rez'],
   ['obnova', 'vin', 'obnova', 'Prenova vinograda', 'Pomlajevanje in nadomeščanje trsov', 'obnova'],
   ['klet', 'vin', 'klet', 'Kletarjenje', 'Sladkor, žveplanje, postopek, etikete, obveznosti', 'klet'],
-  ['sad-kol', 'sad', 'kol', 'Koledar opravil', 'Delo, sajenje, obiranje, varstvo, gnojenje', 'sezona', 'sad'],
-  ['sad-bol', 'sad', 'bol', 'Škropljenje in bolezni', 'Kdaj je nevarnost največja in kaj narediti', 'bolezni', 'sad'],
+  ['vin-pri', 'vin', 'baza', 'Priročnik', 'Gnojenje, rez, prenova, kletarjenje'],
+  ['sad-kol', 'sad', 'kol', 'Koledar', 'Delo, sajenje, obiranje, varstvo, gnojenje', 'sezona', 'sad'],
+  ['sad-bol', 'sad', 'bol', 'Varstvo', 'Kdaj je nevarnost največja in kaj narediti', 'bolezni', 'sad'],
   ['sad-gnoj', 'sad', 'gnoj', 'Gnojenje', 'Kdaj in kako gnojiti sadno drevje', 'gnoj', 'sad'],
   ['sad-rez', 'sad', 'rez', 'Rez in obrezovanje', 'Slikovno za drevesa in jagodičevje', 'sadrez'],
   ['sad-baza', 'sad', 'baza', 'Sadne vrste', 'Sajenje, obiranje, razdalje, nasveti', 'baza', 'sad'],
-  ['vrt-kol', 'vrt', 'kol', 'Koledar opravil', 'Setev, sajenje, pobiranje, varstvo, gnojenje', 'sezona', 'vrt'],
-  ['vrt-bol', 'vrt', 'bol', 'Škropljenje in bolezni', 'Kdaj je nevarnost največja in kaj narediti', 'bolezni', 'vrt'],
+  ['sad-pri', 'sad', 'baza', 'Priročnik', 'Gnojenje, rez, sadne vrste'],
+  ['vrt-kol', 'vrt', 'kol', 'Koledar', 'Setev, sajenje, pobiranje, varstvo, gnojenje', 'sezona', 'vrt'],
+  ['vrt-bol', 'vrt', 'bol', 'Varstvo', 'Kdaj je nevarnost največja in kaj narediti', 'bolezni', 'vrt'],
   ['vrt-gnoj', 'vrt', 'gnoj', 'Gnojenje', 'Kompost, porabniki hranil, kolobar', 'gnoj', 'vrt'],
   ['vrt', 'vrt', 'baza', 'Vrtnine in zelišča', 'Setev, sajenje in razdalje', 'vrt'],
-  ['njiva-kol', 'njiva', 'kol', 'Koledar opravil', 'Delo, setev, spravilo, varstvo, gnojenje', 'sezona', 'njiva'],
-  ['njiva-bol', 'njiva', 'bol', 'Škropljenje in bolezni', 'Kdaj je nevarnost največja in kaj narediti', 'bolezni', 'njiva'],
+  ['vrt-pri', 'vrt', 'baza', 'Priročnik', 'Gnojenje, vrtnine in zelišča'],
+  ['njiva-kol', 'njiva', 'kol', 'Koledar', 'Delo, setev, spravilo, varstvo, gnojenje', 'sezona', 'njiva'],
+  ['njiva-bol', 'njiva', 'bol', 'Varstvo', 'Kdaj je nevarnost največja in kaj narediti', 'bolezni', 'njiva'],
   ['njiva-gnoj', 'njiva', 'gnoj', 'Gnojenje', 'Hlevski gnoj, dušik, kolobar', 'gnoj', 'njiva'],
   ['njiva-baza', 'njiva', 'baza', 'Poljščine', 'Setev, spravilo, razdalje, nasveti', 'baza', 'njiva'],
-  ['ziv-kol', 'ziv', 'kol', 'Koledar opravil', 'Opravila v hlevu in kokošnjaku po mesecih', 'sezona', 'ziv'],
+  ['njiva-pri', 'njiva', 'baza', 'Priročnik', 'Gnojenje, poljščine'],
+  ['ziv-kol', 'ziv', 'kol', 'Koledar', 'Opravila v hlevu in kokošnjaku po mesecih', 'sezona', 'ziv'],
   ['ziv-rod', 'ziv', 'rod', 'Brejost in valjenje', 'Izračun datuma telitve, prasitve, izvalitve', 'rod'],
-  ['ziv-zdr', 'ziv', 'bol', 'Zdravje in preventiva', 'Biovarnost, znaki bolezni, kdaj veterinar', 'zzdr'],
-  ['ziv-obv', 'ziv', 'klet', 'Obveznosti rejca', 'Vpis v evidenco, označevanje, stalež', 'zobv']
+  ['ziv-zdr', 'ziv', 'bol', 'Zdravje', 'Biovarnost, znaki bolezni, kdaj veterinar', 'zzdr'],
+  ['ziv-obv', 'ziv', 'klet', 'Obveznosti rejca', 'Vpis v evidenco, označevanje, stalež', 'zobv'],
+  ['ziv-pri', 'ziv', 'baza', 'Priročnik', 'Brejost in valjenje, obveznosti rejca']
 ];
 NASLOVI.dnevnik = ['Dnevnik', 'Vsi zapisi na enem mestu: dela, pridelek, stroški, škropljenja. S tiskom in statistiko.'];
 NASLOVI.domov = ['Svetovalec za vinograd, sadovnjak, vrt, njivo in živino', 'Kaj je na vrsti ta mesec. Tapnite meni za podrobnosti.'];
 const STRAN = Object.fromEntries(STRANI.map(r => [r[0], r]));
+/* Priročnik: ena stran s poglavji (strani, ki niso več v vrstici zavihkov) */
+const PRIROCNIK = { 'vin-pri': ['vin-gnoj', 'rez', 'obnova', 'klet'], 'sad-pri': ['sad-gnoj', 'sad-rez', 'sad-baza'], 'vrt-pri': ['vrt-gnoj', 'vrt'],
+  'njiva-pri': ['njiva-gnoj', 'njiva-baza'], 'ziv-pri': ['ziv-rod', 'ziv-obv'] };
+const POGLAVJE = Object.fromEntries(Object.entries(PRIROCNIK).flatMap(([t, c]) => c.map(x => [x, t])));
 /* skriti meniji in strani (Nastavitve): meni je viden, če ni skrit in ima vsaj eno vidno stran */
 const vidna = t => !NAST.skrij.includes(t) && !NAST.skrij.includes(STRAN[t][1]);
-const strani = g => STRANI.filter(r => r[1] === g && vidna(r[0]));
+const strani = g => STRANI.filter(r => r[1] === g && !POGLAVJE[r[0]] && vidna(r[0]) && (!PRIROCNIK[r[0]] || PRIROCNIK[r[0]].some(vidna)));
 const vidniMeniji = () => Object.entries(MENIJI).filter(([g]) => strani(g).length);
 const gumbStrani = (t, cel) => { const [, , ik, ime, opis] = STRAN[t];
-  return `<button data-t="${t}"${cel ? ' role="tab"' : ''}>${ikona(ik)}${cel ? `<span><b>${T(ime)}</b><small>${T(opis)}</small></span>` : T(ime)}</button>`; };
+  return `<button data-t="${t}"${cel ? ' role="tab"' : ''} title="${T(opis)}">${ikona(ik)}${T(ime)}</button>`; };
 NASLOVI.nastavitve = ['Nastavitve', 'Jezik, lokacija, vreme, velikost pisave, prikaz menijev in podatki.'];
 
 $('domovGumb').innerHTML = ikona('domov');
@@ -2692,18 +2711,18 @@ zgradiGlavni();
 $('nastGumb').innerHTML = ikona('nast');
 $('nastGumb').onclick = () => zavihek('nastavitve');
 let odprt = '';
-function podmeni(g) {   // odpre podmeni glavnega menija g ali ga zapre ('')
+function podmeni(g) {   // vrstica strani menija g pod glavnimi meniji ('' = skrita)
   odprt = g;
-  $('glavni').querySelectorAll('button').forEach(b => b.setAttribute('aria-expanded', b.dataset.g === g));
   $('podmeni').hidden = !g;
-  if (g) $('podmeni').innerHTML = strani(g).map(r => gumbStrani(r[0], true)).join('');
-  $('podmeni').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === trenutna));
+  $('podmeni').innerHTML = g ? strani(g).map(r => gumbStrani(r[0], true)).join('') : '';
+  const iz = $('podmeni').querySelector(`[data-t="${trenutna}"]`);
+  if (iz) { iz.setAttribute('aria-selected', 'true'); iz.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
 }
-$('glavni').onclick = e => { const b = e.target.closest('button'); if (b) podmeni(odprt === b.dataset.g ? '' : b.dataset.g); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && odprt) podmeni(''); });
+/* glavni meni odpre prvo stran menija (koledar opravil), ostale strani so v vrstici pod njim */
+$('glavni').onclick = e => { const b = e.target.closest('button'); if (b) { zavihek(strani(b.dataset.g)[0][0]); scrollTo(0, 0); } };
 /* vsak gumb z data-t (podmeni, domača stran, povezane strani) odpre to stran */
 document.addEventListener('click', e => {
-  const b = e.target.closest('button[data-t]');
+  const b = e.target.closest('[data-t]');
   if (b) { zavihek(b.dataset.t); if (!b.closest('header')) scrollTo(0, 0); }
 });
 
@@ -2807,22 +2826,14 @@ function prikaziDomov() {
       const nev = BOL[g].filter(b => b[2][m] > 0).map(b => b[0]);
       t = nev.length ? `${T('Pazite na')}: <strong>${nev.slice(0, 3).join(', ')}</strong>${nev.length > 3 ? ' …' : ''}.` : T('Ni večje nevarnosti bolezni in škodljivcev.');
     }
-    return `<article class="ploscica" style="--b:${barva}"><button data-t="${strani(g)[0][0]}">${ikona(g)}${T(ime)}</button>
-      <p><span class="stevec">${n}</span> ${NAST.jezik === 'sl' ? `${['opravil', 'opravilo', 'opravili', 'opravila', 'opravila'][n % 100] || 'opravil'} v mesecu ${MESEC[m]}` : `${T('opravil v mesecu')} ${new Date(2026, m, 1).toLocaleString(LOC(), { month: 'long' })}`}</p><p>${t}</p>
-      <ul class="cipi">${strani(g).map(r => `<li>${gumbStrani(r[0])}</li>`).join('')}</ul></article>`;
+    return `<article class="ploscica" style="--b:${barva}" data-t="${strani(g)[0][0]}"><button data-t="${strani(g)[0][0]}">${ikona(g)}${T(ime)}</button>
+      <p><span class="stevec">${n}</span> ${NAST.jezik === 'sl' ? `${['opravil', 'opravilo', 'opravili', 'opravila', 'opravila'][n % 100] || 'opravil'} v mesecu ${MESEC[m]}` : `${T('opravil v mesecu')} ${new Date(2026, m, 1).toLocaleString(LOC(), { month: 'long' })}`}</p><p>${t}</p></article>`;
   }).join('');
 }
 
 let trenutna = '';
-function zavihek(t) {
-  t = STARE[t] || t;
-  const POSEBNE = { domov: 'domov', dnevnik: 'dnevnik-str', nastavitve: 'nastavitve-str' };   // strani zunaj glavnih menijev
-  if (!POSEBNE[t] && !STRAN[t]) t = 'domov';
-  trenutna = t;
-  const [, g, , , , plosca, p] = STRAN[t] || [t, '', '', '', '', POSEBNE[t]];
-  document.querySelectorAll('[role=tabpanel]').forEach(x => x.hidden = x.id !== plosca);
-  $('glavni').querySelectorAll('button').forEach(b => b.classList.toggle('aktiven', b.dataset.g === g));
-  podmeni('');
+/* izris vsebine plošče, ki jo je treba ob odprtju osvežiti */
+function prikaziPlosco(plosca, p) {
   if (plosca === 'sezona') { kolPodrocje = p; prikaziKoledar(); }
   if (plosca === 'bolezni') prikaziBolezni(p);
   if (plosca === 'gnoj') prikaziGnoj(p);
@@ -2831,10 +2842,30 @@ function zavihek(t) {
   if (plosca === 'nastavitve-str') prikaziNastavitve();
   if (plosca === 'dnevnik-str') prikaziZapise();
   if (plosca === 'zobv' || plosca === 'klet') document.querySelectorAll(`#${plosca} .rok`).forEach(r => r.innerHTML = gumbKoledar(r.dataset.n, naslednjiRok(+r.dataset.m, +r.dataset.d)));
+}
+function zavihek(t) {
+  t = STARE[t] || t;
+  let pogl = '';   // stara povezava na poglavje odpre priročnik s tem poglavjem
+  if (POGLAVJE[t]) { pogl = t; t = POGLAVJE[t]; }
+  const POSEBNE = { domov: 'domov', dnevnik: 'dnevnik-str', nastavitve: 'nastavitve-str' };   // strani zunaj glavnih menijev
+  if (!POSEBNE[t] && !STRAN[t]) t = 'domov';
+  trenutna = t;
+  const [, g, , , , plosca, p] = STRAN[t] || [t, '', '', '', '', POSEBNE[t]];
+  const pri = (PRIROCNIK[t] || []).filter(vidna), plosce = pri.length ? pri.map(c => STRAN[c][5]) : [plosca];
+  document.querySelectorAll('[role=tabpanel]').forEach(x => x.hidden = !plosce.includes(x.id));
+  pri.forEach(c => {   // poglavja po vrsti, vsako zaprto razen izbranega
+    const m = $(STRAN[c][5]);
+    document.querySelector('footer').before(m);
+    m.querySelector('.pogl-naslov').textContent = T(STRAN[c][3]);
+    m.querySelector('details.poglavje').open = c === pogl;
+    prikaziPlosco(STRAN[c][5], STRAN[c][6]);
+  });
+  if (!pri.length) prikaziPlosco(plosca, p);
+  if (pogl) setTimeout(() => $(STRAN[pogl][5]).scrollIntoView(), 50);
+  $('glavni').querySelectorAll('button').forEach(b => b.classList.toggle('aktiven', b.dataset.g === g));
   $('dnevGumb').classList.toggle('aktiven', t === 'dnevnik');
   $('nastGumb').classList.toggle('aktiven', t === 'nastavitve');
-  /* povezane strani: ostale strani istega menija in domov */
-  $('sorodne').innerHTML = g ? `<h2>${T('Še v meniju')} ${T(MENIJI[g][0])}</h2><ul class="cipi">${strani(g).filter(r => r[0] !== t).map(r => `<li>${gumbStrani(r[0])}</li>`).join('')}<li><button data-t="domov">${ikona('domov')}${T('Domov')}</button></li></ul>` : '';
+  podmeni(g);
   $('nogaTrta').hidden = t !== 'trta';
   [$('naslov').textContent, $('podnaslov').textContent] = NASLOVI[t].map(T);
   document.title = T(NASLOVI[t][0]);
@@ -2945,6 +2976,13 @@ async function prikaziVreme() {
 }
 uporabiPisavo(); uporabiJezik();
 $('bolDatum').value = $('bolDatum').max = isoDanes();
+new Set(Object.values(PRIROCNIK).flat().map(c => STRAN[c][5])).forEach(id => {   // vsebina plošče v eno zložljivo poglavje
+  const m = $(id), d = document.createElement('details');
+  d.className = 'korak poglavje';
+  d.innerHTML = '<summary><h2 class="pogl-naslov"></h2></summary>';
+  while (m.firstChild) d.appendChild(m.firstChild);
+  m.appendChild(d);
+});
 prikaziZdaj(); prikaziProgram(); nastaviVodo(); izracun(); prikaziVinBol();   // Zdaj izbere fazo po datumu
 
 const oznaka = () => location.hash.slice(1) || 'domov';
