@@ -435,7 +435,7 @@
     </ul>
   </section>
 
-  <section>
+  <section id="rezNamizne">
     <h2>Namizne sorte (npr. Toidan)</h2>
     <ul style="margin:0; padding-left:1.1rem">
       <li>Pri namiznem grozdju šteje velikost in lepota grozdov. Raje pustite 6–8 očes na šparonu kot 10 ali več.</li>
@@ -635,10 +635,7 @@
     </div>
     <p class="namig" id="koledarOpis" style="font-weight:600; color:inherit"></p>
     <p class="namig">Kliknite vrstico bolezni za sredstva (korak 2).</p>
-    <p class="namig">Višina krivulje pomeni nevarnost okužbe. Termini so okvirni in se razlikujejo po legi, sorti in letu. Črtkana črta označuje današnji dan. <strong>Kliknite mesec ali fazo v koledarju za opravila.</strong></p>
-
-    <div class="izid" id="opravila" style="margin-top:.6rem"></div>
-    <p class="namig" style="margin-bottom:1.2rem">Puščica → pomeni količino za vašo površino. Gnojite po analizi tal (vsaj vsakih 5 let). Na leto največ 60 kg dušika na ha, naenkrat največ 50 kg, vključno z organskimi gnojili (vir: Tehnološka navodila za integrirano pridelavo grozdja, MKGP). Količine so za dobro založena tla (razred C) in pridelek 5–10 t/ha. Vsebnost hranil preverite na embalaži gnojila.</p>
+    <p class="namig">Višina krivulje pomeni nevarnost okužbe. Termini so okvirni in se razlikujejo po legi, sorti in letu. Črtkana črta označuje današnji dan. <strong>Kliknite mesec za opravila v Koledarju.</strong></p>
 
     <script>
     /* a in b: začetek in konec faze v mesecih (0 = 1. januar, 12 = 31. december); uporablja tudi okence »Kaj je zdaj« */
@@ -836,7 +833,7 @@
 
   <section>
     <h2>Postopek po korakih</h2>
-    <details><summary>Belo vino</summary><ol>
+    <details id="kletBelo"><summary>Belo vino</summary><ol>
       <li>Trgajte zdravo grozdje v hladnem delu dneva. Takoj ga predelajte.</li>
       <li>Grozdje razpecljajte in zdrozgajte, nato stisnite. Mošt zaščitite pred zrakom (žveplanje glede na zdravje grozdja).</li>
       <li>Mošt pustite 12–24 ur, da se razsluzi, nato ga odtočite z usedline.</li>
@@ -846,7 +843,7 @@
       <li>Pozimi bistrenje in stabilizacija na mrazu, pretoki po potrebi.</li>
       <li>Polnjenje spomladi, ko je vino bistro in stabilno.</li>
     </ol></details>
-    <details><summary>Rdeče vino</summary><ol>
+    <details id="kletRdece"><summary>Rdeče vino</summary><ol>
       <li>Trgajte, ko so pečke rjave in kožica dobro obarvana.</li>
       <li>Grozdje razpecljajte in zdrozgajte. Drozga vre skupaj s kožicami.</li>
       <li>Vsaj dvakrat na dan potopite klobuk (kožice na vrhu), da ne splesni in da se izloči barva.</li>
@@ -1054,6 +1051,11 @@
     <p class="namig" data-sl="Vremenska napoved: Open-Meteo (podatki za lokacijo, osveženi vsake 3 ure)."></p>
   </section>
   <section>
+    <h2 data-sl="Kaj pridelujete in redite">Kaj pridelujete in redite</h2>
+    <p class="namig" style="margin:0 0 .8rem" data-sl="Koledar, varstvo, priročnik in domača stran prikažejo samo to, kar označite.">Koledar, varstvo, priročnik in domača stran prikažejo samo to, kar označite.</p>
+    <div id="nImam"></div>
+  </section>
+  <section>
     <h2 data-sl="Skrij menije in strani">Skrij menije in strani</h2>
     <p class="namig" style="margin:0 0 .8rem" data-sl="Označite, česa ne želite videti. Skrito lahko kadar koli znova prikažete tukaj."></p>
     <div id="nSkrij"></div>
@@ -1129,19 +1131,7 @@
 <main id="sezona" role="tabpanel" hidden>
   <section>
     <h2 id="kolNaslov">Koledar in opravila po mesecih</h2>
-    <fieldset class="izbor" id="kolIzbor">
-      <legend id="kolLegenda">Kaj imate na vrtu</legend>
-      <label><input type="checkbox" value="rast" checked> Rastlinjak</label>
-      <label><input type="checkbox" value="greda" checked> Visoka greda</label>
-      <label><input type="checkbox" value="notri" checked> Sadike v hiši</label>
-      <label><input type="checkbox" value="zel" checked> Zelišča</label>
-      <label><input type="checkbox" value="per" checked> Perutnina</label>
-      <label><input type="checkbox" value="pras" checked> Prašiči</label>
-      <label><input type="checkbox" value="gov" checked> Govedo</label>
-      <label><input type="checkbox" value="drob" checked> Ovce in koze</label>
-      <label><input type="checkbox" value="kun" checked> Kunci</label>
-      <label><input type="checkbox" value="ceb" checked> Čebele</label>
-    </fieldset>
+    <p class="namig" style="margin-top:0">Prikazano je, kar ste izbrali v Nastavitvah (sorte, sadne vrste, vrt, poljščine, živali). <button data-t="nastavitve" type="button">Spremeni</button></p>
     <div class="graf" id="kolGraf"></div>
     <p class="namig" id="kolLega" hidden></p>
     <div class="meseci" id="kolMeseci"></div>
@@ -1385,14 +1375,8 @@ const OPRAVILA = [
   ['Mirovanje.', 'Prepovedano.']
 ];
 const MESEC = ['januar', 'februar', 'marec', 'april', 'maj', 'junij', 'julij', 'avgust', 'september', 'oktober', 'november', 'december'];
-let izbranMesec = new Date().getMonth();
-function prikaziOpravila() {
-  const pov = +$('pov').value, [o, g, gn] = OPRAVILA[izbranMesec];
-  $('opravila').innerHTML = `<h3 style="margin-top:0">Opravila: ${MESEC[izbranMesec]}${izbranMesec === new Date().getMonth() ? ' (ta mesec)' : ''}</h3>
-    <p style="margin:0 0 .5rem">${o}</p><p style="margin:0"><span style="color:var(--list); font-weight:700">Gnojenje:</span> ${g}${(gn || []).map(([ime, kg]) =>
-      `<br>• ${ime}: okoli ${kg} kg/ha${pov > 0 ? ` → <strong>${st(kg * pov)} kg</strong>` : ''}`).join('')}</p>`;
-}
-document.addEventListener('mesec', e => { izbranMesec = e.detail; prikaziOpravila(); });
+/* klik na mesec v koledarju bolezni odpre Koledar vinograda za ta mesec */
+document.addEventListener('mesec', e => { kolMesec = e.detail; zavihek('vin-kol'); scrollTo(0, 0); });
 
 /* --- kalkulator --- */
 function nastaviVodo() {
@@ -1484,7 +1468,6 @@ const rokiHtml = (sez, podrocje) => sez.length ? `<ul class="roki">${sez.map(x =
 /* --- povezave med deli strani --- */
 $('faze').addEventListener('change', () => { prikaziProgram(); prikaziVinBol(); nastaviVodo(); izracun(); });
 ['pov', 'voda', 'rezervoar', 'odm', 'enota', 'vrsta', 'visina'].forEach(id => $(id).addEventListener('input', izracun));
-$('pov').addEventListener('input', prikaziOpravila);
 
 /* --- kaj je zdaj: faza po današnjem datumu (okvirno, po koledarju) --- */
 function prikaziZdaj() {
@@ -1506,7 +1489,7 @@ function prikaziZdaj() {
 }
 
 $('datumSkr').value = $('datumSkr').max = isoDanes();
-prikaziOpravila();   // Zdaj, program in kartice se izrišejo na koncu skripte, ko so naloženi vsi podatki
+// Zdaj, program in kartice se izrišejo na koncu skripte, ko so naloženi vsi podatki
 
 /* --- vsak razdelek z naslovom (h2) se razširi in skrči s tapom na naslov; stanje si zapomni telefon --- */
 document.querySelectorAll('main > section').forEach((sec, i) => {
@@ -1733,8 +1716,9 @@ let kolMesec = new Date().getMonth();
 
 /* opravila skupine v mesecu: [[oznaka, besedilo], ...], brez praznih (—) */
 function kolOpravila(k, m) {
-  const imena = (b, i) => BAZA[b].filter(r => r[i].includes(m)).map(r => r[0].toLowerCase()).join(', ');
-  const o = k === 'vin' ? [['Delo', OPRAVILA[m][0]], ['Gnojenje', OPRAVILA[m][1]], ['Klet', KLET[m]], ...varstvo('vin', m)]
+  const imena = (b, i) => BAZA[b].filter(r => imam(b, r[0]) && r[i].includes(m)).map(r => r[0].toLowerCase()).join(', ');
+  const o = k === 'vin' ? [['Delo', OPRAVILA[m][0]], ...(SORTE_KOL[m] || []).filter(([v]) => imam('vin', v)).map(([v, t]) => ['Sorte', t]),
+      ['Gnojenje', OPRAVILA[m][1]], ['Klet', imam('vin', 'bele') || imam('vin', 'rdece') ? KLET[m] : ''], ...varstvo('vin', m)]
     : k === 'sad' ? [['Delo', SADOVNJAK[m]], ['Sajenje', imena('sad', 2)], ['Obiramo', imena('sad', 3)], ...varstvo('sad', m), ['Gnojenje', gnojenje('sad', m)]]
     : k === 'njiva' ? [['Delo', NJIVA[m]], ['Setev in sajenje', imena('njiva', 2)], ['Spravilo', imena('njiva', 3)], ...varstvo('njiva', m), ['Gnojenje', gnojenje('njiva', m)]]
     : k === 'vrtvar' ? [...varstvo('vrt', m), ['Gnojenje', gnojenje('vrt', m)]]
@@ -1744,11 +1728,17 @@ function kolOpravila(k, m) {
     : VRT[m][k].map((t, i) => [VRT_STOLPCI[i], t]);
   return o.filter(([, t]) => t && t !== '—' && t !== 'Prepovedano.');
 }
+/* opravila glede na izbrane sorte trte (Nastavitve). Karenci za vinsko in namizno grozdje: glejte FFS (npr. folpet 35 in 56 dni). */
+const SORTE_KOL = {
+  7: [['zgodnje', 'Zgodnje sorte: spremljajte zrelost (sladkor), trgatev je lahko že konec avgusta ali v začetku septembra. Upoštevajte karence.'],
+    ['namizne', 'Namizno grozdje obirajte sproti, ko dozori. Pri nekaterih sredstvih je karenca za namizno grozdje daljša kot za vinsko (glejte etiketo).']],
+  9: [['pozne', 'Pozne sorte: trgatev v oktobru, ko dosežejo zrelost. Ob deževju pazite na sivo plesen.']]
+};
 /* vrsta dela za dnevnik iz oznake opravila v koledarju */
 const vrstaDela = (n, k) => /Gnoj/.test(n) ? 'Gnojenje' : /Sej|Sad|Setev|Sajenje/.test(n) ? 'Setev in sajenje' : /Obir|Pobir|Sprav/.test(n) ? 'Pobiranje in pridelek'
   : k === 'ziv' || KOL_ZIV.includes(k) ? 'Krmljenje in živali' : 'Drugo';
 /* varstvo v mesecu iz koledarja bolezni: najprej največja nevarnost */
-const varstvo = (p, m) => BOL[p].filter(b => b[2][m] > 0).sort((a, b) => b[2][m] - a[2][m])
+const varstvo = (p, m) => bolMoje(p).filter(b => b[2][m] > 0).sort((a, b) => b[2][m] - a[2][m])
   .map(([ime, kje, n, kaj]) => [`Varstvo${n[m] === '2' ? ' (največja nevarnost)' : ''}: ${ime}`, kaj]);
 /* gnojenje v mesecu: obdobja »Februar–april« iz preglednice GNOJ */
 const gnojenje = (p, m) => GNOJ[p].kdaj.filter(([k]) => {
@@ -1766,11 +1756,6 @@ $('kolMeseci').addEventListener('click', e => {
   if (e.target.dataset.m === undefined) return;
   kolMesec = +e.target.dataset.m;
   prikaziKoledar();
-});
-$('kolIzbor').querySelectorAll('input').forEach(c => c.checked = kol.izbor.includes(c.value));
-$('kolIzbor').addEventListener('change', () => {
-  kol.izbor = [...$('kolIzbor').querySelectorAll('input:checked')].map(c => c.value);
-  kolShrani(); prikaziKoledar();
 });
 $('kolSeznam').addEventListener('change', e => {
   const id = e.target.dataset.id;
@@ -1791,13 +1776,13 @@ function grafVrstice(p) {
   if (p === 'ziv') return [];   // živina: brez letnega grafa
   const m12 = f => [...Array(12).keys()].filter(f);
   const vrt = k => [KOL_IME[k], bazaTrak(m12(m => VRT[m][k][0] !== '—' || VRT[m][k][1] !== '—'), m12(m => VRT[m][k][2] !== '—'))];
-  const bol = BOL[p] ? [['Bolezni in škodljivci', BOL[p].map(([ime, , n]) => [ime, [...n].map(x => `<span class="n${x}"></span>`).join('')])]] : [];
+  const bol = BOL[p] ? [['Bolezni in škodljivci', bolMoje(p).map(([ime, , n]) => [ime, [...n].map(x => `<span class="n${x}"></span>`).join('')])]] : [];
   const gn = p === 'vin' ? m12(m => !['—', 'Prepovedano.', 'Prepovedano do 15. 2.'].includes(OPRAVILA[m][1])) : m12(m => gnojenje(p, m));
   const g = [['Gnojenje', [...Array(12).keys()].map(m => `<span class="${gn.includes(m) ? 'g' : ''}"></span>`).join('')]];
   if (p === 'vin') return [['Vinograd', [['Zimska rez', bazaTrak([], [0, 1, 2]).replace(/class="p"/g, 'class="g"')],
-      ['Škropljenje', bazaTrak([3, 4, 5, 6, 7], [])], ['Trgatev', bazaTrak([], [8, 9])], ['Klet: vrenje', bazaTrak([8, 9], [])], ['Klet: polnjenje', bazaTrak([], [2, 3, 4])], g[0]]], ...bol];
-  if (p === 'vrt') return [['Setev, sajenje in pobiranje', KOL_VRT.filter(k => k === 'rast' || k === 'greda').map(vrt)], ...bol, ['Gnojenje', g]];
-  return [[p === 'sad' ? 'Sajenje in obiranje' : 'Setev in spravilo', BAZA[p].map(([ime, , a, b]) => [ime, bazaTrak(a, b)])], ...bol, ['Gnojenje', g]];
+      ['Škropljenje', bazaTrak([3, 4, 5, 6, 7], [])], ['Trgatev', bazaTrak([], imam('vin', 'zgodnje') || imam('vin', 'pozne') ? [...(imam('vin', 'zgodnje') ? [7] : []), 8, ...(imam('vin', 'pozne') ? [9] : [])] : [8, 9])], ...(imam('vin', 'bele') || imam('vin', 'rdece') ? [['Klet: vrenje', bazaTrak([8, 9], [])], ['Klet: polnjenje', bazaTrak([], [2, 3, 4])]] : []), g[0]]], ...bol];
+  if (p === 'vrt') return [['Setev, sajenje in pobiranje', KOL_VRT.filter(k => (k === 'rast' || k === 'greda') && imam('vrt', k)).map(vrt)], ...bol, ['Gnojenje', g]];
+  return [[p === 'sad' ? 'Sajenje in obiranje' : 'Setev in spravilo', BAZA[p].filter(r => imam(p, r[0])).map(([ime, , a, b]) => [ime, bazaTrak(a, b)])], ...bol, ['Gnojenje', g]];
 }
 function prikaziGraf(p, m) {
   $('kolGraf').hidden = !grafVrstice(p).length;
@@ -1819,10 +1804,8 @@ function prikaziKoledar() {
   $('kolMeseci').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === m));
   prikaziGraf(kolPodrocje, m);
   let vse = 0, narejeno = 0, html = '';
-  const p = kolPodrocje, sk = KOL_SKUP[p], izbor = sk ? [...sk[0].filter(k => kol.izbor.includes(k)), sk[1]] : [p];
-  $('kolIzbor').hidden = !sk;
+  const p = kolPodrocje, sk = KOL_SKUP[p], izbor = sk ? [...sk[0].filter(k => imam(p, k)), sk[1]] : [p];
   $('kolLega').hidden = !NAST.regija; $('kolLega').textContent = NAST.regija ? `${imeLokacije()}: ${T(LEGA[NAST.regija])}` : '';
-  if (sk) { $('kolLegenda').textContent = sk[2]; $('kolIzbor').querySelectorAll('label').forEach(l => l.hidden = !sk[0].includes(l.firstElementChild.value)); }
     izbor.forEach(k => {
     const o = kolOpravila(k, m);
     if (!o.length) return;
@@ -1836,7 +1819,7 @@ function prikaziKoledar() {
   const rk = rokiHtml(roki(p).filter(x => x.d.getMonth() === m));
   if (rk) html = `<div class="kol-skupina"><h3>Roki iz dnevnika</h3>${rk}</div>` + html;
   $('kolSeznam').innerHTML = `<h3 style="margin-top:0">${MESEC[m]}${m === new Date().getMonth() ? ' (ta mesec)' : ''}</h3>` +
-    (vse ? `<p class="napredek">Opravljeno ${narejeno} od ${vse}</p>${html}` : `<p>${p === 'vrt' && !izbor.length ? 'Izberite vsaj eno možnost zgoraj.' : 'Ta mesec ni posebnih opravil.'}</p>`);
+    (vse ? `<p class="napredek">Opravljeno ${narejeno} od ${vse}</p>${html}` : `<p>${p === 'vrt' && !izbor.length ? 'Izberite, kaj imate, v Nastavitvah.' : 'Ta mesec ni posebnih opravil.'}</p>`);
 }
 
 /* ===== BOLEZNI IN ŠKODLJIVCI (sadovnjak, vrt, njiva) =====
@@ -2039,14 +2022,14 @@ function osvezi() {
 }
 const BOL_IME = { sad: 'V sadovnjaku', vrt: 'Na vrtu', njiva: 'Na njivi' };
 function bolZdajIzris(p) {
-  const zdaj = new Date().getMonth(), nevarno = BOL[p].filter(b => b[2][zdaj] > 0).map(b => b[0]), rk = rokiHtml(roki(p));
+  const zdaj = new Date().getMonth(), nevarno = bolMoje(p).filter(b => b[2][zdaj] > 0).map(b => b[0]), rk = rokiHtml(roki(p));
   $('bolZdaj').innerHTML = `<h2>Ta mesec (${MESEC[zdaj]})</h2><p>${nevarno.length ? 'Pazite na: ' + nevarno.join(', ') + '.' : `${BOL_IME[p]} zdaj ni večje nevarnosti bolezni in škodljivcev. Čas za higieno: odstranite okužene ostanke in načrtujte varstvo.`}</p>` +
     (rk ? `<h3>Roki iz dnevnika</h3>${rk}` : '');
 }
 function prikaziBolezni(p) {
   bolP = p;
   bolZdajIzris(p);
-  $('bolSeznam').innerHTML = BOL[p].map(b => bolKartica(p, b, new Date().getMonth())).join('');
+  $('bolSeznam').innerHTML = bolMoje(p).map(b => bolKartica(p, b, new Date().getMonth())).join('');
 }
 
 /* ===== BAZA: sadne vrste in poljščine =====
@@ -2081,15 +2064,14 @@ const bazaTrak = (s, p) => [...'JFMAMJJASOND'].map((c, i) => {
   return `<span class="${a && b ? 'sp' : a ? 's' : b ? 'p' : ''}">${c}</span>`;
 }).join('');
 const mesci = a => a.map(i => MESEC[i]).join(', ');
-function prikaziBazo(p) {
-  if (p !== bazaP || !$('bazaIzbor').options.length) {
-    bazaP = p;
-    $('bazaIzbor').innerHTML = '';
-    BAZA[p].forEach((r, i) => $('bazaIzbor').add(new Option(r[0], i)));
-    $('bazaLabel').textContent = BAZA_IME[p];
-    $('bazaTabela').innerHTML = `<tr><th>${p === 'sad' ? 'Sadna vrsta' : 'Poljščina'}</th><th style="min-width:14rem">Po mesecih</th><th>Razdalja</th></tr>` +
-      BAZA[p].map(([ime, raz, s, pb]) => `<tr><td>${ime}</td><td><div class="trak">${bazaTrak(s, pb)}</div></td><td>${raz}</td></tr>`).join('');
-  }
+function prikaziBazo(p) {   // samo vrste, izbrane v Nastavitvah
+  const v = p === bazaP ? $('bazaIzbor').value : '', moje = BAZA[p].map((r, i) => [r, i]).filter(([r]) => imam(p, r[0]));
+  bazaP = p;
+  $('bazaIzbor').innerHTML = moje.map(([r, i]) => `<option value="${i}"${String(i) === v ? ' selected' : ''}>${r[0]}</option>`).join('');
+  $('bazaLabel').textContent = BAZA_IME[p];
+  $('bazaTabela').innerHTML = `<tr><th>${p === 'sad' ? 'Sadna vrsta' : 'Poljščina'}</th><th style="min-width:14rem">Po mesecih</th><th>Razdalja</th></tr>` +
+    moje.map(([[ime, raz, s, pb]]) => `<tr><td>${ime}</td><td><div class="trak">${bazaTrak(s, pb)}</div></td><td>${raz}</td></tr>`).join('');
+  if (!moje.length) { $('bazaKarta').innerHTML = '<p style="margin:0">V Nastavitvah ni izbrana nobena vrsta.</p>'; return; }
   const [ime, raz, s, pb, opis, bol] = BAZA[p][$('bazaIzbor').value];
   $('bazaKarta').innerHTML = `<h3 style="margin-top:0">${ime}</h3><div class="trak" style="margin-bottom:.8rem">${bazaTrak(s, pb)}</div><dl>
     <dt>${p === 'sad' ? 'Sajenje' : 'Setev ali sajenje'}</dt><dd>${mesci(s)}</dd><dt>${p === 'sad' ? 'Obiranje' : 'Spravilo'}</dt><dd>${mesci(pb)}</dd>
@@ -2378,7 +2360,6 @@ const ROD = [
   ['Puran', 28, 'nasada jajc', 'izvalitev', [[25, 'prenehajte obračati jajca']]],
   ['Prepelica', 17, 'nasada jajc', 'izvalitev', [[14, 'prenehajte obračati jajca']]]
 ];
-ROD.forEach((r, i) => $('rodVrsta').add(new Option(r[0], i)));
 $('rodDatum').value = new Date().toISOString().slice(0, 10);
 const rodDan = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };   // koledarski dnevi, neodvisno od premika ure
 const rodFmt = d => d.toLocaleDateString('sl-SI', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
@@ -2391,9 +2372,15 @@ function prikaziRod() {
     <dt>Do ${kon === 'izvalitev' ? 'izvalitve' : 'tega dne'}</dt><dd>${ostane > 0 ? `še ${ostane} dni` : ostane === 0 ? 'danes' : `pred ${-ostane} dnevi`}</dd>
     ${mej.map(([n, t]) => `<dt>${rodFmt(rodDan(n < 0 ? k : z, n))}</dt><dd style="text-align:left; font-weight:400">${t}</dd>`).join('')}</dl>`;
 }
-$('rodTabela').innerHTML = '<tr><th>Žival</th><th>Trajanje</th></tr>' + ROD.map(([ime, dni, , kon]) => `<tr><td>${ime}</td><td>${dni} dni (${kon})</td></tr>`).join('');
+/* samo živali, izbrane v Nastavitvah (kobila je vedno na voljo) */
+const rodSk = ime => ({ Krava: 'gov', Svinja: 'pras', Ovca: 'drob', Koza: 'drob', Kunka: 'kun', Kobila: '' })[ime] ?? 'per';
+function rodIzbor() {
+  const v = $('rodVrsta').value, moje = ROD.map((r, i) => [r, i]).filter(([r]) => !rodSk(r[0]) || imam('ziv', rodSk(r[0])));
+  $('rodVrsta').innerHTML = moje.map(([r, i]) => `<option value="${i}"${String(i) === v ? ' selected' : ''}>${r[0]}</option>`).join('');
+  $('rodTabela').innerHTML = '<tr><th>Žival</th><th>Trajanje</th></tr>' + moje.map(([[ime, dni, , kon]]) => `<tr><td>${ime}</td><td>${dni} dni (${kon})</td></tr>`).join('');
+  prikaziRod();
+}
 ['rodVrsta', 'rodDatum'].forEach(id => $(id).addEventListener('input', prikaziRod));
-prikaziRod();
 
 /* ===== GNOJENJE ===== */
 const GNOJ = {
@@ -2500,6 +2487,8 @@ const PREVOD = {
   "Živina": ["Livestock", "Tiere", "Stoka", "Bestiame", "Állatok"],
   "Domov": ["Home", "Start", "Početna", "Home", "Kezdőlap"],
   "Dnevnik": ["Diary", "Tagebuch", "Dnevnik", "Diario", "Napló"],
+  "Kaj pridelujete in redite": ["What you grow and raise", "Was Sie anbauen und halten", "Što uzgajate", "Cosa coltivate e allevate", "Mit termeszt és tart"],
+  "Koledar, varstvo, priročnik in domača stran prikažejo samo to, kar označite.": ["The calendar, protection, handbook and home page show only what you tick.", "Kalender, Pflanzenschutz, Handbuch und Startseite zeigen nur, was Sie ankreuzen.", "Kalendar, zaštita, priručnik i početna stranica prikazuju samo ono što označite.", "Calendario, difesa, manuale e pagina iniziale mostrano solo ciò che selezionate.", "A naptár, a növényvédelem, a kézikönyv és a kezdőlap csak azt mutatja, amit bejelöl."],
   "Nastavitve": ["Settings", "Einstellungen", "Postavke", "Impostazioni", "Beállítások"],
   "Še v meniju": ["More in", "Mehr unter", "Još u izborniku", "Altro in", "További:"],
   "Koledar opravil": ["Task calendar", "Arbeitskalender", "Kalendar radova", "Calendario lavori", "Munkanaptár"],
@@ -2640,6 +2629,19 @@ const PREVOD = {
 const JEZIKI = ['en', 'de', 'hr', 'it', 'hu'];
 let NAST = { jezik: 'sl', kraj: '', lat: null, lon: null, regija: '', pisava: 0, vreme: 1, skrij: [] };
 try { Object.assign(NAST, JSON.parse(localStorage.getItem('nastavitve')) || {}); } catch (e) {}
+/* kaj pridelujete in redite: [vrednost, ime]; brez izbora za področje = vse */
+const IMAM = { vin: [['bele', 'Bele sorte'], ['rdece', 'Rdeče sorte'], ['namizne', 'Namizne sorte'], ['zgodnje', 'Zgodnje sorte'], ['pozne', 'Pozne sorte']],
+  sad: BAZA.sad.map(r => [r[0], r[0]]), vrt: KOL_VRT.map(k => [k, KOL_IME[k]]), njiva: BAZA.njiva.map(r => [r[0], r[0]]), ziv: KOL_ZIV.map(k => [k, KOL_IME[k]]) };
+if (!NAST.imam) NAST.imam = { vrt: KOL_VRT.filter(k => kol.izbor.includes(k)), ziv: KOL_ZIV.filter(k => kol.izbor.includes(k)) };   // prej izbrano v koledarju
+const imam = (p, x) => !NAST.imam[p] || NAST.imam[p].includes(x);
+/* bolezni samo za izbrane sadne vrste in poljščine */
+const bolMoje = p => BOL[p].filter(b => !BAZA[p] || /vse/.test(b[1]) || b[1].split(', ').some(k => BAZA[p].some(r => imam(p, r[0]) && r[0].toLowerCase().includes(k))));
+function uporabiImam() {
+  $('rezNamizne').hidden = !imam('vin', 'namizne');
+  $('kletBelo').hidden = !imam('vin', 'bele');
+  $('kletRdece').hidden = !imam('vin', 'rdece');
+  rodIzbor();
+}
 const nastShrani = () => { try { localStorage.setItem('nastavitve', JSON.stringify(NAST)); } catch (e) {} };
 const T = s => (NAST.jezik !== 'sl' && PREVOD[s]?.[JEZIKI.indexOf(NAST.jezik)]) || s;
 const LOC = () => NAST.jezik === 'sl' ? 'sl-SI' : NAST.jezik;
@@ -2700,7 +2702,7 @@ const strani = g => STRANI.filter(r => r[1] === g && !POGLAVJE[r[0]] && vidna(r[
 const vidniMeniji = () => Object.entries(MENIJI).filter(([g]) => strani(g).length);
 const gumbStrani = (t, cel) => { const [, , ik, ime, opis] = STRAN[t];
   return `<button data-t="${t}"${cel ? ' role="tab"' : ''} title="${T(opis)}">${ikona(ik)}${T(ime)}</button>`; };
-NASLOVI.nastavitve = ['Nastavitve', 'Jezik, lokacija, vreme, velikost pisave, prikaz menijev in podatki.'];
+NASLOVI.nastavitve = ['Nastavitve', 'Jezik, lokacija, kaj pridelujete in redite, vreme, pisava, prikaz menijev in podatki.'];
 
 $('domovGumb').innerHTML = ikona('domov');
 $('dnevGumb').innerHTML = ikona('dnev');
@@ -2816,14 +2818,14 @@ $('kopijaDat').onchange = async e => {
 function prikaziDomov() {
   const m = new Date().getMonth();
   $('ploscice').innerHTML = vidniMeniji().map(([g, [ime, barva]]) => {
-    const n = (g === 'vrt' ? [...KOL_VRT, 'vrtvar'] : [g]).reduce((v, k) => v + kolOpravila(k, m).length, 0);
+    const n = (g === 'vrt' ? [...KOL_VRT.filter(k => imam('vrt', k)), 'vrtvar'] : [g]).reduce((v, k) => v + kolOpravila(k, m).length, 0);
     let t;
     if (g === 'ziv') t = T('Kdaj pričakovati mladiče, izračunate v razdelku Brejost in valjenje.');
     else if (g === 'vin') {
       const x = m + (new Date().getDate() - 1) / 31, f = FAZE_K.find(f => x >= f.a && x < f.b);
       t = f ? `${T('Faza trte')}: <strong>${f.ime}</strong>.` : T('Trta miruje, škropljenje ni potrebno.');
     } else {
-      const nev = BOL[g].filter(b => b[2][m] > 0).map(b => b[0]);
+      const nev = bolMoje(g).filter(b => b[2][m] > 0).map(b => b[0]);
       t = nev.length ? `${T('Pazite na')}: <strong>${nev.slice(0, 3).join(', ')}</strong>${nev.length > 3 ? ' …' : ''}.` : T('Ni večje nevarnosti bolezni in škodljivcev.');
     }
     return `<article class="ploscica" style="--b:${barva}" data-t="${strani(g)[0][0]}"><button data-t="${strani(g)[0][0]}">${ikona(g)}${T(ime)}</button>
@@ -2892,11 +2894,18 @@ $('nKraj').innerHTML = `<option value="">–</option>` + KRAJI.map(k => `<option
 function prikaziNastavitve() {
   $('nJezik').value = NAST.jezik; $('nPisava').value = NAST.pisava; $('nVreme').checked = !!NAST.vreme; $('nKraj').value = NAST.kraj;
   $('nLegaOpis').textContent = NAST.regija ? `${imeLokacije()}: ${T(LEGA[NAST.regija])}` : '';
+  $('nImam').innerHTML = Object.entries(IMAM).map(([p, moz]) => `<fieldset class="izbor" data-p="${p}"><legend>${T(MENIJI[p][0])}</legend>` +
+    moz.map(([v, ime]) => `<label><input type="checkbox" value="${v}"${imam(p, v) ? ' checked' : ''}> ${ime}</label>`).join('') + '</fieldset>').join('');
   const polje = (k, ime) => `<label><input type="checkbox" value="${k}"${NAST.skrij.includes(k) ? ' checked' : ''}> ${T(ime)}</label>`;
   $('nSkrij').innerHTML = Object.entries(MENIJI).map(([g, [ime]]) => `<fieldset class="skrij-meni">${polje(g, ime)}` +
     STRANI.filter(r => r[1] === g).map(r => polje(r[0], r[3])).join('') + '</fieldset>').join('');
 }
 $('nJezik').onchange = () => { NAST.jezik = $('nJezik').value; nastShrani(); uporabiJezik(); zavihek('nastavitve'); };
+$('nImam').onchange = e => {
+  const f = e.target.closest('fieldset');
+  NAST.imam[f.dataset.p] = [...f.querySelectorAll(':checked')].map(c => c.value);
+  nastShrani(); uporabiImam();
+};
 $('nSkrij').onchange = () => {
   NAST.skrij = [...$('nSkrij').querySelectorAll(':checked')].map(c => c.value);
   nastShrani(); zgradiGlavni();
@@ -2974,7 +2983,7 @@ async function prikaziVreme() {
       ${r1(d.temperature_2m_max[i])}° / ${r1(d.temperature_2m_min[i])}°<div class="mm">${d.precipitation_sum[i] ? st(Math.round(d.precipitation_sum[i] * 10) / 10) + ' mm' : '&nbsp;'}</div></div>`).join('')}</div>` +
     [...opoz.values()].map(([n, o, t]) => `<p class="vreme-opoz"><strong>${n}</strong> (${dan(t)}): ${o}</p>`).join('');
 }
-uporabiPisavo(); uporabiJezik();
+uporabiPisavo(); uporabiJezik(); uporabiImam();
 $('bolDatum').value = $('bolDatum').max = isoDanes();
 new Set(Object.values(PRIROCNIK).flat().map(c => STRAN[c][5])).forEach(id => {   // vsebina plošče v eno zložljivo poglavje
   const m = $(id), d = document.createElement('details');
