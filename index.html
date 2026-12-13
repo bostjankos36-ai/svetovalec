@@ -186,6 +186,7 @@
   #rastGraf g.izbrana text { font-weight: 800; fill: var(--galica); }
   #rastGraf g.izbrana rect:first-child { fill: var(--galica-t); fill-opacity: 1; }
   .opozorilo { background: #fbe9e4; border-left: 5px solid #b5452b; padding: .8rem 1rem; border-radius: 4px; }
+  .po .rez { display: none; }
   .gnoj-m { padding: .7rem 0; border-top: 1px solid var(--crta); }
   .gnoj-m:first-child { border-top: 0; }
   /* koraki škropilnega svetovalca: razširi in skrči */
@@ -852,10 +853,13 @@
     <select id="rezVrsta" aria-label="Sadna vrsta"></select>
     <div class="slike" style="margin-top:1rem">
       <figure class="slika"><div id="rezSlika"></div>
-        <figcaption><span style="color:#5e7f2e">● ostane</span> &nbsp; <span style="color:#b3261e">● odrežemo</span> &nbsp; <span style="color:#4a3424">● ogrodje</span></figcaption>
+        <figcaption>1. Pred rezjo: <span style="color:#b3261e">rdeče odrežemo</span>, <span style="color:#5e7f2e">zeleno ostane</span></figcaption>
       </figure>
-      <div class="izid karta" id="rezOpis" style="margin-top:0"></div>
+      <figure class="slika po"><div id="rezSlikaPo"></div>
+        <figcaption>2. Po rezi: idealno obrezano</figcaption>
+      </figure>
     </div>
+    <div class="izid karta" id="rezOpis"></div>
     <p class="namig">Skice so poenostavljene in okvirne. Režite z ostrim, čistim orodjem, ob suhem vremenu, tik nad brstom ali ob obročku na dnu veje (brez štrclja).</p>
   </section>
 </main>
@@ -1761,9 +1765,9 @@ kletSladkor(); kletSO2();
 
 /* ===== REZ SADNEGA DREVJA IN JAGODIČEVJA: skice in navodila ===== */
 const RZ = { les: '#4a3424', ost: '#5e7f2e', rez: '#b3261e', mlad: '#a8743f' };
-const crta = (d, b, w = 3, dod = '') => `<path d="${d}" stroke="${b}" stroke-width="${w}" fill="none" stroke-linecap="round"${dod}/>`;
-const napis = (x, y, t, b = RZ.rez, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="11" font-weight="700" fill="${b}" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">${t}</text>`;
-const zarez = (x, y) => `<line x1="${x - 7}" y1="${y - 5}" x2="${x + 7}" y2="${y + 5}" stroke="${RZ.rez}" stroke-width="3.5" stroke-linecap="round"/>`;
+const crta = (d, b, w = 3, dod = '') => `<path d="${d}" stroke="${b}" stroke-width="${w}" fill="none" stroke-linecap="round"${b === RZ.rez ? ' class="rez"' : ''}${dod}/>`;
+const napis = (x, y, t, b = RZ.rez, a = 'middle') => `<text${b === RZ.rez ? ' class="rez"' : ''} x="${x}" y="${y}" text-anchor="${a}" font-size="11" font-weight="700" fill="${b}" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">${t}</text>`;
+const zarez = (x, y) => `<line class="rez" x1="${x - 7}" y1="${y - 5}" x2="${x + 7}" y2="${y + 5}" stroke="${RZ.rez}" stroke-width="3.5" stroke-linecap="round"/>`;
 const tla = '<line x1="10" y1="228" x2="310" y2="228" stroke="#8a7a5c" stroke-width="2"/>';
 const SKICE = {
   vreteno: () => tla + crta('M160 228 L160 40', RZ.les, 8) +
@@ -1780,7 +1784,7 @@ const SKICE = {
     [[95, 80, -1], [80, 62, -1], [225, 80, 1], [240, 62, 1]].map(([x, y, sm]) => crta(`M${x} ${y} q${sm * 14} -6 ${sm * 26} 4`, RZ.ost, 2.5)).join('') + napis(16, 196, 'v sredino rastoče', RZ.rez, 'start') + napis(16, 210, 'odrežemo', RZ.rez, 'start'),
   oreh: () => tla + crta('M160 228 L160 120', RZ.les, 12) +
     [[-1, 130], [1, 128], [-1, 150], [1, 160]].map(([sm, y]) => crta(`M160 ${y} q${sm * 50} -20 ${sm * 110} -${y - 40}`, RZ.les, 6)).join('') +
-    crta('M160 124 q-10 -40 4 -90', RZ.les, 6) + crta('M160 150 q40 10 70 0', '#9aa5a1', 5, ' stroke-dasharray="6 4"') + zarez(172, 152) + napis(240, 178, 'suha ali polomljena veja'),
+    crta('M160 124 q-10 -40 4 -90', RZ.les, 6) + crta('M160 150 q40 10 70 0', '#9aa5a1', 5, ' class="rez" stroke-dasharray="6 4"') + zarez(172, 152) + napis(240, 178, 'suha ali polomljena veja'),
   grm: () => tla +
     [[-60, 1], [-40, 2], [-18, 3], [0, 1], [20, 2], [42, 3], [62, 2], [-28, 3]].map(([dx, st], i) => {
       const b = st === 1 ? RZ.rez : st === 2 ? RZ.mlad : RZ.ost, w = st === 1 ? 6 : st === 2 ? 4.5 : 3;
@@ -1788,13 +1792,20 @@ const SKICE = {
     }).join('') + napis(160, 20, 'najstarejše odrežemo ob tleh') + napis(30, 214, 'mladi', RZ.ost, 'start') + napis(290, 214, 'starejši', RZ.mlad, 'end'),
   malina: () => tla + '<line x1="10" y1="80" x2="310" y2="80" stroke="#9aa5a1" stroke-width="1.5"/>' + napis(306, 74, 'žica', '#55605c', 'end') +
     [[70, 1], [110, 0], [140, 1], [175, 0], [205, 1], [240, 0], [270, 2]].map(([x, st]) => st === 1
-      ? crta(`M${x} 228 q4 -90 -2 -180`, RZ.rez, 4) + crta(`M${x - 2} 70 l-12 -10 M${x - 1} 100 l12 -8`, '#9a8a6a', 2) + zarez(x, 220)
+      ? crta(`M${x} 228 q4 -90 -2 -180`, RZ.rez, 4) + crta(`M${x - 2} 70 l-12 -10 M${x - 1} 100 l12 -8`, '#9a8a6a', 2, ' class="rez"') + zarez(x, 220)
       : st === 2 ? crta(`M${x} 228 q3 -40 -2 -90`, RZ.rez, 2) + zarez(x, 220) : crta(`M${x} 228 q-4 -90 2 -170`, RZ.ost, 3.5)).join('') +
     napis(160, 30, 'lanski (že rodili) ob tleh', RZ.rez) + napis(160, 46, 'novi poganjki ostanejo', RZ.ost),
+  kivi: () => tla + '<line x1="10" y1="70" x2="310" y2="70" stroke="#9aa5a1" stroke-width="1.5"/>' + napis(306, 62, 'žica', '#55605c', 'end') +
+    crta('M160 228 L160 72', RZ.les, 8) + crta('M160 72 L28 72 M160 72 L292 72', RZ.les, 6) +
+    [44, 76, 108, 212, 244, 276].map((x, i) => i % 2
+      ? crta(`M${x} 74 q-8 30 2 64`, RZ.rez, 3.5) + crta(`M${x - 3} 110 l-8 6 M${x} 126 l8 6`, '#9a8a6a', 2, ' class="rez"') + zarez(x - 1, 82)
+      : crta(`M${x} 74 q8 34 -2 70`, RZ.ost, 3)).join('') +
+    napis(160, 30, 'ročici (kordona) ob žici', RZ.les) + napis(16, 196, 'rodili lani:', RZ.rez, 'start') + napis(16, 210, 'odrežemo', RZ.rez, 'start') +
+    napis(304, 196, 'enoletni rodni', RZ.ost, 'end') + napis(304, 210, 'poganjki ostanejo', RZ.ost, 'end'),
   jagoda: () => tla + crta('M160 228 L160 200', RZ.les, 6) +
-    [-50, -25, 0, 25, 50].map(a => `<ellipse cx="${160 + a}" cy="${170 - Math.abs(a) * .2}" rx="16" ry="10" fill="${Math.abs(a) === 50 ? '#c9b27a' : RZ.ost}"/>` + crta(`M160 200 L${160 + a} ${178 - Math.abs(a) * .2}`, RZ.ost, 2)).join('') +
-    crta('M172 212 q50 -4 90 6', RZ.rez, 2.5) + `<ellipse cx="270" cy="212" rx="12" ry="7" fill="${RZ.ost}"/>` + zarez(200, 210) +
-    crta('M148 212 q-50 -4 -90 6', RZ.rez, 2.5) + `<ellipse cx="50" cy="212" rx="12" ry="7" fill="${RZ.ost}"/>` + zarez(120, 210) +
+    [-50, -25, 0, 25, 50].map(a => `<ellipse${Math.abs(a) === 50 ? ' class="rez"' : ''} cx="${160 + a}" cy="${170 - Math.abs(a) * .2}" rx="16" ry="10" fill="${Math.abs(a) === 50 ? '#c9b27a' : RZ.ost}"/>` + crta(`M160 200 L${160 + a} ${178 - Math.abs(a) * .2}`, RZ.ost, 2)).join('') +
+    crta('M172 212 q50 -4 90 6', RZ.rez, 2.5) + `<ellipse class="rez" cx="270" cy="212" rx="12" ry="7" fill="${RZ.ost}"/>` + zarez(200, 210) +
+    crta('M148 212 q-50 -4 -90 6', RZ.rez, 2.5) + `<ellipse class="rez" cx="50" cy="212" rx="12" ry="7" fill="${RZ.ost}"/>` + zarez(120, 210) +
     napis(160, 120, 'stari listi in vreže', RZ.rez) + napis(160, 136, 'srčika ne poškodujemo', RZ.ost)
 };
 /* [ime, skupina, skica, kdaj, oblika, koraki, pazite] — okvirno */
@@ -1817,6 +1828,9 @@ const SAD_REZ = [
   ['Breskev', 'Drevesa', 'kotlasta', 'Vsako leto spomladi, ob cvetenju (marec–april), ko vidite cvetne brste.', 'Kotlasta krošnja: 3–4 ogrodne veje, odprta sredina.',
     ['Breskev rodi na enoletnih poganjkih, zato jih vsako leto obnavljamo.', 'Poganjke, ki so že rodili, odrežite na mlajši poganjek bližje veji.', 'Dolge rodne poganjke skrajšajte za približno tretjino.', 'Odstranite poganjke, ki rastejo v sredino.'],
     'Breskev brez vsakoletne rezi hitro ostari in rodi samo na koncih vej.'],
+  ['Kaki', 'Drevesa', 'piramida', 'Pozimi, februar–marec, ko ni hude zmrzali.', 'Nizka, sproščena piramida ali kotlasta krošnja.',
+    ['Kaki rodi na letošnjih poganjkih, ki zrastejo iz vršnih brstov lanskih poganjkov. Zato lanskih poganjkov ne krajšajte vseh.', 'Redčite goste poganjke in odstranite vodne, suhe ter v notranjost rastoče.', 'Prestare, izrojene veje pomladite na mlajšo stransko vejo.'],
+    'Les je krhek in se pod težo plodov rad lomi. Ne puščajte predolgih vej, obložene podprite.'],
   ['Oreh', 'Drevesa', 'oreh', 'Samo poleti (junij–avgust). Spomladi močno solzi.', 'Naravna, velika krošnja.',
     ['Odstranite le suhe, polomljene in nizke moteče veje.', 'Večje veje odrežite v dveh korakih, da se skorja ne odtrga.'],
     'Ne obrezujte vsako leto in ne krajšajte vrhov.'],
@@ -1835,18 +1849,22 @@ const SAD_REZ = [
   ['Ameriška borovnica', 'Jagodičevje', 'grm', 'Pozimi, v času mirovanja.', 'Grm s 6–10 poganjki različne starosti.',
     ['Prvi 2–3 leti le odstranite šibke poganjke.', 'Nato vsako leto ob tleh odrežite 1–2 najstarejša poganjka.', 'Odstranite tanke, nizke in poležane poganjke.'],
     'Rodi na enoletnem lesu, zato premočna rez zmanjša pridelek.'],
+  ['Kivi', 'Vzpenjavke', 'kivi', 'Zimska rez januar–februar (pred muževanjem). Poletna rez junij–julij.', 'Deblo do žice in dve ročici (kordona) ob žici, z njiju visijo rodni poganjki.',
+    ['Pozimi odrežite poganjke, ki so že rodili, na nov enoletni poganjek blizu ročice.', 'Enoletne rodne poganjke pustite na razdalji 20–30 cm in jih skrajšajte na 8–12 brstov.', 'Poleti bujne poganjke skrajšajte 4–6 listov za zadnjim plodom.', 'Moške rastline (opraševalke) obrežite takoj po cvetenju.'],
+    'Spomladi ne režite, ker kivi močno solzi. Rastlina rabi trdno oporo.'],
   ['Jagoda', 'Jagodičevje', 'jagoda', 'Po obiranju (julij) in sproti med letom.', 'Posamezne rastline v vrsti.',
     ['Sproti odstranjujte vreže, razen tistih, ki jih želite za nove sadike.', 'Po obiranju porežite stare liste nad srčikom.', 'Odstranite bolne in suhe liste.'],
     'Ne poškodujte srčika (središča rastline), iz njega zrastejo novi listi.']
 ];
-['Drevesa', 'Jagodičevje'].forEach(sk => {
+['Drevesa', 'Jagodičevje', 'Vzpenjavke'].forEach(sk => {
   const og = document.createElement('optgroup'); og.label = sk;
   SAD_REZ.forEach((r, i) => r[1] === sk && og.appendChild(new Option(r[0], i)));
   $('rezVrsta').appendChild(og);
 });
 function prikaziRezSad() {
   const [ime, , skica, kdaj, oblika, koraki, pazite] = SAD_REZ[$('rezVrsta').value];
-  $('rezSlika').innerHTML = `<svg viewBox="0 0 320 240" role="img" aria-label="Skica rezi: ${ime}">${SKICE[skica]()}</svg>`;
+  $('rezSlika').innerHTML = `<svg viewBox="0 0 320 240" role="img" aria-label="${ime} pred rezjo">${SKICE[skica]()}</svg>`;
+  $('rezSlikaPo').innerHTML = `<svg viewBox="0 0 320 240" role="img" aria-label="${ime} po rezi, idealna oblika">${SKICE[skica]()}</svg>`;   // ista skica, brez delov za rez
   $('rezOpis').innerHTML = `<h3 style="margin-top:0">${ime}</h3><dl><dt>Kdaj</dt><dd>${kdaj}</dd><dt>Oblika</dt><dd>${oblika}</dd>
     <dt>Kako</dt><dd><ol style="margin:.2rem 0 0; padding-left:1.1rem">${koraki.map(k => `<li>${k}</li>`).join('')}</ol></dd><dt>Pazite</dt><dd>${pazite}</dd></dl>`;
 }
