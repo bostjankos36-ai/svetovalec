@@ -254,10 +254,6 @@
   main:has(> details.poglavje) { padding-top: 0; padding-bottom: 0; }
   details.poglavje { background: #fff; border-radius: 8px; padding: 1rem; margin: .8rem 0 0; }
   details.poglavje > summary h2 { font-size: 1.3rem; }
-  .skrij-meni { margin: 0 0 .8rem; padding: 0; border: 0; }
-  .skrij-meni label { display: flex; gap: .5rem; align-items: center; font-weight: 400; margin: 0; padding: .3rem 0 .3rem 1.6rem; }
-  .skrij-meni legend { font-weight: 700; padding: 0; }
-  .skrij-meni input { width: 1.2rem; height: 1.2rem; accent-color: var(--grozd); }
   .izbor[hidden], .izbor label[hidden] { display: none; }
   .izbor label { display: flex; gap: .35rem; align-items: center; font-weight: 400; margin: 0; }
   .napredek { font-weight: 700; color: var(--list); margin: .2rem 0 .6rem; }
@@ -1042,11 +1038,6 @@
     <h2 data-sl="Kaj pridelujete in redite">Kaj pridelujete in redite</h2>
     <p class="namig" style="margin:0 0 .8rem" data-sl="Odkljukajte, česar nimate. Področje brez kljukice se ne prikazuje, ostale strani pokažejo samo označeno.">Odkljukajte, česar nimate. Področje brez kljukice se ne prikazuje, ostale strani pokažejo samo označeno.</p>
     <div id="nImam"></div>
-  </section>
-  <section>
-    <h2 data-sl="Skrij posamezne strani">Skrij posamezne strani</h2>
-    <p class="namig" style="margin:0 0 .8rem" data-sl="Označite, česa ne želite videti. Skrito lahko kadar koli znova prikažete tukaj."></p>
-    <div id="nSkrij"></div>
   </section>
   <section>
     <h2 data-sl="Ikona na telefonu in računalniku">Ikona na telefonu in računalniku</h2>
@@ -2565,9 +2556,6 @@ const PREVOD = {
   "Faza trte": ["Vine stage", "Rebstadium", "Faza loze", "Fase della vite", "Fenofázis"],
   "Pazite na": ["Watch out for", "Achten Sie auf", "Pazite na", "Attenzione a", "Figyeljen"],
   "opravil v mesecu": ["tasks in", "Arbeiten im", "radova u mjesecu", "lavori a", "teendő ebben a hónapban:"],
-  "Skrij posamezne strani": ["Hide individual pages", "Einzelne Seiten ausblenden", "Sakrij pojedine stranice", "Nascondi singole pagine", "Egyes oldalak elrejtése"],
-  "Skrij menije in strani": ["Hide menus and pages", "Menüs und Seiten ausblenden", "Sakrij izbornike i stranice", "Nascondi menu e pagine", "Menük és oldalak elrejtése"],
-  "Označite, česa ne želite videti. Skrito lahko kadar koli znova prikažete tukaj.": ["Tick what you do not want to see. You can show it again here at any time.", "Markieren Sie, was Sie nicht sehen möchten. Hier können Sie es jederzeit wieder einblenden.", "Označite što ne želite vidjeti. Skriveno možete ovdje bilo kada ponovno prikazati.", "Selezionate ciò che non volete vedere. Potete mostrarlo di nuovo qui in qualsiasi momento.", "Jelölje be, amit nem szeretne látni. Itt bármikor újra megjelenítheti."],
   "Jezik, lokacija, vreme, velikost pisave, prikaz menijev in podatki.": ["Language, location, weather, text size, menus shown and data.", "Sprache, Standort, Wetter, Schriftgröße, angezeigte Menüs und Daten.", "Jezik, lokacija, vrijeme, veličina slova, prikaz izbornika i podaci.", "Lingua, posizione, meteo, dimensione del testo, menu visibili e dati.", "Nyelv, hely, időjárás, betűméret, megjelenített menük és adatok."],
   "Vreme": ["Weather", "Wetter", "Vrijeme", "Meteo", "Időjárás"],
   "Nevarnost pozebe": ["Frost risk", "Frostgefahr", "Opasnost od mraza", "Rischio di gelata", "Fagyveszély"],
@@ -2649,6 +2637,7 @@ const imeLokacije = () => NAST.kraj === 'GPS' ? `${T('Moja lokacija')} (${najbli
 
 /* glavni meniji in podstrani: [ključ, glavni meni, ikona, ime v podmeniju, kratek opis, plošča, področje] */
 const MENIJI = { vin: ['Vinograd', '#5a2444'], sad: ['Sadovnjak', '#b5452b'], vrt: ['Vrt', '#5e7f2e'], njiva: ['Njiva', '#a07a1c'], ziv: ['Živina', '#7a5230'] };
+NAST.skrij = NAST.skrij.filter(k => MENIJI[k]);   // skrite posamezne strani (nastavitev je odstranjena) se spet prikažejo; skrita področja ostanejo
 const STRANI = [
   ['vin-kol', 'vin', 'kol', 'Koledar', 'Delo in gnojenje po mesecih, s kljukicami', 'sezona', 'vin'],
   ['trta', 'vin', 'skr', 'Varstvo', 'Faza trte, sredstva, odmerki, dnevnik, koledar bolezni', 'trta'],
@@ -2888,9 +2877,6 @@ function prikaziNastavitve() {
   $('nImam').innerHTML = Object.entries(IMAM).map(([p, moz]) => { const ima = !NAST.skrij.includes(p);
     return `<fieldset class="izbor" data-p="${p}"><legend><label><input type="checkbox" data-meni="${p}"${ima ? ' checked' : ''}> <b>${T(MENIJI[p][0])}</b></label></legend>` +
       (ima ? moz.map(([v, ime]) => `<label><input type="checkbox" value="${v}"${imam(p, v) ? ' checked' : ''}> ${ime}</label>`).join('') : '') + '</fieldset>'; }).join('');
-  const polje = (k, ime) => `<label><input type="checkbox" value="${k}"${NAST.skrij.includes(k) ? ' checked' : ''}> ${T(ime)}</label>`;
-  $('nSkrij').innerHTML = Object.entries(MENIJI).filter(([g]) => !NAST.skrij.includes(g)).map(([g, [ime]]) => `<fieldset class="skrij-meni"><legend>${T(ime)}</legend>` +
-    STRANI.filter(r => r[1] === g).map(r => polje(r[0], r[3])).join('') + '</fieldset>').join('');
 }
 $('nJezik').onchange = () => { NAST.jezik = $('nJezik').value; nastShrani(); uporabiJezik(); zavihek('nastavitve'); };
 $('nImam').onchange = e => {
@@ -2898,10 +2884,6 @@ $('nImam').onchange = e => {
   if (m) { NAST.skrij = NAST.skrij.filter(k => k !== m).concat(e.target.checked ? [] : [m]); nastShrani(); zgradiGlavni(); prikaziNastavitve(); return; }
   NAST.imam[f.dataset.p] = [...f.querySelectorAll('input[value]:checked')].map(c => c.value);
   nastShrani(); uporabiImam();
-};
-$('nSkrij').onchange = () => {
-  NAST.skrij = [...NAST.skrij.filter(k => MENIJI[k]), ...[...$('nSkrij').querySelectorAll(':checked')].map(c => c.value)];   // skrita področja ostanejo
-  nastShrani(); zgradiGlavni();
 };
 $('nPisava').onchange = () => { NAST.pisava = +$('nPisava').value; nastShrani(); uporabiPisavo(); };
 $('nVreme').onchange = () => { NAST.vreme = $('nVreme').checked ? 1 : 0; nastShrani(); };
