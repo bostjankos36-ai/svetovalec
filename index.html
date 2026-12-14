@@ -34,7 +34,7 @@
   h2 { margin: 0 0 1rem; font-size: 1.35rem; font-weight: 800; }
   h3 { margin: 1.4rem 0 .6rem; font-size: 1.1rem; font-weight: 800; }
   label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .3rem; }
-  select, input[type=number], input[type=date] {
+  select, input[type=number], input[type=date], input[type=text], input[type=search], textarea {
     width: 100%; font: inherit; padding: .65rem .7rem; background: #fff;
     border: 2px solid var(--crta); border-radius: 6px; color: inherit;
   }
@@ -213,6 +213,16 @@
   .et-zad td:last-child { text-align: right; }
   .et-zad .vel { font-weight: 700; font-size: 9pt; }
   #tisk { display: none; }
+  /* zapiski v priročniku */
+  #zapObrazec { background: #fff; border-radius: 6px; padding: .9rem 1rem; margin: 1rem 0; }
+  #zapObrazec label { margin-top: .6rem; }
+  #zapObrazec textarea { resize: vertical; min-height: 10rem; line-height: 1.45; }
+  #zapObrazec .gumbi { margin-top: .8rem; }
+  #zapSeznam { list-style: none; margin: 1rem 0 0; padding: 0; }
+  #zapSeznam button { display: block; width: 100%; text-align: left; background: #fff; color: var(--zemlja); border: 2px solid var(--crta); margin: 0 0 .5rem; padding: .6rem .8rem; font-size: 1rem; }
+  #zapSeznam button:hover { border-color: var(--galica); background: #fff; }
+  #zapSeznam b { display: block; }
+  #zapSeznam small { display: block; color: #55605c; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   @media print {
     @page { size: A4; margin: 10mm; }
     body { background: #fff !important; }
@@ -1116,6 +1126,31 @@
     <div class="meseci" id="kolMeseci"></div>
     <div class="izid" id="kolSeznam"></div>
     <p class="namig">Odkljukana opravila si zapomni ta telefon (za vsako leto posebej). Termini so okvirni za nižine severovzhodne Slovenije; v toplejših legah je vse nekoliko prej, v višjih kasneje.</p>
+  </section>
+</main>
+
+<main id="zapiski" role="tabpanel" hidden>
+  <section>
+    <div class="gumbi"><button id="zapNov" type="button" data-sl="+ Nov zapisek">+ Nov zapisek</button></div>
+    <form id="zapObrazec" hidden>
+      <label for="zapNaslov" data-sl="Naslov">Naslov</label>
+      <input type="text" id="zapNaslov" maxlength="100" required>
+      <label for="zapBesedilo" data-sl="Besedilo">Besedilo</label>
+      <textarea id="zapBesedilo" rows="8"></textarea>
+      <div class="gumbi">
+        <button type="submit" data-sl="Shrani">Shrani</button>
+        <button type="button" id="zapPreklici" data-sl="Zapri">Zapri</button>
+        <button type="button" id="zapIzbrisi" data-sl="Izbriši">Izbriši</button>
+      </div>
+      <p class="namig" id="zapSporocilo" aria-live="polite"></p>
+    </form>
+    <div class="mreza" style="margin-top:1rem">
+      <div><label for="zapIsci" data-sl="Išči">Išči</label><input type="search" id="zapIsci"></div>
+      <div><label for="zapRed" data-sl="Razvrsti">Razvrsti</label>
+        <select id="zapRed"><option value="spr" data-sl="Zadnje spremenjeni najprej">Zadnje spremenjeni najprej</option><option value="ime" data-sl="Po abecedi">Po abecedi</option><option value="ust" data-sl="Najstarejši najprej">Najstarejši najprej</option></select></div>
+    </div>
+    <ul id="zapSeznam"></ul>
+    <p class="namig" data-sl="Zapiski so shranjeni na tem telefonu. Shranite jih tudi v varnostno kopijo (Nastavitve).">Zapiski so shranjeni na tem telefonu. Shranite jih tudi v varnostno kopijo (Nastavitve).</p>
   </section>
 </main>
 
@@ -2404,11 +2439,11 @@ function prikaziGnoj(p) {
 
 /* --- glavni meni (vinograd, sadovnjak, vrt, njiva) in podstrani --- */
 const NASLOVI = {
-  'vin-pri': ['Priročnik za vinograd', 'Gnojenje, rez trte, prenova vinograda in kletarjenje. Tapnite poglavje.'],
-  'sad-pri': ['Priročnik za sadovnjak', 'Gnojenje, rez in sadne vrste. Tapnite poglavje.'],
-  'vrt-pri': ['Priročnik za vrt', 'Gnojenje, vrtnine in zelišča. Tapnite poglavje.'],
-  'njiva-pri': ['Priročnik za njivo', 'Gnojenje in poljščine. Tapnite poglavje.'],
-  'ziv-pri': ['Priročnik za živino', 'Brejost in valjenje, obveznosti rejca. Tapnite poglavje.'],
+  'vin-pri': ['Priročnik za vinograd', 'Gnojenje, rez trte, prenova vinograda, kletarjenje in zapiski. Tapnite poglavje.'],
+  'sad-pri': ['Priročnik za sadovnjak', 'Gnojenje, rez, sadne vrste in zapiski. Tapnite poglavje.'],
+  'vrt-pri': ['Priročnik za vrt', 'Gnojenje, vrtnine, zelišča in zapiski. Tapnite poglavje.'],
+  'njiva-pri': ['Priročnik za njivo', 'Gnojenje, poljščine in zapiski. Tapnite poglavje.'],
+  'ziv-pri': ['Priročnik za živino', 'Brejost in valjenje, obveznosti rejca in zapiski. Tapnite poglavje.'],
   'vin-kol': ['Koledar opravil v vinogradu', 'Delo in gnojenje po mesecih. Odkljukajte, kar ste naredili.'],
   trta: ['Škropilni svetovalec za vinsko trto', $('podnaslov').textContent],
   'vin-gnoj': ['Gnojenje vinograda', 'Kdaj in koliko gnojil za vašo površino.'],
@@ -2475,6 +2510,28 @@ const PREVOD = {
   "Koledar": ["Calendar", "Kalender", "Kalendar", "Calendario", "Naptár"],
   "Varstvo": ["Protection", "Pflanzenschutz", "Zaštita", "Difesa", "Növényvédelem"],
   "Zdravje": ["Health", "Gesundheit", "Zdravlje", "Salute", "Egészség"],
+  "Zapiski": ["Notes", "Notizen", "Bilješke", "Note", "Jegyzetek"],
+  "+ Nov zapisek": ["+ New note", "+ Neue Notiz", "+ Nova bilješka", "+ Nuova nota", "+ Új jegyzet"],
+  "Naslov": ["Title", "Titel", "Naslov", "Titolo", "Cím"],
+  "Besedilo": ["Text", "Text", "Tekst", "Testo", "Szöveg"],
+  "Shrani": ["Save", "Speichern", "Spremi", "Salva", "Mentés"],
+  "Zapri": ["Close", "Schließen", "Zatvori", "Chiudi", "Bezárás"],
+  "Izbriši": ["Delete", "Löschen", "Izbriši", "Elimina", "Törlés"],
+  "Išči": ["Search", "Suchen", "Traži", "Cerca", "Keresés"],
+  "Razvrsti": ["Sort", "Sortieren", "Razvrstaj", "Ordina", "Rendezés"],
+  "Zadnje spremenjeni najprej": ["Last changed first", "Zuletzt geändert zuerst", "Najprije zadnje promijenjene", "Prima le ultime modificate", "Legutóbb módosított elöl"],
+  "Po abecedi": ["Alphabetical", "Alphabetisch", "Abecedno", "In ordine alfabetico", "Ábécérendben"],
+  "Najstarejši najprej": ["Oldest first", "Älteste zuerst", "Najprije najstarije", "Prima le più vecchie", "Legrégebbi elöl"],
+  "Spremenjeno": ["Changed", "Geändert", "Promijenjeno", "Modificata", "Módosítva"],
+  "Ustvarjeno": ["Created", "Erstellt", "Stvoreno", "Creata", "Létrehozva"],
+  "spremenjeno": ["changed", "geändert", "promijenjeno", "modificata", "módosítva"],
+  "Shranjeno.": ["Saved.", "Gespeichert.", "Spremljeno.", "Salvata.", "Mentve."],
+  "Vpišite naslov.": ["Enter a title.", "Geben Sie einen Titel ein.", "Upišite naslov.", "Inserite un titolo.", "Adjon meg címet."],
+  "Izbrišem ta zapisek?": ["Delete this note?", "Diese Notiz löschen?", "Izbrisati ovu bilješku?", "Eliminare questa nota?", "Törli ezt a jegyzetet?"],
+  "Ni zapiskov, ki bi ustrezali iskanju.": ["No notes match the search.", "Keine Notizen entsprechen der Suche.", "Nema bilješki koje odgovaraju pretrazi.", "Nessuna nota corrisponde alla ricerca.", "Nincs a keresésnek megfelelő jegyzet."],
+  "Še nimate zapiskov. Tapnite »+ Nov zapisek«.": ["No notes yet. Tap “+ New note”.", "Noch keine Notizen. Tippen Sie auf „+ Neue Notiz“.", "Još nemate bilješki. Dodirnite »+ Nova bilješka«.", "Ancora nessuna nota. Toccate «+ Nuova nota».", "Még nincs jegyzet. Koppintson az „+ Új jegyzet” gombra."],
+  "Shranjevanje ni uspelo: v brskalniku ni prostora.": ["Saving failed: no space in the browser.", "Speichern fehlgeschlagen: kein Platz im Browser.", "Spremanje nije uspjelo: nema prostora u pregledniku.", "Salvataggio non riuscito: spazio esaurito nel browser.", "A mentés nem sikerült: nincs hely a böngészőben."],
+  "Zapiski so shranjeni na tem telefonu. Shranite jih tudi v varnostno kopijo (Nastavitve).": ["Notes are stored on this phone. Also save them in a backup (Settings).", "Notizen werden auf diesem Telefon gespeichert. Sichern Sie sie auch (Einstellungen).", "Bilješke su spremljene na ovom telefonu. Spremite ih i u sigurnosnu kopiju (Postavke).", "Le note sono salvate su questo telefono. Salvatele anche nel backup (Impostazioni).", "A jegyzetek ezen a telefonon vannak tárolva. Mentse őket biztonsági másolatba is (Beállítások)."],
   "Priročnik": ["Handbook", "Handbuch", "Priručnik", "Manuale", "Kézikönyv"],
   "Škropilni svetovalec": ["Spraying advisor", "Spritzberater", "Savjetnik za prskanje", "Consulente trattamenti", "Permetezési tanácsadó"],
   "Gnojenje": ["Fertilising", "Düngung", "Gnojidba", "Concimazione", "Trágyázás"],
@@ -2645,35 +2702,40 @@ const STRANI = [
   ['rez', 'vin', 'rez', 'Rez trte', 'Zimska rez po Guyotu s skicami', 'rez'],
   ['obnova', 'vin', 'obnova', 'Prenova vinograda', 'Pomlajevanje in nadomeščanje trsov', 'obnova'],
   ['klet', 'vin', 'klet', 'Kletarjenje', 'Sladkor, žveplanje, postopek, etikete, obveznosti', 'klet'],
-  ['vin-pri', 'vin', 'baza', 'Priročnik', 'Gnojenje, rez, prenova, kletarjenje'],
+  ['vin-zap', 'vin', 'dnev', 'Zapiski', 'Vaši zapiski z naslovi', 'zapiski', 'vin'],
+  ['vin-pri', 'vin', 'baza', 'Priročnik', 'Gnojenje, rez, prenova, kletarjenje, zapiski'],
   ['sad-kol', 'sad', 'kol', 'Koledar', 'Delo, sajenje, obiranje, varstvo, gnojenje', 'sezona', 'sad'],
   ['sad-bol', 'sad', 'bol', 'Varstvo', 'Kdaj je nevarnost največja in kaj narediti', 'bolezni', 'sad'],
   ['sad-gnoj', 'sad', 'gnoj', 'Gnojenje', 'Kdaj in kako gnojiti sadno drevje', 'gnoj', 'sad'],
   ['sad-rez', 'sad', 'rez', 'Rez in obrezovanje', 'Slikovno za drevesa in jagodičevje', 'sadrez'],
   ['sad-baza', 'sad', 'baza', 'Sadne vrste', 'Sajenje, obiranje, razdalje, nasveti', 'baza', 'sad'],
-  ['sad-pri', 'sad', 'baza', 'Priročnik', 'Gnojenje, rez, sadne vrste'],
+  ['sad-zap', 'sad', 'dnev', 'Zapiski', 'Vaši zapiski z naslovi', 'zapiski', 'sad'],
+  ['sad-pri', 'sad', 'baza', 'Priročnik', 'Gnojenje, rez, sadne vrste, zapiski'],
   ['vrt-kol', 'vrt', 'kol', 'Koledar', 'Setev, sajenje, pobiranje, varstvo, gnojenje', 'sezona', 'vrt'],
   ['vrt-bol', 'vrt', 'bol', 'Varstvo', 'Kdaj je nevarnost največja in kaj narediti', 'bolezni', 'vrt'],
   ['vrt-gnoj', 'vrt', 'gnoj', 'Gnojenje', 'Kompost, porabniki hranil, kolobar', 'gnoj', 'vrt'],
   ['vrt', 'vrt', 'baza', 'Vrtnine in zelišča', 'Setev, sajenje in razdalje', 'vrt'],
-  ['vrt-pri', 'vrt', 'baza', 'Priročnik', 'Gnojenje, vrtnine in zelišča'],
+  ['vrt-zap', 'vrt', 'dnev', 'Zapiski', 'Vaši zapiski z naslovi', 'zapiski', 'vrt'],
+  ['vrt-pri', 'vrt', 'baza', 'Priročnik', 'Gnojenje, vrtnine in zelišča, zapiski'],
   ['njiva-kol', 'njiva', 'kol', 'Koledar', 'Delo, setev, spravilo, varstvo, gnojenje', 'sezona', 'njiva'],
   ['njiva-bol', 'njiva', 'bol', 'Varstvo', 'Kdaj je nevarnost največja in kaj narediti', 'bolezni', 'njiva'],
   ['njiva-gnoj', 'njiva', 'gnoj', 'Gnojenje', 'Hlevski gnoj, dušik, kolobar', 'gnoj', 'njiva'],
   ['njiva-baza', 'njiva', 'baza', 'Poljščine', 'Setev, spravilo, razdalje, nasveti', 'baza', 'njiva'],
-  ['njiva-pri', 'njiva', 'baza', 'Priročnik', 'Gnojenje, poljščine'],
+  ['njiva-zap', 'njiva', 'dnev', 'Zapiski', 'Vaši zapiski z naslovi', 'zapiski', 'njiva'],
+  ['njiva-pri', 'njiva', 'baza', 'Priročnik', 'Gnojenje, poljščine, zapiski'],
   ['ziv-kol', 'ziv', 'kol', 'Koledar', 'Opravila v hlevu in kokošnjaku po mesecih', 'sezona', 'ziv'],
   ['ziv-rod', 'ziv', 'rod', 'Brejost in valjenje', 'Izračun datuma telitve, prasitve, izvalitve', 'rod'],
   ['ziv-zdr', 'ziv', 'bol', 'Zdravje', 'Biovarnost, znaki bolezni, kdaj veterinar', 'zzdr'],
   ['ziv-obv', 'ziv', 'klet', 'Obveznosti rejca', 'Vpis v evidenco, označevanje, stalež', 'zobv'],
-  ['ziv-pri', 'ziv', 'baza', 'Priročnik', 'Brejost in valjenje, obveznosti rejca']
+  ['ziv-zap', 'ziv', 'dnev', 'Zapiski', 'Vaši zapiski z naslovi', 'zapiski', 'ziv'],
+  ['ziv-pri', 'ziv', 'baza', 'Priročnik', 'Brejost in valjenje, obveznosti rejca, zapiski']
 ];
 NASLOVI.dnevnik = ['Dnevnik', 'Vsi zapisi na enem mestu: dela, pridelek, stroški, škropljenja. S tiskom in statistiko.'];
 NASLOVI.domov = ['Svetovalec za vinograd, sadovnjak, vrt, njivo in živino', 'Kaj je na vrsti ta mesec. Tapnite meni za podrobnosti.'];
 const STRAN = Object.fromEntries(STRANI.map(r => [r[0], r]));
 /* Priročnik: ena stran s poglavji (strani, ki niso več v vrstici zavihkov) */
-const PRIROCNIK = { 'vin-pri': ['vin-gnoj', 'rez', 'obnova', 'klet'], 'sad-pri': ['sad-gnoj', 'sad-rez', 'sad-baza'], 'vrt-pri': ['vrt-gnoj', 'vrt'],
-  'njiva-pri': ['njiva-gnoj', 'njiva-baza'], 'ziv-pri': ['ziv-rod', 'ziv-obv'] };
+const PRIROCNIK = { 'vin-pri': ['vin-gnoj', 'rez', 'obnova', 'klet', 'vin-zap'], 'sad-pri': ['sad-gnoj', 'sad-rez', 'sad-baza', 'sad-zap'], 'vrt-pri': ['vrt-gnoj', 'vrt', 'vrt-zap'],
+  'njiva-pri': ['njiva-gnoj', 'njiva-baza', 'njiva-zap'], 'ziv-pri': ['ziv-rod', 'ziv-obv', 'ziv-zap'] };
 const POGLAVJE = Object.fromEntries(Object.entries(PRIROCNIK).flatMap(([t, c]) => c.map(x => [x, t])));
 /* skriti meniji in strani (Nastavitve): meni je viden, če ni skrit in ima vsaj eno vidno stran */
 const vidna = t => !NAST.skrij.includes(t) && !NAST.skrij.includes(STRAN[t][1]);
@@ -2773,7 +2835,7 @@ $('zTisk').onclick = () => {
   setTimeout(etikete, 500);   // po tisku vrni etikete v pripravo za tisk
 };
 /* varnostna kopija vseh podatkov aplikacije */
-const KLJUCI = [KLJUC, 'zapisi', KOL_KLJUC, 'etiketa', 'koraki-stanje', 'nastavitve'];
+const KLJUCI = [KLJUC, 'zapisi', KOL_KLJUC, 'etiketa', 'koraki-stanje', 'nastavitve', 'zapiski'];
 $('kopijaShrani').onclick = () => {
   const podatki = Object.fromEntries(KLJUCI.map(k => [k, localStorage.getItem(k)]).filter(([, v]) => v !== null));
   const a = document.createElement('a');
@@ -2792,6 +2854,53 @@ $('kopijaDat').onchange = async e => {
     setTimeout(() => location.reload(), 800);
   } catch (err) { $('kopijaSporocilo').textContent = 'Datoteke ni bilo mogoče prebrati. Izberite kopijo, shranjeno s to stranjo.'; }
 };
+
+/* ===== ZAPISKI v priročniku vsakega področja: { id, p, naslov, besedilo, ust, spr } (čas v ms) ===== */
+let zapiski;
+try { zapiski = JSON.parse(localStorage.getItem('zapiski')) || []; } catch (e) { zapiski = []; }
+let zapP = 'vin', zapId = '';   // področje in zapisek v urejanju ('' = nov)
+const zapShrani = () => { try { localStorage.setItem('zapiski', JSON.stringify(zapiski)); return true; } catch (e) { return false; } };
+const zapCas = t => new Date(t).toLocaleString(LOC(), { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+function prikaziZapiske(p) {
+  if (p !== zapP) zapUredi(null);
+  zapP = p;
+  $('zapRed').value = NAST.zapRed || 'spr';
+  const q = $('zapIsci').value.trim().toLocaleLowerCase('sl'), red = $('zapRed').value;
+  const sez = zapiski.filter(z => z.p === p && (!q || (z.naslov + '\n' + z.besedilo).toLocaleLowerCase('sl').includes(q)))
+    .sort((a, b) => red === 'ime' ? a.naslov.localeCompare(b.naslov, 'sl', { numeric: true, sensitivity: 'base' }) : red === 'ust' ? a.ust - b.ust : b.spr - a.spr);
+  $('zapSeznam').innerHTML = sez.length ? sez.map(z => `<li><button type="button" data-zap="${z.id}"><b>${ets(z.naslov)}</b>
+    <small>${T('Spremenjeno')} ${zapCas(z.spr)}${z.besedilo ? ' · ' + ets(z.besedilo.split('\n')[0]) : ''}</small></button></li>`).join('')
+    : `<li class="namig">${T(q ? 'Ni zapiskov, ki bi ustrezali iskanju.' : 'Še nimate zapiskov. Tapnite »+ Nov zapisek«.')}</li>`;
+}
+function zapUredi(z) {   // z: zapisek, {} za nov, null zapre obrazec
+  zapId = z?.id || '';
+  $('zapObrazec').hidden = !z;
+  $('zapSporocilo').textContent = z?.id ? `${T('Ustvarjeno')} ${zapCas(z.ust)}, ${T('spremenjeno')} ${zapCas(z.spr)}.` : '';
+  $('zapIzbrisi').hidden = !zapId;
+  if (!z) return;
+  $('zapNaslov').value = z.naslov || ''; $('zapBesedilo').value = z.besedilo || '';
+  $('zapNaslov').focus();
+}
+$('zapNov').onclick = () => zapUredi({});
+$('zapSeznam').onclick = e => { const b = e.target.closest('[data-zap]'); if (b) { zapUredi(zapiski.find(z => z.id === b.dataset.zap)); $('zapObrazec').scrollIntoView({ block: 'nearest' }); } };
+$('zapPreklici').onclick = () => zapUredi(null);
+$('zapObrazec').onsubmit = e => {
+  e.preventDefault();
+  const naslov = $('zapNaslov').value.trim(), besedilo = $('zapBesedilo').value.trimEnd(), zdaj = Date.now();
+  if (!naslov) { $('zapSporocilo').textContent = T('Vpišite naslov.'); $('zapNaslov').focus(); return; }
+  let z = zapiski.find(x => x.id === zapId);
+  if (z) Object.assign(z, { naslov, besedilo, spr: zdaj });
+  else zapiski.push(z = { id: zdaj.toString(36) + Math.random().toString(36).slice(2, 6), p: zapP, naslov, besedilo, ust: zdaj, spr: zdaj });
+  if (!zapShrani()) { $('zapSporocilo').textContent = T('Shranjevanje ni uspelo: v brskalniku ni prostora.'); return; }
+  prikaziZapiske(zapP); zapUredi(z);
+  $('zapSporocilo').textContent = T('Shranjeno.') + ' ' + $('zapSporocilo').textContent;
+};
+$('zapIzbrisi').onclick = () => {
+  if (!confirm(T('Izbrišem ta zapisek?'))) return;
+  zapiski = zapiski.filter(z => z.id !== zapId); zapShrani(); zapUredi(null); prikaziZapiske(zapP);
+};
+$('zapIsci').oninput = () => prikaziZapiske(zapP);
+$('zapRed').onchange = () => { NAST.zapRed = $('zapRed').value; nastShrani(); prikaziZapiske(zapP); };
 
 /* domača stran: ploščica za vsak glavni meni */
 function prikaziDomov() {
@@ -2822,6 +2931,7 @@ function prikaziPlosco(plosca, p) {
   if (plosca === 'domov') { prikaziDomov(); prikaziVreme(); }
   if (plosca === 'nastavitve-str') prikaziNastavitve();
   if (plosca === 'dnevnik-str') prikaziZapise();
+  if (plosca === 'zapiski') prikaziZapiske(p);
   if (plosca === 'zobv' || plosca === 'klet') document.querySelectorAll(`#${plosca} .rok`).forEach(r => r.innerHTML = gumbKoledar(r.dataset.n, naslednjiRok(+r.dataset.m, +r.dataset.d)));
 }
 function zavihek(t) {
