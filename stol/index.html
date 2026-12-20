@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Razbremenilni stol v3–v7</title>
+<title>Razbremenilni stol v3–v8</title>
 <meta name="claude:search" content="Dokumentacija za izdelavo domačega razbremenilnega (trakcijskega) stola, predelanega iz pisarniškega stola z električnim linearnim aktuatorjem, baterijo 18 V in masažno blazino 12 V. Vključuje pregled variante z električnim vzglavnikom, velik plakat in parametrični načrt iz meritev. Vsebuje interaktiven 3D model, načrt konstrukcije z merami, kosovnico, električno shemo, izračun stabilnosti in primerjavo pisarniških stolov od dražjih do cenejših.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -63,7 +63,7 @@ nav a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);
 @media(max-width:900px){nav{position:static}}
 </style>
 <nav><div class="w scroll">
-<a href="#v7s">Različica 7</a><a href="#v5s">Različica 5</a><a href="#v4s">Različica 4</a><a href="#v3s">Različica 3</a><a href="#v02">Varianta 0.2</a><a href="#varnost">Varnost</a><a href="#prototip">Prototip 1</a><a href="#predlog">Novi predlog</a><a href="#nacrt">Načrt</a><a href="#kosovnica">Kosovnica</a><a href="#vezava">Vezava</a><a href="#izdelava">Izdelava</a><a href="#stabilnost">Stabilnost</a><a href="#stoli">Izbor stolov</a><a href="#raziskava">Raziskava</a>
+<a href="#v8s">Različica 8</a><a href="#v7s">Različica 7</a><a href="#v5s">Različica 5</a><a href="#v4s">Različica 4</a><a href="#v3s">Različica 3</a><a href="#v02">Varianta 0.2</a><a href="#varnost">Varnost</a><a href="#prototip">Prototip 1</a><a href="#predlog">Novi predlog</a><a href="#nacrt">Načrt</a><a href="#kosovnica">Kosovnica</a><a href="#vezava">Vezava</a><a href="#izdelava">Izdelava</a><a href="#stabilnost">Stabilnost</a><a href="#stoli">Izbor stolov</a><a href="#raziskava">Raziskava</a>
 </div></nav>
 
 <style>
@@ -108,6 +108,150 @@ dialog#plk .bar{height:56px;display:flex;gap:10px;align-items:center;padding:0 1
 .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vs>div{background:var(--pn);border-radius:12px;padding:14px 16px}.vs h4{margin:0 0 6px;font:700 18px Archivo}
 @media(max-width:860px){#v7s .g2,#v5s .g2,.vs{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+#v8s .g2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+#v8d{width:100%;height:auto;display:block}
+@media(max-width:860px){#v8s .g2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v8s"><div class="w">
+<h2>Različica 8: brez motorja in baterije. Dvig poganja plinska vzmet z blokado, sila je vnaprej omejena</h2>
+<p>Pri v8 sem izbral rešitev, ki pri vratu odpravi glavno tveganje vseh prejšnjih različic: motor, ki lahko vleče močneje, kot je varno. Blazino dviguje <b>blokirna plinska vzmet</b>, kakršna je v pisarniških stolih in nastavljivih posteljah. Njena sila je fiksna in ne more zrasti. Ko spustiš ročico pod naslonom za roke, vzmet obstane in drži položaj. Ko ročico pritisneš, se blazina giblje pod silo vzmeti. Če se nagneš naprej, glava zapusti blazino in sila na vrat takoj izgine. Elektrike ni, zato ni baterije, polnjenja, varovalke ali tokovne omejitve.</p>
+<div class="g2">
+<div>
+<div style="border:1px solid var(--ln);border-radius:12px;padding:10px;background:#fff">
+<svg id="v8d" viewBox="0 0 760 440" role="img" aria-label="Risba v8: pogled od zadaj in od strani, z drsnikom za dvig" style="font:12px 'Source Sans 3',sans-serif">
+<defs><marker id="a8" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 8,4 0,8z" fill="#b5422c"/></marker></defs>
+<text x="20" y="22" fill="#1d2a30" font-weight="700">Pogled od zadaj · 1 : 4</text>
+<g fill="none" stroke="#1d2a30" stroke-width="1.4">
+<rect x="120" y="300" width="250" height="120" stroke="#888" stroke-dasharray="6 3"/>
+<line x1="200" y1="270" x2="200" y2="302" stroke-width="4" stroke="#6b757d"/><line x1="290" y1="270" x2="290" y2="302" stroke-width="4" stroke="#6b757d"/>
+<rect x="190" y="180" width="110" height="210" fill="#eef1f3"/>
+<path d="M194 276h12M194 290h12M284 276h12M284 290h12" stroke="#1d2a30" stroke-width="2"/>
+<rect x="227" y="185" width="6" height="150" fill="#cfd5d9"/>
+<rect x="258" y="260" width="10" height="125" fill="#2b2f33"/>
+<circle cx="263" cy="385" r="4" fill="#fff"/>
+<g id="v8m">
+<rect x="261" y="180" width="4" height="80" fill="#9aa3a9" stroke="none" id="v8r"/>
+<rect x="223" y="190" width="14" height="22" fill="#9aa3a9"/>
+<rect x="215" y="176" width="60" height="8" fill="#9aa3a9"/>
+<circle cx="263" cy="186" r="4" fill="#fff"/>
+<rect x="256" y="168" width="14" height="10" fill="#2f8f4e" stroke="none"/>
+<rect x="170" y="150" width="150" height="140" stroke="#1a9aa3" stroke-dasharray="7 4"/>
+<path d="M270 172c40 0 50 60 20 110s40 90 90 90" stroke="#d2462b" stroke-width="1.6"/>
+</g>
+</g>
+<g stroke="#b5422c" fill="#b5422c" stroke-width="1">
+<line x1="345" y1="150" x2="345" y2="50" marker-start="url(#a8)" marker-end="url(#a8)"/><text x="352" y="104" stroke="none">200 hod</text>
+<line x1="170" y1="40" x2="320" y2="40" marker-start="url(#a8)" marker-end="url(#a8)"/><text x="245" y="35" text-anchor="middle" stroke="none">300 blazina</text>
+<line x1="190" y1="430" x2="300" y2="430" marker-start="url(#a8)" marker-end="url(#a8)"/><text x="245" y="425" text-anchor="middle" stroke="none">plošča 220 × 420</text>
+<line x1="150" y1="185" x2="150" y2="335" marker-start="url(#a8)" marker-end="url(#a8)"/><text x="144" y="264" text-anchor="end" stroke="none">vodilo 300</text>
+</g>
+<g font-size="11" fill="#1d2a30"><text x="20" y="200" fill="#1a9aa3">blazina</text><text x="20" y="300">plinska vzmet</text><text x="20" y="314">(telo spodaj, fiksno)</text><text x="20" y="350">vodilo MGN12</text><text x="306" y="250" fill="#2f8f4e">sprožilna glava</text><text x="352" y="385" fill="#d2462b">bowden → ročica</text><text x="130" y="412" fill="#888">naslon stola</text></g>
+<text x="470" y="22" fill="#1d2a30" font-weight="700">Pogled od strani · 1 : 4</text>
+<g fill="none" stroke="#1d2a30" stroke-width="1.4">
+<rect x="480" y="300" width="28" height="120" stroke="#888" stroke-dasharray="6 3"/>
+<line x1="494" y1="270" x2="494" y2="302" stroke-width="4" stroke="#6b757d"/>
+<rect x="508" y="180" width="2" height="210" fill="#eef1f3"/>
+<rect x="510" y="185" width="5" height="150" fill="#cfd5d9"/>
+<rect x="513" y="260" width="10" height="125" fill="#2b2f33"/>
+<g id="v8s2"><rect x="515" y="190" width="6" height="22" fill="#9aa3a9"/><rect x="521" y="150" width="30" height="140" fill="#2a2f33"/></g>
+</g>
+<g font-size="11" fill="#1d2a30"><text x="560" y="230">blazina 60 mm</text><text x="560" y="320">plošča na palicah,</text><text x="560" y="334">spodnji del naslonjen</text><text x="560" y="348">na naslon prek gume</text></g>
+<g font-size="12" fill="#1d2a30"><text x="600" y="60" font-weight="700">Upravljanje</text><text x="600" y="82">ročica spuščena</text><text x="612" y="98">→ vzmet blokirana</text><text x="600" y="120">ročica pritisnjena</text><text x="612" y="136">→ blazina se giblje</text><text x="600" y="158">nagib naprej</text><text x="612" y="174">→ sila na vrat 0</text></g>
+</svg>
+</div>
+<div class="ctl"><label for="l8">Dvig: <b id="l8v">0</b> mm</label><input id="l8" type="range" min="0" max="200" value="0" style="flex:1;min-width:140px;accent-color:var(--tl);height:44px"><button class="btn" id="p8" type="button">Predvajaj</button></div>
+<p class="small">Telo vzmeti je spodaj na plošči in miruje. Batnica s sprožilno glavo se dviga skupaj z blazino, zato bowden potrebuje prosto zanko vsaj 250 mm.</p>
+</div>
+<div>
+<h3>Zakaj sem izbral to</h3>
+<ul>
+<li><b>Sila je vgrajena v del.</b> Vzmet ima silo, ki jo izbereš ob nakupu (npr. 100 N). Okvara, napačna vezava ali zataknjeno stikalo ne morejo povečati sile, kot se to lahko zgodi pri motorju.</li>
+<li><b>Blokada drži sama.</b> Blokirne plinske vzmeti se zaklenejo v kateremkoli položaju na celotnem hodu. Pri togi izvedbi je blokada oljna in zelo trdna.</li>
+<li><b>Preizkušen sistem.</b> Proizvajalec jih navaja za pohištvo in medicinsko tehniko. Sprožijo se z ročico neposredno ali prek bowdna: sprožilna glava, bowden in ročica.</li>
+<li><b>Najmanj delov</b> od vseh različic: nič elektrike, nič programiranja, masa okoli 1,6 kg (ocena).</li>
+</ul>
+<h3>6 sklopov</h3>
+<ol>
+<li><b>Blokirna plinska vzmet</b> s togo blokado, hod 200 mm, sila po kalkulatorju (okvirno 80–120 N), po možnosti z nastavljivo silo.</li>
+<li><b>Sprožilna glava za bowden</b> na navoju batnice.</li>
+<li><b>Ročica z bowdnom</b> 1–1,5 m, pritrjena pod naslon za roke.</li>
+<li><b>Linearno vodilo MGN12H</b> dolžine 300 mm z vozičkom: nosi blazino, vzmet nosi le silo.</li>
+<li><b>Nosilna plošča</b> Al 220 × 420 × 4 mm s 4 U-objemkami M6 na palici vzglavnika, spodaj guma ob naslon.</li>
+<li><b>Blazina</b> 300 × 280 × 60 mm na plošči Al 3 mm s kotnikom za voziček in uho batnice.</li>
+</ol>
+</div>
+</div>
+
+<h3>Kalkulator: katero vzmet naročiti</h3>
+<div class="calc4">
+<form id="f8">
+<label for="q8m">Uporabnik (kg)<input id="q8m" type="number" value="70" min="35" max="150"></label>
+<label for="q8c">Blazina + voziček (kg)<input id="q8c" type="number" value="1.2" min="0.3" max="5" step="0.1"></label>
+<label for="q8t">Želena vlečna sila (N)<input id="q8t" type="number" value="25" min="0" max="100" step="5"></label>
+<label for="q8p">Progresija vzmeti (%)<input id="q8p" type="number" value="20" min="5" max="60" step="1"></label>
+</form>
+<div class="out8 out4" id="o8"></div>
+</div>
+<p class="small">Teža glave je ocenjena na 7 % telesne mase. »Vlečna sila« je sila, ki ostane, ko vzmet nosi blazino in glavo. Plinska vzmet je v stisnjenem stanju močnejša za progresijo (pogosto 20–33 %), zato je vlek na začetku dviga največji. Če vlečna sila na začetku presega 50 N, izberi manjšo silo ali vzmet z nastavljivo silo. Vse je ocena, geometrija glave in blazine jo spremeni.</p>
+
+<div class="g2">
+<div class="card">
+<h3>Uporaba</h3>
+<ol>
+<li>Pred prvo rabo: blazina spodaj in blokirana. Brez glave na blazini ročice <b>ne pritiskaj</b>, sicer se blazina dvigne do vrha (dušeno).</li>
+<li>Usedi se in nasloni zatilje na blazino.</li>
+<li>Pritisni ročico. Blazina te nežno dvigne, dokler se sila vzmeti in tvoja teža ne izenačita.</li>
+<li>Spusti ročico pri višini, ki ti ustreza. Vzmet se zaklene.</li>
+<li>Konec: pritisni ročico in se z glavo nasloni nazaj, ali se nagni naprej. Ko vstaneš, blazino ob pritisnjeni ročici z obema rokama potisni navzdol (sila okoli 10 kg) in ročico spusti.</li>
+</ol>
+</div>
+<div class="card">
+<h3>Prednosti in slabosti</h3>
+<ul>
+<li><b>Prednosti:</b> sila je navzgor omejena, nič elektronike, tiho, lahko, ni polnjenja, rabljen ali nov del je poceni, napaka vzmeti pomeni le izgubo sile (blazina se ne dvigne).</li>
+<li><b>Slabosti:</b> sile med uporabo ne spreminjaš z gumbom. Za drugo osebo potrebuješ drugo vzmet ali vzmet z nastavljivo silo. Ponastavitev navzdol zahteva roke. Vzmet izgublja plin, zato jo vsako leto preizkusi.</li>
+<li><b>Ni za</b> pas za trup. Za razbremenitev trupa ostaneta v3 ali v4. Masažna blazina 12 V in baterija Einhell sta pri v8 neobvezen, ločen dodatek.</li>
+</ul>
+</div>
+</div>
+
+<div class="warn" style="margin:16px 0">
+<h3 style="margin-top:0">Varnost pri v8</h3>
+<ul>
+<li>Brez pasu, traku ali zanke okoli vratu ali brade. Glava le leži na blazini in jo lahko kadarkoli umakneš.</li>
+<li>Zgoraj in spodaj gumijasta odbojnika, da voziček ne udari v konec vodila.</li>
+<li>Bowden speljan tako, da ga gibanje blazine ne more priščipniti, ročica pa tako, da je ne pritisneš po nesreči.</li>
+<li>Plinske vzmeti ne odpiraj, ne segrevaj in ne vrtaj. Je pod visokim tlakom.</li>
+<li>Pred prvo uporabo se posvetuj z zdravnikom ali fizioterapevtom. Začni z najmanjšo silo in nikoli ne uporabljaj sama, dokler ni preizkušeno.</li>
+</ul>
+</div>
+
+<h3>Kosovnica in cene</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Del</th><th>Specifikacija</th><th>≈ €</th><th>Vir</th></tr></thead><tbody id="b8"></tbody></table></div>
+<p><b id="b8s"></b></p>
+<p class="small">»Ocena« pomeni okvirno ceno brez konkretne ponudbe. Pri nakupu vzmeti preveri: toga blokada (ne elastična), poljubna smer vgradnje, hod 200 mm, sila F1 pri iztegnjeni batnici, navoj batnice, ki ustreza sprožilni glavi.</p>
+
+<h3>Raziskava za v8</h3>
+<ul>
+<li><b>Blokirne vzmeti:</b> Stabilus opisuje Bloc-O-Lift kot vzmet, ki jo lahko zaklenete kjerkoli na hodu, s togo (oljno) ali elastično blokado, in jo uporablja tudi v medicinski tehniki. Sprožilni sistem je sprožilna glava, bowden in ročica.</li>
+<li><b>Ponudba:</b> blokirne vzmeti iz EU trgovin stanejo okoli 43–70 €, sprožilna glava za bowden 8–11 €, ročica z bowdnom 4–24 €. Blagovne znamke (Camloc »Stop &amp; Stay«, Bansbach) s hodom 200 mm stanejo 70–100 € in več.</li>
+<li><b>Sila:</b> v raziskavi ročne vratne trakcije so primerjali skupine z vlekom 0–20 N, 21–50 N in 51–100 N. Srednja in visoka sila sta izboljšali indeks prizadetosti vratu bolj kot najnižja. Na kadavrih je tlak v medvretenčni ploščici padel že pri okoli 20 N.</li>
+<li><b>Teža glave:</b> odrasla glava tehta okoli 4,5–5,5 kg ali 7–8 % telesne mase.</li>
+<li><b>Progresija:</b> plinska vzmet je v stisnjenem položaju močnejša kot v iztegnjenem. Pri majhnih vzmeteh proizvajalec navaja progresijo okoli 29–33 %.</li>
+</ul>
+<ul class="small">
+<li><a href="https://pdf.directindustry.com/pdf/stabilus/bloc-o-lift/7206-581476.html">Stabilus: katalog BLOC-O-LIFT</a></li>
+<li><a href="https://pdf.directindustry.com/pdf/stabilus/bloc-o-lift-obt/7206-581478.html">Stabilus: BLOC-O-LIFT, sprožilni sistemi</a></li>
+<li><a href="https://catalog.monroeengineering.com/de-de/printitem/gas-springs-industrial/locking-gas-springs/729620-1">Monroe Engineering: blokirne vzmeti Bloc-O-Lift</a></li>
+<li><a href="https://www.ebay.de/str/ausmachinegasfedern">eBay: blokirne vzmeti, sprožilne glave in ročice (Ausmachine)</a></li>
+<li><a href="https://de.rs-online.com/web/p/gasdruckfedern/0687023">RS: Camloc vzmet, hod 200 mm</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/26044576/">Gudavalli in sod. 2015: sile pri ročni vratni trakciji (PubMed)</a></li>
+<li><a href="https://link.springer.com/article/10.1186/s13063-015-0770-6">Gudavalli in sod., Trials 2015</a></li>
+<li><a href="https://scienceinsights.org/how-much-does-your-head-weigh/">Teža glave</a></li>
+<li><a href="https://cdn.shopify.com/s/files/1/0049/4855/7914/files/GS_Gas_Springs.pdf">Podatkovni list plinskih vzmeti (progresija)</a></li>
+</ul>
+</div></section>
 <section id="v7s"><div class="w">
 <h2>Različica 7: vzglavnik na avtomobilskem pomiku stekla, čim bolj preprosto</h2>
 <p>Pogon je kupljen kos: pomik stekla iz zadnjih avtomobilskih vrat, z motorjem in kabelskim bobnom. Tak sklop že ima vodilo, voziček (sponko stekla), jeklenico in polžni motor, ki sam drži položaj. Vodilo se privije na eno aluminijasto ploščo, ta pa se z dvema paroma U-objemk pritrdi na palici vzglavnika. Blazina je privita na sponko stekla. Stikalo je avtomobilsko stikalo za steklo na spiralnem kablu. Ohišja ni, po želji le tekstilna prevleka.</p>
@@ -935,6 +1079,27 @@ if(window.THREE&&window.buildV7){
  $("s7").addEventListener("click",()=>{sleeve=!sleeve;$("s7").textContent=sleeve?"Brez prevleke":"Prevleka";draw()});
  size();
 }
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const B8=[["Blokirna plinska vzmet, toga blokada","hod 200 mm, F1 80–120 N, poljubna vgradnja",55,"https://www.ebay.de/str/ausmachinegasfedern"],["Sprožilna glava za bowden","na navoj batnice",10,"https://www.ebay.de/str/ausmachinegasfedern"],["Ročica z bowdnom 1–1,5 m","pod naslon za roke",15,"https://www.ebay.de/str/ausmachinegasfedern"],["Linearno vodilo MGN12H 300 mm z vozičkom","",15,"ocena"],["Nosilna plošča Al 220×420×4 + 4 U-objemke M6","",15,"ocena"],["Blazina 300×280×60 na plošči Al 3 mm + kotnik","pena + umetno usnje",25,"ocena"],["2 gumijasta odbojnika, vijaki, guma ob naslon","",6,"ocena"],["Tekstilna prevleka","",5,"ocena"]];
+$("b8").innerHTML=B8.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3].startsWith('http')?`<a href="${r[3]}">povezava</a>`:r[3]}</td></tr>`).join('');
+$("b8s").textContent=`Skupaj ≈ ${B8.reduce((a,r)=>a+r[2],0)} € (brez baterije in elektrike)`;
+const g=9.81;
+function calc(){
+ const m=+$("q8m").value||0,c=+$("q8c").value||0,t=+$("q8t").value||0,p=(+$("q8p").value||0)/100;
+ const head=0.07*m*g,cw=c*g,F1=Math.ceil((head+cw+t)/10)*10,F2=F1*(1+p),tTop=F1-head-cw,tBot=F2-head-cw;
+ const box=(v,l,bad)=>`<div${bad?' class="bad"':''}><b>${v}</b><span>${l}</span></div>`;
+ $("o8").innerHTML=box(Math.round(head)+" N","teža glave (ocena)")+box(F1+" N","naroči silo F1 (iztegnjeno)")+box(Math.round(tTop)+" N","vlek na vrhu hoda")+box(Math.round(tBot)+" N","vlek na začetku dviga",tBot>50);
+}
+$("f8").addEventListener("input",calc);calc();
+const sl=$("l8");
+function pos(l){const d=l/2;$("v8m").setAttribute("transform",`translate(0,${-d})`);$("v8r").setAttribute("height",80+d);$("v8s2").setAttribute("transform",`translate(0,${-d})`);$("l8v").textContent=l}
+sl.addEventListener("input",()=>pos(+sl.value));
+let an=null;$("p8").addEventListener("click",()=>{if(an){cancelAnimationFrame(an);an=null;return}const t0=performance.now();const s=n=>{const l=Math.round((1-Math.cos((n-t0)/7000*Math.PI*2))/2*200);sl.value=l;pos(l);an=requestAnimationFrame(s)};an=requestAnimationFrame(s)});
+pos(0);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
