@@ -1,6 +1,6 @@
 # Razbremenilni stol v3 – nataknjeni modul
 
-Odprt projekt domače izdelave: dvižni modul, ki se brez vrtanja natakne na običajen pisarniški stol in z naramnim pasom razbremeni hrbtenico. Aktuator 12 V (1500 N, hod 200 mm), baterija Einhell Power X-Change 18 V, vtičnica 12 V za masažno blazino.
+Odprt projekt domače izdelave (v3 električni, v4 pnevmatski dvig): dvižni modul, ki se brez vrtanja natakne na običajen pisarniški stol in z naramnim pasom razbremeni hrbtenico. Aktuator 12 V (1500 N, hod 200 mm), baterija Einhell Power X-Change 18 V, vtičnica 12 V za masažno blazino.
 
 **Spletna stran:** https://bostjankos36-ai.github.io/svetovalec/stol/
 

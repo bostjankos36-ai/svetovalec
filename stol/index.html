@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Razbremenilni stol v3 – nataknjeni modul</title>
+<title>Razbremenilni stol v3 in v4</title>
 <meta name="claude:search" content="Dokumentacija za izdelavo domačega razbremenilnega (trakcijskega) stola, predelanega iz pisarniškega stola z električnim linearnim aktuatorjem, baterijo 18 V in masažno blazino 12 V. Vključuje pregled variante z električnim vzglavnikom, velik plakat in parametrični načrt iz meritev. Vsebuje interaktiven 3D model, načrt konstrukcije z merami, kosovnico, električno shemo, izračun stabilnosti in primerjavo pisarniških stolov od dražjih do cenejših.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 10px;
 <div>
 <canvas id="v3" aria-label="Interaktivni 3D model nataknjenega modula v3"></canvas>
 <div class="ctl"><label for="lift">Dvig: <b id="liftv">0</b> mm</label><input id="lift" type="range" min="0" max="200" value="0">
-<button class="btn" id="play" type="button">Predvajaj dvig</button><button class="btn" id="mnt" type="button">Natakni na stol</button><button class="btn" id="exb" type="button">Razstavi</button></div>
+<button class="btn" id="play" type="button">Predvajaj dvig</button><button class="btn" id="mnt" type="button">Natakni na stol</button><button class="btn" id="exb" type="button">Razstavi</button><button class="btn" id="v4b" type="button">v4 pnevmatika</button></div>
 <p class="small">Model zavrtiš s prstom ali miško. Turkizen je jarem z naramnim pasom, temno siv pa obstoječi stol.</p>
 </div>
 </div></header>
@@ -63,7 +63,7 @@ nav a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);
 @media(max-width:900px){nav{position:static}}
 </style>
 <nav><div class="w scroll">
-<a href="#v3s">Različica 3</a><a href="#v02">Varianta 0.2</a><a href="#varnost">Varnost</a><a href="#prototip">Prototip 1</a><a href="#predlog">Novi predlog</a><a href="#nacrt">Načrt</a><a href="#kosovnica">Kosovnica</a><a href="#vezava">Vezava</a><a href="#izdelava">Izdelava</a><a href="#stabilnost">Stabilnost</a><a href="#stoli">Izbor stolov</a><a href="#raziskava">Raziskava</a>
+<a href="#v4s">Različica 4</a><a href="#v3s">Različica 3</a><a href="#v02">Varianta 0.2</a><a href="#varnost">Varnost</a><a href="#prototip">Prototip 1</a><a href="#predlog">Novi predlog</a><a href="#nacrt">Načrt</a><a href="#kosovnica">Kosovnica</a><a href="#vezava">Vezava</a><a href="#izdelava">Izdelava</a><a href="#stabilnost">Stabilnost</a><a href="#stoli">Izbor stolov</a><a href="#raziskava">Raziskava</a>
 </div></nav>
 
 <style>
@@ -99,6 +99,104 @@ dialog#plk .bar{height:56px;display:flex;gap:10px;align-items:center;padding:0 1
 #pd text{font:12px "Source Sans 3";fill:var(--ink)}#pd .d{stroke:var(--red);stroke-width:1;fill:none}#pd .dt{fill:var(--red);font-size:11px}
 @media(max-width:860px){.pc{grid-template-columns:minmax(0,1fr)}.verd{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+#v4s{background:var(--pn)}
+#v4s .g2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+#v4s figure{margin:0;background:#fff;border-radius:12px;padding:8px}#v4s figure img{width:100%;display:block}
+#v4s figcaption{font-size:14px;color:#4d5b66;padding:4px 4px 0}
+#pn{width:100%;height:auto;background:var(--bg);border-radius:12px;display:block}
+#pn text{font:12px "Source Sans 3";fill:var(--ink)}#pn .l{stroke:var(--ink);stroke-width:1.6;fill:none}#pn .a{stroke:#2f6fb0;stroke-width:2.4;fill:none}
+#pn .b{fill:var(--bg);stroke:var(--ink);stroke-width:1.4}
+.calc4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.calc4 form{display:grid;gap:10px}.calc4 label{display:grid;grid-template-columns:minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:15px}
+.calc4 input,.calc4 select{font:16px "Source Sans 3";padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.out4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.out4 div{background:var(--bg);border-radius:10px;padding:10px 12px}.out4 b{display:block;font:800 24px Archivo;color:var(--tl)}.out4 span{font-size:13px;color:var(--mut)}
+.out4 div.bad b{color:var(--red)}
+@media(max-width:860px){#v4s .g2,.calc4{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v4s"><div class="w">
+<h2>Različica 4: pnevmatski dvig. Sila je omejena s tlakom, zrak da kompresor na baterijo Einhell</h2>
+<p>Stolp, natikanje in sedežni sklop ostanejo enaki kot v v3. Električni aktuator zamenja pnevmatski cilinder Ø50 × 200. Zrak shranjuje 5-litrski rezervoar, ki ga napolni akumulatorski kompresor Einhell PRESSITO z isto baterijo Power X-Change 18 V. Dvig in spust upravljaš z ročnim ventilom na naslonu za roke. Ko ročico spustiš, se vrne v sredino in cilinder obstane.</p>
+<div class="g2">
+<figure><img src="img/v4_iso.jpg" alt="3D model v4: cilinder, ventilska plošča, rezervoar in kompresor na stolpu"><figcaption>v4 na stolu. Modri cilinder, ventilska plošča z dvema manometroma, rezervoar 5 l in kompresor na tleh. Model zgoraj preklopiš z gumbom »v4 pnevmatika«.</figcaption></figure>
+<div>
+<h3>Zakaj pnevmatika</h3>
+<ul>
+<li><b>Sila je fizično omejena:</b> cilinder ne more potegniti močneje, kot dovoli regulator tlaka. Pri Ø50 in 4 bar je to okoli 700 N, pri 3 bar okoli 530 N.</li>
+<li><b>Mehak, vzmeten dvig:</b> zrak se stisne, zato ni sunkov. Hitrost nastaviš z dušilkama.</li>
+<li><b>Tiho med uporabo:</b> kompresor polni rezervoar pred sejo, ne med dvigom.</li>
+<li><b>Ena baterija:</b> Einhell PRESSITO uporablja tvojo baterijo Power X-Change.</li>
+</ul>
+<h3>Na kaj paziti</h3>
+<ul>
+<li>Zrak pušča, zato položaj drži <b>dvojni pilotni nepovratni ventil</b> neposredno na cilindru. Ta drži tudi, če poči cev.</li>
+<li>Avtomobilski kompresorji niso za neprekinjeno delo: rezervoar polni v presledkih in upoštevaj navodila proizvajalca.</li>
+<li>Rezervoar mora imeti <b>varnostni ventil</b> (8 bar) in manometer. Ne prekoračuj tlaka, za katerega je rezervoar narejen.</li>
+<li>Izklop v sili je pnevmatski ventil z gobico. Zapre dovod in cilinder <b>počasi</b> spusti skozi dušilko, ne sunkovito.</li>
+</ul>
+</div>
+</div>
+
+<h3>Pnevmatska shema</h3>
+<svg id="pn" viewBox="0 0 980 330" role="img" aria-label="Pnevmatska shema v4">
+<text x="14" y="22" font-weight="600">Pnevmatska shema v4 (poenostavljeni simboli po ISO 1219)</text>
+<circle class="b" cx="60" cy="170" r="30"/><path class="l" d="M60 146 L80 182 L40 182 Z"/><text x="22" y="222">1 kompresor</text><text x="22" y="236">Einhell 18 V</text>
+<path class="a" d="M90 170 H130"/><rect class="b" x="130" y="158" width="28" height="24"/><text x="122" y="208">2 ventil</text><text x="122" y="222">za polnjenje</text>
+<path class="a" d="M158 170 H190"/><circle class="l" cx="200" cy="170" r="8"/><path class="l" d="M192 162 L208 178"/><text x="182" y="150">3 nepovr.</text>
+<path class="a" d="M208 170 H240"/><rect class="b" x="240" y="130" width="70" height="80" rx="30"/><text x="252" y="175">4 rez.</text><text x="250" y="230">5 l, 8 bar</text>
+<path class="l" d="M275 130 V100"/><rect class="b" x="262" y="80" width="26" height="20"/><text x="292" y="92">5 varnostni 8 bar</text>
+<circle class="b" cx="330" cy="215" r="12"/><text x="320" y="248">M1</text><path class="l" d="M310 200 L322 208"/>
+<path class="a" d="M310 170 H350"/><rect class="b" x="350" y="152" width="40" height="36"/><path class="l" d="M356 170 H384 M378 164 L384 170 L378 176"/><text x="342" y="208">6 zaporni</text>
+<path class="a" d="M390 170 H420"/><rect class="b" x="420" y="148" width="44" height="44"/><path class="l" d="M430 186 L454 154 M450 154 H454 V158"/><circle class="b" cx="442" cy="120" r="12"/><path class="l" d="M442 132 V148"/><text x="410" y="212">7 regulator</text><text x="410" y="226">= sila (M2)</text>
+<path class="a" d="M464 170 H494"/><rect class="b" x="494" y="150" width="36" height="40"/><rect x="494" y="150" width="36" height="40" fill="none" stroke="#c0392b" stroke-width="2"/><circle cx="512" cy="140" r="9" fill="#c0392b"/><text x="478" y="212">8 izklop v sili</text><text x="478" y="226">3/2, gobica</text>
+<path class="a" d="M530 170 H560"/>
+<rect class="b" x="560" y="146" width="40" height="48"/><rect class="b" x="600" y="146" width="40" height="48"/><rect class="b" x="640" y="146" width="40" height="48"/>
+<path class="l" d="M570 160 L590 180 M590 160 L570 180"/><path class="l" d="M620 156 V184 M616 156 H624 M616 184 H624"/><path class="l" d="M650 184 L670 156 M660 184 L680 156"/>
+<path class="l" d="M680 170 h14 m-6 -6 l6 6 l-6 6"/><text x="556" y="212">9 ročni ventil 5/3, sredina zaprta,</text><text x="556" y="226">vzmetno vračanje (spust = stop)</text>
+<path class="a" d="M610 146 V112 H760 M630 146 V96 H760"/>
+<rect class="b" x="700" y="102" width="26" height="20"/><text x="694" y="92">10 dušilki (2×)</text>
+<rect class="b" x="760" y="86" width="40" height="40"/><text x="742" y="140">11 pilotni</text><text x="742" y="154">nepovratni (2×)</text>
+<path class="a" d="M800 96 H860 V170 M800 116 H840 V250 H860"/>
+<rect class="b" x="860" y="160" width="100" height="100"/><rect class="b" x="868" y="170" width="16" height="80"/><path class="l" d="M884 210 H950 M884 210 V170"/><text x="862" y="285">12 cilinder Ø50×200</text><text x="862" y="300">dvig = izvlek</text>
+<path class="l" d="M580 194 V214 M576 214 H584"/><text x="600" y="250">dušilci izpuha</text>
+</svg>
+
+<h3>Kalkulator: sila, poraba zraka, število dvigov</h3>
+<div class="calc4">
+<form id="f4">
+<label for="q_d">Premer bata (mm)<select id="q_d"><option>32</option><option>40</option><option selected>50</option><option>63</option></select></label>
+<label for="q_p">Delovni tlak (bar)<input id="q_p" type="number" value="4" min="1" max="8" step="0.5"></label>
+<label for="q_m">Uporabnik (kg)<input id="q_m" type="number" value="80" min="30" max="150"></label>
+<label for="q_s">Hod (mm)<input id="q_s" type="number" value="200" min="50" max="300"></label>
+<label for="q_v">Rezervoar (l)<input id="q_v" type="number" value="5" min="1" max="20"></label>
+<label for="q_t">Tlak v rezervoarju (bar)<input id="q_t" type="number" value="8" min="3" max="10" step="0.5"></label>
+<label for="q_q">Kompresor pri 7 bar (l/min)<input id="q_q" type="number" value="6" min="1" max="30"></label>
+</form>
+<div class="out4" id="o4"></div>
+</div>
+<p class="small">Sila je teoretična, zmanjšana za 10 % trenja. Potrebna sila je ocena: 60 % telesne mase za zgornji del telesa + 10 %. Poraba zraka je v litrih pri atmosferskem tlaku.</p>
+
+<h3>Kompresorji na baterijo in USB</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Kompresor</th><th>Napajanje</th><th>Največji tlak</th><th>Pretok</th><th>Cena</th><th>Ocena za v4</th></tr></thead><tbody>
+<tr><td><a href="https://www.einhell.de/en/p/4020460/">Einhell PRESSITO (hibrid, 4020460)</a></td><td>PXC 18 V ali 230 V</td><td>11 bar</td><td>10 l/min pri 4 bar, 8 pri 7 bar</td><td>preveri pri trgovcu</td><td><b>najboljši</b>: tvoja baterija, predizbira tlaka, tudi na omrežje</td></tr>
+<tr><td><a href="https://www.mediamarkt.at/de/product/_einhell-pressito-1821-akku-kompressor-rot-105630452.html">Einhell PRESSITO 18/21 (4020467)</a></td><td>PXC 18 V</td><td>10,5 bar</td><td>9 l/min pri 4 bar, 6 pri 7 bar</td><td>≈ 64–97 €</td><td>dober, cenejši; pri visokem tlaku brez predizbire, zato pazi na manometer</td></tr>
+<tr><td><a href="https://www.lidl.de/p/parkside-20-v-akku-kompressor-und-luftpumpe-pka-20-li-c3-ohne-akku-und-ladegeraet/p100398778">Parkside PKA 20-Li C3</a></td><td>Parkside X 20 V</td><td>10,3 bar</td><td>21 l/min sesalno</td><td>32,99 € (Lidl DE)</td><td>poceni, a potrebuje drugo baterijo</td></tr>
+<tr><td><a href="https://www.mi.com/global/product/xiaomi-portable-electric-air-compressor-1s/">Xiaomi Air Compressor 1S</a></td><td>notranja baterija 14,8 Wh, polnjenje USB-C</td><td>10,3 bar</td><td>15 l/min (prosti pretok)</td><td>preveri pri trgovcu</td><td>samo za dopolnjevanje: majhna baterija, počasi pri 8 bar</td></tr>
+</tbody></table></div>
+
+<h3>Primerni cilindri (dvosmerni, Ø50, hod 200)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Cilinder</th><th>Sila pri 6 bar</th><th>Cena</th><th>Opomba</th></tr></thead><tbody>
+<tr><td><a href="https://ftp.festo.com/public/PNEUMATIC/SOFTWARE_SERVICE/DataSheet/SR_RS/196007.pdf">Festo DSNU-50-200-P-A (okrogli)</a></td><td>1178 N izvlek / 990 N uvlek</td><td>po ponudbi</td><td>kompakten, priključek G1/4, 1,9 kg</td></tr>
+<tr><td><a href="https://www.tme.eu/hr/details/ps050.0200.00/pogoni/pneumat/">Pneumat PS050.0200.00 (profilni ISO 15552)</a></td><td>≈ 1178 N</td><td>≈ 124 € z DDV (TME)</td><td>profilni, enostavna pritrditev</td></tr>
+<tr><td><a href="https://pneumaticsexpress.com/products/airtac-sc50x200s-tie-rod-pneumatic-air-cylinder-50mm-bore-200mm-stroke">AirTAC SC50×200S</a></td><td>≈ 1178 N</td><td>≈ 97 $</td><td>z magnetom za senzor položaja</td></tr>
+</tbody></table></div>
+
+<h3>Kosovnica v4 (namesto elektrike v3)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Del</th><th>Specifikacija</th><th>≈ €</th></tr></thead><tbody id="b4"></tbody></table></div>
+<p id="b4s" style="font:700 20px Archivo"></p>
+<p class="small">Cene z oznako »ocena« so okvirne za Slovenijo in EU, december 2026. Elektro omarica, aktuator in upravljalnik iz v3 niso potrebni. Spodnji nosilec cilindra je zaradi daljše vgradne dolžine okoli 70 mm nižje kot pri aktuatorju.</p>
+</div></section>
+
 <style>
 #v3s .gal{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
 #v3s figure{margin:0;background:#fff;border-radius:12px;padding:8px}#v3s figure img{width:100%;display:block}
@@ -505,9 +603,9 @@ if(window.THREE&&window.buildV3){
  const fl=new T.DirectionalLight(0xffffff,.35);fl.position.set(-2,1.5,-1.5);sc.add(fl);
  const gr=new T.Mesh(new T.PlaneGeometry(6,6),new T.ShadowMaterial({opacity:.16}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;sc.add(gr);
  const md=buildV3(T,sc);
- let yaw=-2.35,pit=.28,dist=3.4,drag=null,lift=0,mount=1,ex=0;
+ let yaw=-2.35,pit=.28,dist=3.4,drag=null,lift=0,mount=1,ex=0,vv=3;
  function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;dist=w/h<1?4.6:3.5;cam.updateProjectionMatrix();draw()}
- function draw(){md.set({lift,mount,ex});const t=[0,.78,-.15];cam.position.set(t[0]+Math.sin(yaw)*Math.cos(pit)*dist,t[1]+Math.sin(pit)*dist,t[2]+Math.cos(yaw)*Math.cos(pit)*dist);cam.lookAt(...t);R.render(sc,cam)}
+ function draw(){md.set({lift,mount,ex,v:vv});const t=[0,.78,-.15];cam.position.set(t[0]+Math.sin(yaw)*Math.cos(pit)*dist,t[1]+Math.sin(pit)*dist,t[2]+Math.cos(yaw)*Math.cos(pit)*dist);cam.lookAt(...t);R.render(sc,cam)}
  const ro=new ResizeObserver(size);ro.observe(cv);
  cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
  cv.addEventListener("pointermove",e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.01;pit=Math.max(-.1,Math.min(1.2,pit+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];draw()});
@@ -519,6 +617,7 @@ if(window.THREE&&window.buildV3){
  $("play").addEventListener("click",()=>run(k=>{lift=Math.round((1-Math.cos(k*Math.PI*2))/2*200);sl.value=lift;$("liftv").textContent=lift},6000));
  $("mnt").addEventListener("click",()=>{ex=0;$("exb").textContent="Razstavi";run(k=>{mount=k},4500)});
  $("exb").addEventListener("click",()=>{const to=ex>0.5?0:1.4,fr=ex;$("exb").textContent=to?"Sestavi":"Razstavi";run(k=>{ex=fr+(to-fr)*k},1500)});
+ $("v4b").addEventListener("click",()=>{vv=vv===4?3:4;$("v4b").textContent=vv===4?"v3 elektrika":"v4 pnevmatika";draw()});
  size();
 }else{cv.outerHTML='<p class="small">3D model se ni naložil.</p>'}
 }
@@ -572,6 +671,23 @@ function pdraw(){
   `<li>Izpeljano: plošča ${P}×340 mm, nosilec ${C}×60 mm, objemki 40×30 z izvrtino Ø${bore} H8 (z 1 mm gumijasto oblogo Ø${bore+2}), aktuator 12 V hod ${H} mm, 5–7 mm/s.</li>`;
 }
 $("pf").addEventListener("input",pdraw);$("pf").addEventListener("submit",e=>e.preventDefault());pdraw();
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const B4=[["Kompresor Einhell PRESSITO 18/21","PXC 18 V, 10,5 bar, brez baterije",80],["Cilinder Ø50 × 200, dvosmerni","ISO 15552 ali okrogli, G1/4",110],["Rezervoar 5 l","10 bar, z varnostnim ventilom 8 bar in manometrom (ocena)",45],["Ventil za polnjenje + nepovratni ventil","Schrader G1/4 (ocena)",10],["Zaporni ventil","krogelni G1/4 (ocena)",8],["Regulator tlaka z manometrom","0–8 bar, G1/4 (ocena)",30],["Izklop v sili","3/2 ventil z gobico, G1/4 (ocena)",40],["Ročni ventil 5/3","sredina zaprta, vzmetno vračanje, G1/8–G1/4 (ocena)",60],["Dušilno-nepovratna ventila","za cilinder, 2 kos (ocena)",20],["Dvojni pilotni nepovratni ventil","na cilinder, G1/4 (ocena)",35],["Cevi PU 8/6 + nasadni priključki + dušilci","5 m, 15 kosov (ocena)",30],["Nosilec cilindra + vilica batnice","S235, M16×1,5 (ocena)",20]];
+$("b4").innerHTML=B4.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+$("b4s").textContent=`Skupaj pnevmatika ≈ ${B4.reduce((a,r)=>a+r[2],0)} € (+ stolp in sedežni sklop iz v3)`;
+function c4(){
+ const D=+$("q_d").value,p=+$("q_p").value,m=+$("q_m").value,s=+$("q_s").value,V=+$("q_v").value,pt=+$("q_t").value,Q=+$("q_q").value;
+ const A=Math.PI*D*D/4/1e6, F=p*1e5*A*0.9, need=m*9.81*0.6*1.1;
+ const air=A*s/1000*(p+1)*1000, lifts=Math.max(0,V*(pt-p)/air), fill=V*pt/Q;
+ const k=(t,v,ok,cls)=>`<div class="${ok===false?'bad':''}"><span>${t}</span><b>${v}</b><span>${cls||''}</span></div>`;
+ $("o4").innerHTML=k("Sila cilindra",Math.round(F)+" N",F>=need,`potrebno ≈ ${Math.round(need)} N`)+k("Zrak na en dvig",air.toFixed(1)+" l","",`pri ${p} bar`)+
+  k("Dvigov iz polnega rezervoarja",Math.floor(lifts),lifts>=3,"brez kompresorja")+k("Polnjenje rezervoarja",(fill).toFixed(1)+" min",fill<=12,"od 0 do "+pt+" bar (ocena)");
+}
+$("f4").addEventListener("input",c4);$("f4").addEventListener("submit",e=>e.preventDefault());c4();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

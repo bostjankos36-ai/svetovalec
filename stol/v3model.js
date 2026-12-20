@@ -11,7 +11,8 @@ window.buildV3 = function (T, scene) {
   const root = new T.Group(); scene.add(root);
   const G = { chair: new T.Group(), tower: new T.Group(), car: new T.Group(), board: new T.Group() };
   Object.values(G).forEach(g => root.add(g));
-  const parts = [];
+  const parts = [], EL = [], PN = [];
+  let tagE = false, tagP = false;
   const mm = v => v / 1000;
   function bx(g, x0, x1, y0, y1, z0, z1, m, ex) {
     const o = new T.Mesh(new T.BoxGeometry(mm(x1 - x0), mm(y1 - y0), mm(z1 - z0)), m);
@@ -24,7 +25,7 @@ window.buildV3 = function (T, scene) {
     else o.position.set(mm(x), mm((y0 + y1) / 2), mm(z));
     g.add(o); reg(o, ex); return o;
   }
-  function reg(o, ex) { o.castShadow = true; o.receiveShadow = true; o.userData.base = o.position.clone(); o.userData.ex = ex ? new T.Vector3(...ex.map(mm)) : new T.Vector3(); parts.push(o); }
+  function reg(o, ex) { if (tagE) EL.push(o); if (tagP) PN.push(o); o.castShadow = true; o.receiveShadow = true; o.userData.base = o.position.clone(); o.userData.ex = ex ? new T.Vector3(...ex.map(mm)) : new T.Vector3(); parts.push(o); }
 
   /* ---------- STOL (obstoječ, ni del modula) ---------- */
   const C = G.chair;
@@ -62,8 +63,10 @@ window.buildV3 = function (T, scene) {
   cy(W, 5, 250, -35, 35, -460, mat.red, [80, -80, 0], 'x');                    // zatič noge
   bx(W, -7.5, 7.5, 860, 1360, -515, -500, mat.aluD, [0, 0, -50]);              // 7 vodilo MGN15
   bx(W, -25, 25, 725, 755, -575, -500, mat.steel, [0, 0, -120]);               // 12b nosilec aktuatorja
+  tagE = true;
   cy(W, 28, 0, 750, 990, -565, mat.box, [0, 0, -160]);                         // 12 aktuator – ohišje
   bx(W, 28, 92, 760, 835, -595, -535, mat.box, [0, 0, -160]);                  // motor
+  tagE = false;
   for (const s of [-1, 1]) {
     bx(W, s > 0 ? 20 : -240, s > 0 ? 240 : -20, 1060, 1090, -475, -445, mat.alu, [s * 90, 60, 0]);      // 11 natični nosilec
     bx(W, s > 0 ? 200 : -240, s > 0 ? 240 : -200, 1103, 1109, -475, -225, mat.alu, [s * 90, 150, 0]);   // kavelj – zgornja
@@ -76,6 +79,7 @@ window.buildV3 = function (T, scene) {
   bx(W, -258, 258, 790, 815, -246, -242, mat.strap, [0, 0, 80]); bx(W, -258, 258, 790, 815, -508, -504, mat.strap, [0, 0, -80]);
   for (const s of [-1, 1]) bx(W, s > 0 ? 254 : -258, s > 0 ? 258 : -254, 790, 815, -508, -242, mat.strap, [s * 30, 0, 0]);
   bx(W, 60, 110, 785, 820, -515, -506, mat.steel, [0, 0, -80]);
+  tagE = true;
   // 13 elektro omarica + baterija + izklop v sili
   bx(W, -80, 80, 480, 640, -580, -505, mat.box, [0, 0, -140]);
   bx(W, 80, 160, 500, 585, -572, -512, mat.red, [80, 0, -140]); bx(W, 80, 160, 585, 600, -572, -512, mat.foam, [80, 0, -140]);
@@ -85,6 +89,8 @@ window.buildV3 = function (T, scene) {
   bx(W, 262, 298, 692, 712, 20, 110, mat.foam, [80, 40, 0]); bx(W, 270, 290, 712, 714, 40, 60, mat.teal, [80, 40, 0]); bx(W, 270, 290, 712, 714, 70, 90, mat.teal, [80, 40, 0]);
   const cab = new T.CatmullRomCurve3([[280, 692, 20], [300, 640, -100], [260, 600, -300], [120, 590, -480], [60, 600, -505]].map(p => new T.Vector3(...p.map(mm))));
   const cm = new T.Mesh(new T.TubeGeometry(cab, 40, mm(3), 6), mat.foam); W.add(cm); reg(cm, [40, 20, -60]);
+  tagE = false;
+
 
   // 18 ročaj, 19 transportni kolesci, 20 ščitnika vodila
   for (const s of [-1, 1]) bx(W, s * 50 - 6, s * 50 + 6, 1420, 1470, -466, -454, mat.aluD, [0, 80, 0]);
@@ -93,6 +99,28 @@ window.buildV3 = function (T, scene) {
   for (const s of [-1, 1]) { cy(W, 30, 50, s * 45 - 12, s * 45 + 12, -530, mat.rub, [0, -180, -40], 'x'); }
   const pc = M(0xbfe3ea, { transparent: true, opacity: .28, roughness: .1, metalness: 0 });
   for (const s of [-1, 1]) bx(W, s > 0 ? 74 : -77, s > 0 ? 77 : -74, 860, 1360, -548, -500, pc, [s * 100, 0, 0]);
+
+
+  /* ---------- v4: PNEVMATIKA ---------- */
+  tagP = true;
+  const blue = M(0x2f6fb0, { roughness: .35, metalness: .5 }), green = M(0x2b8a3e, { roughness: .5 }), hose = M(0x3a7bd5, { roughness: .6 });
+  bx(W, -32, 32, 680, 930, -597, -533, blue, [0, 0, -160]);                    // 22 cilinder Ø50 ISO 15552
+  bx(W, -36, 36, 676, 690, -601, -529, mat.aluD, [0, 0, -160]); bx(W, -36, 36, 920, 934, -601, -529, mat.aluD, [0, 0, -160]);
+  cy(W, 10, 0, 934, 975, -565, mat.alu, [0, 0, -160]);
+  bx(W, -25, 25, 655, 685, -575, -500, mat.steel, [0, 0, -120]);
+  cy(W, 75, 140, 40, 400, -560, M(0xd8dde0, { roughness: .4, metalness: .4 }), [140, 0, -100]);   // 23 rezervoar 5 l
+  cy(W, 10, 140, 400, 430, -560, mat.red, [140, 0, -100]);
+  bx(W, -210, -70, 0, 190, -640, -500, M(0xc0392b, { roughness: .5 }), [-120, 0, -80]);           // 24 kompresor Einhell
+  bx(W, -200, -80, 190, 205, -630, -510, mat.foam, [-120, 0, -80]);
+  bx(W, -90, 90, 470, 650, -585, -505, mat.box, [0, 0, -140]);                // 25 ventilska plošča
+  for (const [x, y] of [[-45, 600], [45, 600]]) { const g = new T.Mesh(new T.CylinderGeometry(mm(22), mm(22), mm(10), 24), mat.foam); g.rotation.x = Math.PI / 2; g.position.set(mm(x), mm(y), mm(-590)); W.add(g); reg(g, [0, 0, -140]); }
+  cy(W, 14, 0, 640, 660, -545, mat.red, [0, 40, -140]);
+  bx(W, 262, 298, 692, 718, 20, 110, green, [80, 40, 0]); cy(W, 5, 280, 718, 770, 65, mat.red, [80, 40, 0]);   // 26 ročni ventil
+  const h1 = new T.CatmullRomCurve3([[280, 692, 30], [300, 600, -150], [200, 560, -420], [60, 560, -510]].map(p => new T.Vector3(...p.map(mm))));
+  const h2 = new T.CatmullRomCurve3([[-140, 205, -560], [-100, 350, -600], [0, 470, -590]].map(p => new T.Vector3(...p.map(mm))));
+  const h3 = new T.CatmullRomCurve3([[20, 650, -560], [30, 700, -610], [32, 760, -600]].map(p => new T.Vector3(...p.map(mm))));
+  for (const c of [h1, h2, h3]) { const t = new T.Mesh(new T.TubeGeometry(c, 30, mm(4), 6), hose); W.add(t); reg(t, [0, 0, -100]); }
+  tagP = false;
 
   /* ---------- VOZIČEK (premično) ---------- */
   const K = G.car;
@@ -108,7 +136,7 @@ window.buildV3 = function (T, scene) {
     const pad = new T.Mesh(new T.CylinderGeometry(mm(28), mm(28), mm(110), 16), mat.foam); pad.rotation.x = Math.PI / 2; pad.position.set(mm(s * 160), mm(950), mm(-200)); K.add(pad); reg(pad, [0, 160, 80]);
   }
 
-  const st = { lift: 0, ex: 0, mount: 1 };
+  const st = { lift: 0, ex: 0, mount: 1, v: 3 };
   function apply() {
     const a = Math.min(Math.max(st.mount * 2, 0), 1), b = Math.min(Math.max(st.mount * 2 - 1, 0), 1);
     const ease = t => t * t * (3 - 2 * t);
@@ -116,6 +144,8 @@ window.buildV3 = function (T, scene) {
     G.car.position.copy(G.tower.position); G.car.position.y += mm(st.lift);
     G.board.position.set(0, .05 * (1 - ease(b)), .55 * (1 - ease(b)));
     for (const p of parts) p.position.copy(p.userData.base).addScaledVector(p.userData.ex, st.ex);
+    for (const p of EL) p.visible = st.v !== 4;
+    for (const p of PN) p.visible = st.v === 4;
   }
   apply();
   const anchors = [
