@@ -7,7 +7,7 @@
 <link rel="icon" href="ikona-192.png" type="image/png">
 <link rel="apple-touch-icon" href="ikona-180.png">
 <meta name="theme-color" content="#1b7a8c">
-<title>Svetovalec za vinograd, sadovnjak, vrt, njivo in živino</title>
+<title>Svetovalec</title>
 <style>
   :root {
     --galica: #1b7a8c;   /* modra galica */
@@ -139,6 +139,12 @@
   .glavni button { display: flex; flex-direction: column; align-items: center; gap: .25rem; min-width: 0; letter-spacing: -.01em; background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.7); font-size: .78rem; font-weight: 800; padding: .55rem .1rem .45rem; }
   .glavni .ik { width: 1.8rem; height: 1.8rem; }
   .glavni b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @media (max-width: 30rem) {
+    header:not(.mala) .glavni { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); }
+    header:not(.mala) .glavni button { flex-direction: row; justify-content: center; gap: .3rem; padding: .45rem .2rem; font-size: .76rem; }
+    header:not(.mala) .glavni .ik { width: 1.25rem; height: 1.25rem; flex: none; }
+    header:not(.mala) .glavni b { white-space: normal; line-height: 1.1; text-align: left; }
+  }
   .glavni button.aktiven { background: #fff; color: var(--galica); border-color: #fff; }
   .glavni button[aria-expanded=true] { box-shadow: 0 0 0 3px var(--grozd); }
   /* vrstica strani izbranega menija (zavihki), vodoravno drsenje */
@@ -1080,6 +1086,7 @@
 <main id="domov" role="tabpanel" hidden>
   <section>
     <div class="vreme" id="vreme" hidden></div>
+    <div class="vreme" id="domRoki" hidden></div>
     <div class="ploscice" id="ploscice"></div>
   </section>
 </main>
@@ -1526,7 +1533,7 @@ function roki(p) {
   });
   return out.sort((a, b) => a.d - b.d);
 }
-const rokiHtml = (sez, podrocje) => sez.length ? `<ul class="roki">${sez.map(x => `<li><strong${x.pozno ? ' style="color:var(--grozd)"' : ''}>${fmt(x.d)}</strong>${podrocje ? ' · ' + MENIJI[x.p][0] : ''} · ${x.t}
+const rokiHtml = (sez, podrocje) => sez.length ? `<ul class="roki">${sez.map(x => `<li><strong${x.pozno ? ' style="color:var(--grozd)"' : ''}>${fmt(x.d)}</strong>${podrocje ? ' · ' + MENIJI[x.p][0] : ''} · ${ets(x.t)}
   ${x.pozno ? '' : gumbKoledar(x.naslov, x.d, x.t)}</li>`).join('')}</ul>` : '';
 
 /* --- povezave med deli strani --- */
@@ -2048,7 +2055,7 @@ function bolKartica(p, [ime, kje, n, kaj], zdaj, naj = [], odprto = false) {
     <div class="trak">${[...n].map((x, i) => `<span class="n${x}${i === zdaj ? ' zdaj-m' : ''}">${M[i]}</span>`).join('')}</div><p>${kaj}</p>
     <details${odprto ? ' open' : ''}><summary>Sredstva, karenca, odpornost in naslednje obdobje</summary><dl class="ffs">
       <dt>Priporočeno naslednje obdobje</dt><dd>${obdobje(n, zdaj)}</dd>${d.cas ? `<dt>Navodilo</dt><dd>${d.cas}</dd>` : ''}
-      ${z ? `<dt>Po vašem dnevniku</dt><dd>Zadnjič ${fmt(lokalno(z.d))}: ${z.n} (${z.f}).${rokiHtml(rk)}</dd>` : ''}</dl>
+      ${z ? `<dt>Po vašem dnevniku</dt><dd>Zadnjič ${fmt(lokalno(z.d))}: ${ets(z.n)} (${ets(z.f)}).${rokiHtml(rk)}</dd>` : ''}</dl>
     ${sez.length ? `<ul>${sez.map(([[sn, f, sr, k, u, op], i]) => `<li class="${ista(f) ? 'ista' : naj.includes(sn) ? 'naj' : ''}"><div class="frac">${f}</div><div><details style="margin:0"><summary><strong>${sn}</strong> <span class="opis">· karenca ${k}</span></summary><dl class="ffs">
         <dt>Sredstvo</dt><dd>${sr}</dd><dt>Karenca</dt><dd>${k}</dd><dt>Največ uporab</dt><dd>${u}</dd>
         <dt>Odpornost (rezistenca)</dt><dd>${f === '—' ? 'Ni podatka.' : malo(f) ? 'Majhna nevarnost: deluje na več mestih ali biološko.' : 'Večja nevarnost: deluje na enem mestu. Menjavajte skupine: ne škropite zaporedoma z isto skupino.'}</dd>
@@ -2582,7 +2589,7 @@ const ROD = [
   ['Puran', 28, 'nasada jajc', 'izvalitev', [[25, 'prenehajte obračati jajca']]],
   ['Prepelica', 17, 'nasada jajc', 'izvalitev', [[14, 'prenehajte obračati jajca']]]
 ];
-$('rodDatum').value = new Date().toISOString().slice(0, 10);
+$('rodDatum').value = isoDanes();
 const rodDan = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };   // koledarski dnevi, neodvisno od premika ure
 const rodFmt = d => d.toLocaleDateString('sl-SI', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
 function prikaziRod() {
@@ -2704,7 +2711,7 @@ const IK = {
 const ikona = k => `<span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${IK[k]}"/></svg></span>`;
 
 /* ===== NASTAVITVE: jezik, lokacija, pisava, vreme ===== */
-const RAZLICICA = '14. 12. 2026';
+const RAZLICICA = '20. 12. 2026';
 const PREVOD = {
   "Vinograd": ["Vineyard", "Weinberg", "Vinograd", "Vigneto", "Szőlő"],
   "Sadovnjak": ["Orchard", "Obstgarten", "Voćnjak", "Frutteto", "Gyümölcsös"],
@@ -2816,6 +2823,9 @@ const PREVOD = {
   "Vpis v evidenco imetnikov, označevanje živali in sporočanje staleža.": ["Keeper registration, animal identification and headcount reporting.", "Halterregistrierung, Tierkennzeichnung und Bestandsmeldung.", "Upis u evidenciju posjednika, označavanje životinja i prijava stanja.", "Registrazione del detentore, identificazione degli animali e comunicazione della consistenza.", "Állattartói nyilvántartás, az állatok jelölése és az állomány bejelentése."],
   "Vsi zapisi na enem mestu: dela, pridelek, stroški, škropljenja. S tiskom in statistiko.": ["All records in one place: work, yield, costs, sprays. With printing and statistics.", "Alle Einträge an einem Ort: Arbeiten, Ertrag, Kosten, Spritzungen. Mit Druck und Statistik.", "Svi zapisi na jednom mjestu: radovi, prinos, troškovi, prskanja. S ispisom i statistikom.", "Tutte le annotazioni in un posto: lavori, raccolto, costi, trattamenti. Con stampa e statistiche.", "Minden bejegyzés egy helyen: munkák, termés, költségek, permetezések. Nyomtatással és statisztikával."],
   "Svetovalec za vinograd, sadovnjak, vrt, njivo in živino": ["Advisor for vineyard, orchard, garden, field and livestock", "Berater für Weinberg, Obstgarten, Garten, Acker und Tiere", "Savjetnik za vinograd, voćnjak, vrt, njivu i stoku", "Consulente per vigneto, frutteto, orto, campo e bestiame", "Tanácsadó szőlőhöz, gyümölcsöshöz, kerthez, szántóhoz és állatokhoz"],
+  "Okrasne rastline": ["Ornamental plants", "Zierpflanzen", "Ukrasno bilje", "Piante ornamentali", "Dísznövények"],
+  "Svetovalec": ["Advisor", "Berater", "Savjetnik", "Consulente", "Tanácsadó"],
+  "Prihajajoči roki": ["Upcoming dates", "Anstehende Termine", "Nadolazeći rokovi", "Scadenze imminenti", "Közelgő határidők"],
   "Kaj je na vrsti ta mesec. Tapnite meni za podrobnosti.": ["What's due this month. Tap a menu for details.", "Was diesen Monat ansteht. Tippen Sie auf ein Menü für Details.", "Što je na redu ovaj mjesec. Dodirnite izbornik za detalje.", "Cosa fare questo mese. Toccate un menu per i dettagli.", "Mi a teendő ebben a hónapban. Koppintson egy menüre a részletekért."],
   "Jezik, lokacija, vreme, velikost pisave in podatki.": ["Language, location, weather, text size and data.", "Sprache, Standort, Wetter, Schriftgröße und Daten.", "Jezik, lokacija, vrijeme, veličina slova i podaci.", "Lingua, posizione, meteo, dimensione del testo e dati.", "Nyelv, hely, időjárás, betűméret és adatok."],
   "Trta miruje, škropljenje ni potrebno.": ["The vine is dormant, no spraying needed.", "Die Rebe ruht, Spritzen ist nicht nötig.", "Loza miruje, prskanje nije potrebno.", "La vite è a riposo, non serve trattare.", "A szőlő nyugalmi állapotban van, nem kell permetezni."],
@@ -2946,7 +2956,7 @@ const STRANI = [
   ['okr-zap', 'okr', 'dnev', 'Zapiski', 'Vaši zapiski z naslovi', 'zapiski', 'okr']
 ];
 NASLOVI.dnevnik = ['Dnevnik', 'Vsi zapisi na enem mestu: dela, pridelek, stroški, škropljenja. S tiskom in statistiko.'];
-NASLOVI.domov = ['Svetovalec za vinograd, sadovnjak, vrt, njivo, živino in okrasne rastline', 'Kaj je na vrsti ta mesec. Tapnite meni za podrobnosti.'];
+NASLOVI.domov = ['Svetovalec', 'Kaj je na vrsti ta mesec. Tapnite meni za podrobnosti.'];
 const STRAN = Object.fromEntries(STRANI.map(r => [r[0], r]));
 /* Priročnik: ena stran s poglavji (strani, ki niso več v vrstici zavihkov) */
 const PRIROCNIK = { 'vin-pri': ['vin-gnoj', 'rez', 'obnova', 'klet', 'vin-zap'], 'sad-pri': ['sad-gnoj', 'sad-rez', 'sad-baza', 'sad-zap'], 'vrt-pri': ['vrt-gnoj', 'vrt', 'vrt-zap'],
@@ -3119,7 +3129,9 @@ $('zapRed').onchange = () => { NAST.zapRed = $('zapRed').value; nastShrani(); pr
 
 /* domača stran: ploščica za vsak glavni meni */
 function prikaziDomov() {
-  const m = new Date().getMonth();
+  const m = new Date().getMonth(), rk = rokiHtml(roki().filter(x => !NAST.skrij.includes(x.p)).slice(0, 5), true);
+  $('domRoki').hidden = !rk;
+  $('domRoki').innerHTML = rk ? `<h2>${T('Prihajajoči roki')}</h2>${rk}` : '';
   $('ploscice').innerHTML = vidniMeniji().map(([g, [ime, barva]]) => {
     const n = (g === 'vrt' ? [...KOL_VRT.filter(k => imam('vrt', k)), 'vrtvar'] : [g]).reduce((v, k) => v + kolOpravila(k, m).length, 0);
     let t;
