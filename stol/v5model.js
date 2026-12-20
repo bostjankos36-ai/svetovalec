@@ -14,28 +14,28 @@ window.buildV5 = function (T, scene) {
   function cy(g, r, x, y0, y1, z, mt, ax) { const o = new T.Mesh(new T.CylinderGeometry(k(r), k(r), k(Math.abs(y1 - y0)), 24), mt); if (ax === 'x') { o.rotation.z = Math.PI / 2; o.position.set(k((y0 + y1) / 2), k(x), k(z)); } else o.position.set(k(x), k((y0 + y1) / 2), k(z)); o.castShadow = true; g.add(o); return o; }
   // naslon stola (zgornji del) in obstoječi palici vzglavnika
   bx(F, -250, 250, -420, -20, -170, -90, m.chair);
-  for (const s of [-1, 1]) cy(F, 7, s * 90, -60, 10, -45, m.steel);
+  for (const s of [-1, 1]) cy(F, 7, s * 90, -60, -6, -45, m.steel);
   // ohišje (fiksno): 280 × 340 × 90, prozorno v prerezu
   const sh = [[-140, 140, 0, 340, -90, -86], [-140, 140, 0, 4, -90, 0], [-140, 140, 336, 340, -90, 0], [-140, -136, 0, 340, -90, 0], [136, 140, 0, 340, -90, 0]];
   for (const b of sh) shells.push(bx(F, ...b, m.shell));
   for (const [a, b] of [[-140, -68], [-52, 52], [68, 140]]) shells.push(bx(F, a, b, 0, 340, -4, 0, m.shell));
   shells.push(bx(F, -68, -52, 0, 70, -4, 0, m.shell)); shells.push(bx(F, 52, 68, 0, 70, -4, 0, m.shell));
-  for (const s of [-1, 1]) { bx(F, s * 90 - 16, s * 90 + 16, 2, 26, -61, -29, m.alu); cy(F, 6, s * 100, 5, 335, -45, m.steel); }   // objemki palic, vodili Ø12
+  for (const s of [-1, 1]) { bx(F, s * 90 - 16, s * 90 + 16, -30, 0, -61, -29, m.alu); cy(F, 6, s * 100, 5, 335, -45, m.steel); bx(F, s * 100 - 15, s * 100 + 15, 4, 24, -60, -30, m.alu); bx(F, s * 100 - 15, s * 100 + 15, 316, 336, -60, -30, m.alu); }   // objemki palic, vodili Ø12
   // ELEKTRO: motor JGY-370 + vreteno T8x8 + ležaja
   bx(E, -23, 23, 8, 40, -68, -22, m.motor); cy(E, 15, 40, 23, 100, -45, m.motor, 'x');
   cy(E, 4, 0, 65, 335, -45, m.steel); bx(E, -14, 14, 58, 66, -59, -31, m.alu); bx(E, -14, 14, 328, 336, -59, -31, m.alu);
   cy(E, 7, 0, 42, 62, -45, m.alu);
   bx(E, -60, 60, 20, 100, -150, -90, m.red); bx(E, -60, 60, 100, 112, -150, -90, m.black);           // Einhell PXC na hrbtu
   // PNEVMATIKA: cilinder Ø25×100 + škripec 2:1 + ventila + rezervoar
-  cy(P, 14, 0, 10, 220, -45, m.blue); const rod = cy(P, 5, 0, 220, 232, -45, m.steel);
-  const sheave = new T.Mesh(new T.TorusGeometry(k(14), k(3), 8, 20), m.alu); sheave.position.set(0, k(232), k(-45)); P.add(sheave);
+  cy(P, 15, 0, 8, 196, -45, m.blue); const rod = cy(P, 5, 0, 196, 218, -45, m.steel);
+  const sheave = new T.Mesh(new T.TorusGeometry(k(14), k(3), 8, 20), m.alu); sheave.position.set(0, k(218), k(-45)); P.add(sheave);
   bx(P, -50, 50, 20, 60, -150, -90, m.blue); cy(P, 30, 0, 62, 112, -120, m.cable);                  // ventilski blok, rezervoar 0,5 l
-  const cab1 = bx(P, 12, 14, 20, 232, -46, -44, m.cable), cab2 = bx(P, -14, -12, 100, 232, -46, -44, m.cable);
+  const cab1 = bx(P, 12, 14, 24, 218, -46, -44, m.cable), cab2 = bx(P, -14, -12, 75, 218, -46, -44, m.cable);
   // VOZIČEK (premičen): plošča + 4 puše LM12UU + matica + roki + blazina
-  bx(C, -115, 115, 75, 135, -62, -50, m.alu);
-  for (const s of [-1, 1]) for (const yy of [80, 112]) cy(C, 11, s * 100, yy, yy + 22, -45, m.steel);
-  const nut = bx(C, -12, 12, 92, 118, -58, -32, m.brass);
-  for (const s of [-1, 1]) bx(C, s * 60 - 7, s * 60 + 7, 95, 115, -50, 10, m.alu);
+  bx(C, -115, 115, 75, 125, -62, -50, m.alu);
+  for (const s of [-1, 1]) for (const yy of [75, 100]) cy(C, 10.5, s * 100, yy, yy + 25, -45, m.steel);
+  const nut = bx(C, -12, 12, 85, 115, -58, -32, m.brass);
+  for (const s of [-1, 1]) bx(C, s * 60 - 7, s * 60 + 7, 90, 110, -50, 10, m.alu);
   bx(C, -150, 150, 40, 260, 10, 18, m.alu); bx(C, -150, 150, 40, 260, 18, 78, m.cush);
   bx(C, -150, 150, 34, 40, 10, 78, m.teal);
   // ročni upravljalnik na spiralnem kablu
@@ -46,11 +46,11 @@ window.buildV5 = function (T, scene) {
   function apply() {
     C.position.y = k(st.lift);
     E.visible = st.mode === 'e'; P.visible = st.mode === 'p'; nut.visible = st.mode === 'e';
-    rod.scale.y = 1 + st.lift / 2 / 12; rod.position.y = k(220 + (12 + st.lift / 2) / 2); sheave.position.y = k(232 + st.lift / 2);
-    cab1.scale.y = (212 + st.lift / 2) / 212; cab1.position.y = k(20 + (212 + st.lift / 2) / 2);
-    cab2.scale.y = (132 - st.lift / 2) / 132; cab2.position.y = k(100 + st.lift + (132 - st.lift / 2) / 2);
+    rod.scale.y = 1 + st.lift / 2 / 22; rod.position.y = k(196 + (22 + st.lift / 2) / 2); sheave.position.y = k(218 + st.lift / 2);
+    cab1.scale.y = (194 + st.lift / 2) / 194; cab1.position.y = k(24 + (194 + st.lift / 2) / 2);
+    cab2.scale.y = (143 - st.lift / 2) / 143; cab2.position.y = k(75 + st.lift + (143 - st.lift / 2) / 2);
     for (const s of shells) { s.material.opacity = st.cut ? .18 : 1; s.material.depthWrite = !st.cut; }
   }
   apply();
-  return { set(o) { Object.assign(st, o); apply(); }, root };
+  return { set(o) { Object.assign(st, o); apply(); }, root, F, C };
 };

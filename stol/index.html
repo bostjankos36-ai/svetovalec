@@ -111,6 +111,7 @@ dialog#plk .bar{height:56px;display:flex;gap:10px;align-items:center;padding:0 1
 <section id="v5s"><div class="w">
 <h2>Različica 5: ves mehanizem je v vzglavniku, pogon z elektromotorjem ali pnevmatsko, upravljalnik na kablu</h2>
 <p>Vzglavnik postane samostojna enota. Spodaj je fiksno ohišje 280 × 340 × 90 mm, ki se z dvema objemkama pritrdi na obstoječi palici vzglavnika stola. V ohišju so dve vodili Ø12, voziček s štirimi linearnimi pušami, pogon in vsa elektrika. Blazina je pritrjena na voziček skozi dve reži v sprednji steni in se dvigne za 200 mm. Gor in dol upravljaš z ročnim upravljalnikom na spiralnem kablu. Ko tipko spustiš, se vzglavnik ustavi.</p>
+<p style="display:flex;flex-wrap:wrap;gap:10px;margin:12px 0"><a class="btn" href="dokumentacija/Razbremenilni_stol_v5_tehnicna_dokumentacija.pdf">Prenesi PDF v5 (6 listov A3)</a></p>
 <div class="g2">
 <div>
 <canvas id="v5c" aria-label="3D model dvižnega vzglavnika v5"></canvas>
@@ -179,7 +180,7 @@ dialog#plk .bar{height:56px;display:flex;gap:10px;align-items:center;padding:0 1
 <ul>
 <li>Polžni motor <b>JGY-370 12 V</b> je samozaporen: brez toka obstane in ne zdrsne.</li>
 <li>Trapezno vreteno <b>T8×8</b> (8 mm na obrat) z medeninasto matico. Pri 40 vrt/min se vzglavnik dvigne za okoli 5 mm/s, 200 mm v okoli 40 s.</li>
-<li>Dve končni stikali z diodama: na vrhu in na dnu ustavita motor, nasprotna smer pa še deluje.</li>
+<li>Upravljalnik krmili dva releja. Končni stikali na vrhu in na dnu prekineta le svojo smer. Ko tipko spustiš, je motor kratko vezan in zavira; obe tipki hkrati ne naredita kratkega stika.</li>
 <li>Sila okoli 150–170 N (ocena: izkoristek 45 %, navor okoli 5 kg·cm). To zadošča za glavo in šibki člen do 12 kg. Navor preveri na podatkovnem listu izbranega motorja.</li>
 <li>Tiho, natančno, poceni. Samovarovalka 1 A omeji tok.</li>
 </ul></div>
@@ -193,7 +194,7 @@ dialog#plk .bar{height:56px;display:flex;gap:10px;align-items:center;padding:0 1
 </div>
 
 <h3>Upravljalnik na kablu in vezava</h3>
-<p>Ročni upravljalnik ima dve tipki GOR/DOL, ki delujeta le, dokler ju držiš. Primer je <a href="https://reach.dog/shop/electric-linear-actuators-online-store/products/linear-actuator-momentary-control-handle-hand-held-controller">0043012</a> za 12–48 V, velik 148 × 65 × 70 mm. Dodaj mu gobico za izklop v sili v napajalni vod. Vezava za izvedbo E: Einhell 18 V → varovalka 2 A → izklop v sili → pretvornik 12 V 3 A → upravljalnik → končni stikali z diodama → motor. Pri izvedbi P upravljalnik namesto motorja vklaplja tuljavi ventilov. Kabel naj bo spiralni, 4-žilni, 1,5 m. Na ohišju naj bo uvodnica z razbremenitvijo.</p>
+<p>Ročni upravljalnik ima dve tipki GOR/DOL, ki delujeta le, dokler ju držiš. Primer je <a href="https://reach.dog/shop/electric-linear-actuators-online-store/products/linear-actuator-momentary-control-handle-hand-held-controller">0043012</a> za 12–48 V, velik 148 × 65 × 70 mm. Dodaj mu gobico za izklop v sili v napajalni vod. Vezava za izvedbo E: Einhell 18 V → varovalka 2 A → izklop v sili → pretvornik 12 V 3 A → upravljalnik → končni stikali → 2-kanalni relejski modul 12 V → motor. Pri izvedbi P releja namesto motorja vklapljata tuljavi ventilov. Po kablu teče le tok tuljav releja, zato zadošča tanek spiralni 4-žilni kabel, 1,5 m. Na ohišju naj bo uvodnica z razbremenitvijo.</p>
 
 <h3>Kosovnica in cene</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>Izv.</th><th>Del</th><th>Specifikacija</th><th>≈ €</th><th>Vir</th></tr></thead><tbody id="b5"></tbody></table></div>
@@ -796,7 +797,7 @@ $("f4").addEventListener("input",c4);$("f4").addEventListener("submit",e=>e.prev
 <script>
 {
 const $=i=>document.getElementById(i);
-const B5=[["E","Polžni motor JGY-370 12 V, 40 vrt/min, samozaporen","gred Ø6, tok okoli 0,5 A",20,"https://www.ebay.com/itm/316315710545"],["E","Trapezno vreteno T8×8, 300 mm, z medeninasto matico","rezati na 270",5,"https://www.olimex.com/Products/Robot-CNC-Parts/Linear-Guides/SCREW-T8X8-300MM/"],["E","Ležaja KFL08 + elastična sklopka 6/8","",10,"ocena"],["E","Končni stikali + diodi 1N5408","mikrostikala 5 A",4,"ocena"],["E+P","Vodili Ø12 × 330 + 4 puše LM12UU","kaljeni gredi",22,"ocena"],["E+P","Ohišje 280×340×90, voziček, roki, objemki","Al 2–4 mm ali ABS, prirezano",35,"ocena"],["E+P","Blazina 300×220×70","pena + umetno usnje",20,"ocena"],["E+P","Ročni upravljalnik GOR/DOL na kablu","momentni, 2 tipki",21,"https://reach.dog/shop/electric-linear-actuators-online-store/products/linear-actuator-momentary-control-handle-hand-held-controller"],["E+P","Gobica izklop v sili + varovalka 2 A","",12,"ocena"],["E+P","Adapter Einhell PXC + pretvornik 12 V 3 A","",15,"ocena"],["P","Cilinder Ø25 × 100, dvosmerni","ISO 6432",45,"ocena"],["P","Škripec Ø30 + jeklena vrv Ø2 + končnici","2:1",10,"ocena"],["P","2× ventil 3/2 12 V, pilotni nepovratni ventil, mini regulator","M5/G1/8",55,"ocena"],["P","Rezervoar 0,5–1 l + priključek Schrader + cevi 4/6","",25,"ocena"],["P","Kompresor na USB-C (npr. Xiaomi 1S)","10,3 bar, 15 l/min",45,"ocena"]];
+const B5=[["E","Polžni motor JGY-370 12 V, 40 vrt/min, samozaporen","gred Ø6, tok okoli 0,5 A",20,"https://www.ebay.com/itm/316315710545"],["E","Trapezno vreteno T8×8, 300 mm, z medeninasto matico","rezati na 270",5,"https://www.olimex.com/Products/Robot-CNC-Parts/Linear-Guides/SCREW-T8X8-300MM/"],["E","Ležaja KFL08 + elastična sklopka 6/8","",10,"ocena"],["E+P","Končni stikali + 2-kanalni relejski modul 12 V","mikrostikala 5 A",8,"ocena"],["E+P","Vodili Ø12 × 330 + 4 puše LM12UU","kaljeni gredi",22,"ocena"],["E+P","Ohišje 280×340×90, voziček, roki, objemki","Al 2–4 mm ali ABS, prirezano",35,"ocena"],["E+P","Blazina 300×220×70","pena + umetno usnje",20,"ocena"],["E+P","Ročni upravljalnik GOR/DOL na kablu","momentni, 2 tipki",21,"https://reach.dog/shop/electric-linear-actuators-online-store/products/linear-actuator-momentary-control-handle-hand-held-controller"],["E+P","Gobica izklop v sili + varovalka 2 A","",12,"ocena"],["E+P","Adapter Einhell PXC + pretvornik 12 V 3 A","",15,"ocena"],["P","Cilinder Ø25 × 100, dvosmerni","ISO 6432",45,"ocena"],["P","Škripec Ø30 + jeklena vrv Ø2 + končnici","2:1",10,"ocena"],["P","2× ventil 3/2 12 V, pilotni nepovratni ventil, mini regulator","M5/G1/8",55,"ocena"],["P","Rezervoar 0,5–1 l + priključek Schrader + cevi 4/6","",25,"ocena"],["P","Kompresor na USB-C (npr. Xiaomi 1S)","10,3 bar, 15 l/min",45,"ocena"]];
 $("b5").innerHTML=B5.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4].startsWith('http')?`<a href="${r[4]}">povezava</a>`:r[4]}</td></tr>`).join('');
 const sE=B5.filter(r=>r[0]!=="P").reduce((a,r)=>a+r[3],0),sP=B5.filter(r=>r[0]!=="E").reduce((a,r)=>a+r[3],0);
 $("b5s").textContent=`Izvedba E ≈ ${sE} € · izvedba P ≈ ${sP} €`;
