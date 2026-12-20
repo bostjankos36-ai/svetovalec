@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Razbremenilni stol v3, v4, v5</title>
+<title>Razbremenilni stol v3–v7</title>
 <meta name="claude:search" content="Dokumentacija za izdelavo domačega razbremenilnega (trakcijskega) stola, predelanega iz pisarniškega stola z električnim linearnim aktuatorjem, baterijo 18 V in masažno blazino 12 V. Vključuje pregled variante z električnim vzglavnikom, velik plakat in parametrični načrt iz meritev. Vsebuje interaktiven 3D model, načrt konstrukcije z merami, kosovnico, električno shemo, izračun stabilnosti in primerjavo pisarniških stolov od dražjih do cenejših.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -63,7 +63,7 @@ nav a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);
 @media(max-width:900px){nav{position:static}}
 </style>
 <nav><div class="w scroll">
-<a href="#v5s">Različica 5</a><a href="#v4s">Različica 4</a><a href="#v3s">Različica 3</a><a href="#v02">Varianta 0.2</a><a href="#varnost">Varnost</a><a href="#prototip">Prototip 1</a><a href="#predlog">Novi predlog</a><a href="#nacrt">Načrt</a><a href="#kosovnica">Kosovnica</a><a href="#vezava">Vezava</a><a href="#izdelava">Izdelava</a><a href="#stabilnost">Stabilnost</a><a href="#stoli">Izbor stolov</a><a href="#raziskava">Raziskava</a>
+<a href="#v7s">Različica 7</a><a href="#v5s">Različica 5</a><a href="#v4s">Različica 4</a><a href="#v3s">Različica 3</a><a href="#v02">Varianta 0.2</a><a href="#varnost">Varnost</a><a href="#prototip">Prototip 1</a><a href="#predlog">Novi predlog</a><a href="#nacrt">Načrt</a><a href="#kosovnica">Kosovnica</a><a href="#vezava">Vezava</a><a href="#izdelava">Izdelava</a><a href="#stabilnost">Stabilnost</a><a href="#stoli">Izbor stolov</a><a href="#raziskava">Raziskava</a>
 </div></nav>
 
 <style>
@@ -100,14 +100,104 @@ dialog#plk .bar{height:56px;display:flex;gap:10px;align-items:center;padding:0 1
 @media(max-width:860px){.pc{grid-template-columns:minmax(0,1fr)}.verd{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>
-#v5s .g2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
-#v5c{width:100%;height:min(60vh,480px);border-radius:14px;background:linear-gradient(var(--pn),var(--bg));touch-action:none;cursor:grab;display:block}
+#v7s .g2,#v5s .g2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+#v7c,#v5c{width:100%;height:min(60vh,480px);border-radius:14px;background:linear-gradient(var(--pn),var(--bg));touch-action:none;cursor:grab;display:block}
 #v5d{width:100%;height:auto;background:var(--bg);border-radius:12px;display:block;border:1px solid var(--ln)}
 #v5d text{font:12px "Source Sans 3";fill:var(--ink)}#v5d .o{fill:none;stroke:var(--ink);stroke-width:1.6}#v5d .t{fill:none;stroke:var(--ink);stroke-width:.8}
 #v5d .m{fill:none;stroke:var(--tl);stroke-width:2}#v5d .d{stroke:var(--red);stroke-width:1;fill:none}#v5d .dt{fill:var(--red);font-size:11px}#v5d .c{stroke:var(--mut);stroke-dasharray:6 2 1 2;stroke-width:.7}
 .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vs>div{background:var(--pn);border-radius:12px;padding:14px 16px}.vs h4{margin:0 0 6px;font:700 18px Archivo}
-@media(max-width:860px){#v5s .g2,.vs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){#v7s .g2,#v5s .g2,.vs{grid-template-columns:minmax(0,1fr)}}
 </style>
+<section id="v7s"><div class="w">
+<h2>Različica 7: vzglavnik na avtomobilskem pomiku stekla, čim bolj preprosto</h2>
+<p>Pogon je kupljen kos: pomik stekla iz zadnjih avtomobilskih vrat, z motorjem in kabelskim bobnom. Tak sklop že ima vodilo, voziček (sponko stekla), jeklenico in polžni motor, ki sam drži položaj. Vodilo se privije na eno aluminijasto ploščo, ta pa se z dvema paroma U-objemk pritrdi na palici vzglavnika. Blazina je privita na sponko stekla. Stikalo je avtomobilsko stikalo za steklo na spiralnem kablu. Ohišja ni, po želji le tekstilna prevleka.</p>
+<div class="g2">
+<div>
+<canvas id="v7c" aria-label="3D model vzglavnika v7 na pomiku stekla"></canvas>
+<div class="ctl"><label for="l7">Dvig: <b id="l7v">0</b> mm</label><input id="l7" type="range" min="0" max="200" value="0" style="flex:1;min-width:140px;accent-color:var(--tl);height:44px">
+<button class="btn" id="p7" type="button">Predvajaj</button><button class="btn" id="s7" type="button">Prevleka</button></div>
+<p class="small">Pogled od zadaj. Model zavrtiš s prstom. Zeleno: končni stikali.</p>
+</div>
+<div>
+<h3>Samo 6 sklopov</h3>
+<ol>
+<li><b>Pomik stekla z motorjem</b>, kabelski, enotirni, iz zadnjih vrat malega avtomobila. Vodilo naj bo dolgo okoli 300 mm.</li>
+<li><b>Nosilna plošča</b> Al 230 × 90 × 3 mm z utori in 4 U-objemkami M5 za palici Ø10–16 na razmiku 100–180 mm.</li>
+<li><b>Blazina</b> 300 × 280 × 60 mm na plošči Al 3 mm, privita na sponko stekla z 2 vijakoma M6.</li>
+<li><b>Avtomobilsko stikalo za steklo</b> v majhnem držalu na 4-žilnem spiralnem kablu.</li>
+<li><b>Pretvornik XL4016</b> z omejitvijo toka: nastaviš hitrost (napetost) in največjo silo (tok).</li>
+<li><b>Einhell PXC 18 V</b> z adapterjem, varovalko 5 A in dvema končnima stikaloma z diodama.</li>
+</ol>
+<p class="small">Masa okoli 1,8 kg z baterijo (ocena). Stol se ne vrta.</p>
+</div>
+</div>
+<h3>Risba (mere v mm)</h3>
+<div style="border:1px solid var(--ln);border-radius:12px;padding:10px;margin:8px 0 16px;background:#fff"><svg viewBox="0 0 760 420" role="img" aria-label="Pogled od spredaj in od strani na v7" style="width:100%;height:auto;font:12px 'Source Sans 3',sans-serif">
+<defs><marker id="a7" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 8,4 0,8z" fill="#b5422c"/></marker></defs>
+<g fill="none" stroke="#1d2a30" stroke-width="1.4">
+<text x="20" y="22" fill="#1d2a30" stroke="none" font-weight="700">Pogled od zadaj, spuščeno · 1 : 4</text>
+<rect x="120" y="300" width="250" height="90" stroke="#888" stroke-dasharray="6 3"/><text x="130" y="380" fill="#888" stroke="none">naslon stola</text>
+<line x1="200" y1="275" x2="200" y2="305" stroke-width="4" stroke="#6b757d"/><line x1="290" y1="275" x2="290" y2="305" stroke-width="4" stroke="#6b757d"/>
+<rect x="187" y="278" width="116" height="45"/>
+<rect x="239" y="153" width="12" height="150" fill="#cfd5d9"/>
+<rect x="235" y="263" width="20" height="20" fill="#9aa3a9"/>
+<circle cx="275" cy="283" r="20" fill="#2b2f33"/>
+<rect x="170" y="155" width="150" height="140" stroke="#1a9aa3" stroke-dasharray="7 4"/>
+<rect x="170" y="55" width="150" height="140" stroke="#1a9aa3" stroke-width="1" stroke-dasharray="2 3"/>
+<rect x="252" y="165" width="10" height="6" fill="#2f8f4e" stroke="none"/><rect x="252" y="285" width="10" height="6" fill="#2f8f4e" stroke="none"/>
+</g>
+<g stroke="#b5422c" fill="#b5422c" stroke-width="1">
+<line x1="170" y1="40" x2="320" y2="40" marker-start="url(#a7)" marker-end="url(#a7)"/><text x="245" y="35" text-anchor="middle" stroke="none">300 blazina</text>
+<line x1="150" y1="155" x2="150" y2="295" marker-start="url(#a7)" marker-end="url(#a7)"/><text x="144" y="228" text-anchor="end" stroke="none">280</text>
+<line x1="345" y1="155" x2="345" y2="55" marker-start="url(#a7)" marker-end="url(#a7)"/><text x="352" y="108" stroke="none">200 hod</text>
+<line x1="380" y1="153" x2="380" y2="303" marker-start="url(#a7)" marker-end="url(#a7)"/><text x="387" y="230" stroke="none">vodilo ≈ 300</text>
+<line x1="187" y1="338" x2="303" y2="338" marker-start="url(#a7)" marker-end="url(#a7)"/><text x="245" y="353" text-anchor="middle" stroke="none">plošča 230 × 90</text>
+<line x1="200" y1="405" x2="290" y2="405" marker-start="url(#a7)" marker-end="url(#a7)"/><text x="245" y="400" text-anchor="middle" stroke="none">palici 100–180</text>
+</g>
+<g fill="#1d2a30" font-size="11"><text x="40" y="250">blazina, dvignjena ↑</text><text x="40" y="266" fill="#1a9aa3">črtkano: spuščena</text><text x="300" y="262">boben + motor</text></g>
+<g fill="none" stroke="#1d2a30" stroke-width="1.4">
+<text x="470" y="22" fill="#1d2a30" stroke="none" font-weight="700">Pogled od strani · 1 : 4</text>
+<rect x="480" y="300" width="28" height="100" stroke="#888" stroke-dasharray="6 3"/>
+<line x1="494" y1="275" x2="494" y2="305" stroke-width="4" stroke="#6b757d"/>
+<rect x="500" y="278" width="2" height="23" fill="#cfd5d9"/>
+<rect x="502" y="153" width="3" height="150" fill="#9aa3a9"/>
+<rect x="506" y="155" width="16" height="140" fill="#2a2f33"/>
+<rect x="505" y="262" width="5" height="18" fill="#9aa3a9"/>
+<rect x="455" y="273" width="24" height="20" fill="#2b2f33"/>
+<rect x="440" y="282" width="12" height="24" fill="#d2462b" stroke="none"/>
+<rect x="506" y="55" width="16" height="140" stroke="#1a9aa3" stroke-dasharray="2 3" stroke-width="1"/>
+</g>
+<g stroke="#b5422c" fill="#b5422c" stroke-width="1"><line x1="506" y1="140" x2="522" y2="140"/><text x="530" y="144" stroke="none">60 + 3</text></g>
+<g font-size="11" fill="#1d2a30"><text x="440" y="264">motor nazaj</text><text x="415" y="300" fill="#d2462b">PXC</text><text x="532" y="320">vodilo na plošči,</text><text x="532" y="335">plošča na palicah</text><text x="532" y="350">z U-objemkami</text></g>
+<g font-size="12" fill="#1d2a30"><text x="640" y="60" font-weight="700">Vezava</text>
+<text x="640" y="82">Einhell 18 V</text><text x="640" y="100">→ varovalka 5 A</text><text x="640" y="118">→ XL4016: 4–6 V,</text><text x="652" y="134">tok 2–2,5 A</text><text x="640" y="152">→ stikalo za steklo</text><text x="652" y="168">(4-žilni kabel)</text><text x="640" y="186">→ končni stikali</text><text x="652" y="202">z diodama</text><text x="640" y="220">→ motor pomika</text>
+<text x="640" y="252" font-size="11" fill="#5b6b72">Stikalo samo obrne</text><text x="640" y="266" font-size="11" fill="#5b6b72">smer; v mirovanju</text><text x="640" y="280" font-size="11" fill="#5b6b72">sta obe žici motorja</text><text x="640" y="294" font-size="11" fill="#5b6b72">na 0 V in motor zavira.</text></g>
+</svg></div>
+<div class="g2">
+<div class="card">
+<h3>Zakaj nižja napetost</h3>
+<ul>
+<li>Pomik stekla je narejen za hitro vožnjo in veliko silo. Motor za steklo ima tipično <b>prosti tek okoli 90–100 vrt/min, zagonski tok okoli 22 A in navor ob zaustavitvi okoli 9 N·m</b> pri 12–13,5 V.</li>
+<li>Steklo se pri 12 V premakne okoli 100 mm/s (ocena). Za glavo je to prehitro, zato ga poganjaš s <b>4–6 V</b>. Nastavi tako, da 200 mm traja <b>vsaj 6–8 s</b>.</li>
+<li>Pretvornik XL4016 ima <b>nastavljivo omejitev toka</b>. Nastavi jo le malo nad tok praznega teka (okoli 2–2,5 A), pa motor ne more stisniti s polno silo.</li>
+<li>Polžni prenos motorja drži blazino brez toka, zato zavore ni treba.</li>
+</ul>
+</div>
+<div class="card">
+<h3>Prednosti in slabosti</h3>
+<ul>
+<li><b>Prednosti:</b> najmanj delov in obdelave, kupljen preizkušen mehanizem, rabljen z odpada je zelo poceni, nadomestni deli povsod.</li>
+<li><b>Slabosti:</b> ni ohišja, zato potrebuje prevleko čez vodilo in jeklenico. Pomik je glasnejši od v5. Vodilo štrli okoli 10 mm nad spuščeno blazino. Dolžino vodila in obliko sponke moraš prilagoditi kosu, ki ga dobiš.</li>
+<li><b>Ni za</b> pas za trup. Palice vzglavnika tega ne prenesejo. Za razbremenitev trupa ostaneta v3 ali v4.</li>
+</ul>
+</div>
+</div>
+<h3>Kosovnica in cene</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Del</th><th>Specifikacija</th><th>≈ €</th><th>Vir</th></tr></thead><tbody id="b7"></tbody></table></div>
+<p><b id="b7s"></b></p>
+<p class="small">»Ocena« pomeni okvirno ceno brez konkretne ponudbe. Novi pomiki stekla z motorjem za zadnja vrata stanejo v ZDA okoli 34–76 $. Rabljen z avtoodpada je navadno precej cenejši. Pri nakupu preveri, da je kabelski (ne škarjasti) in da ima motor dve žici, brez elektronike za zaščito pred priprtjem.</p>
+</div></section>
+
 <section id="v5s"><div class="w">
 <h2>Različica 5: ves mehanizem je v vzglavniku, pogon z elektromotorjem ali pnevmatsko, upravljalnik na kablu</h2>
 <p>Vzglavnik postane samostojna enota. Spodaj je fiksno ohišje 280 × 340 × 90 mm, ki se z dvema objemkama pritrdi na obstoječi palici vzglavnika stola. V ohišju so dve vodili Ø12, voziček s štirimi linearnimi pušami, pogon in vsa elektrika. Blazina je pritrjena na voziček skozi dve reži v sprednji steni in se dvigne za 200 mm. Gor in dol upravljaš z ročnim upravljalnikom na spiralnem kablu. Ko tipko spustiš, se vzglavnik ustavi.</p>
@@ -642,6 +732,7 @@ footer{background:var(--tlbg);padding:26px 0;font-size:14px;color:var(--mut)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="v3model.js"></script>
 <script src="v5model.js"></script>
+<script src="v7model.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -817,6 +908,31 @@ if(window.THREE&&window.buildV5){
  let an=null;$("p5").addEventListener("click",()=>{if(an){cancelAnimationFrame(an);an=null;return}const t0=performance.now();const s=n=>{lift=Math.round((1-Math.cos((n-t0)/5000*Math.PI*2))/2*200);sl.value=lift;$("l5v").textContent=lift;draw();an=requestAnimationFrame(s)};an=requestAnimationFrame(s)});
  $("m5").addEventListener("click",()=>{mode=mode==='e'?'p':'e';$("m5").textContent=mode==='e'?"Pnevmatika":"Elektromotor";draw()});
  $("c5").addEventListener("click",()=>{cut=!cut;$("c5").textContent=cut?"Zapri ohišje":"Prerez";draw()});
+ size();
+}
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const B7=[["Pomik stekla z motorjem, zadnja vrata, kabelski","rabljen z odpada; nov okoli 34–76 $",20,"https://www.walmart.com/ip/New-Window-Regulator-W-Motor-Rear-Drivers-Side-Left-RLH-Replacement-For-2004-2005-2006-2007-2008-2009-Mitsubishi-Galant-MR599949-135-58656L-47-1975-7/1451197879"],["Avtomobilsko stikalo za steklo, 5-polno","rabljeno ali univerzalno",6,"ocena"],["Pretvornik XL4016 z omejitvijo toka","vhod do 37 V, 0,2–8 A",10,"https://electrokit.com/en/dc-dc-omvandlare-1.2-35v-8a"],["Adapter Einhell PXC + varovalka 5 A","",12,"ocena"],["2 mikrostikali + 2 diodi 1N5408","NC, 5 A",4,"ocena"],["Nosilna plošča Al 230×90×3 + 4 U-objemke M5","",8,"ocena"],["Blazina 300×280×60 na plošči Al 3 mm","pena + umetno usnje",20,"ocena"],["Spiralni kabel 4-žilni 1,5 m + držalo stikala","",6,"ocena"],["Tekstilna prevleka","",5,"ocena"]];
+$("b7").innerHTML=B7.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3].startsWith('http')?`<a href="${r[3]}">povezava</a>`:r[3]}</td></tr>`).join('');
+$("b7s").textContent=`Skupaj ≈ ${B7.reduce((a,r)=>a+r[2],0)} € (z rabljenim pomikom stekla)`;
+const cv=$("v7c");
+if(window.THREE&&window.buildV7){
+ const T=THREE,R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.02,20);
+ sc.add(new T.HemisphereLight(0xffffff,0x8899aa,.8));const dl=new T.DirectionalLight(0xffffff,.8);dl.position.set(-1,2,-1.5);sc.add(dl);const fl=new T.DirectionalLight(0xffffff,.35);fl.position.set(1,.5,1);sc.add(fl);
+ const md=buildV7(T,sc);let yaw=2.55,pit=.22,dist=1.5,drag=null,lift=0,sleeve=false;
+ function draw(){md.set({lift,sleeve});const t=[0,.17,-.1];cam.position.set(t[0]+Math.sin(yaw)*Math.cos(pit)*dist,t[1]+Math.sin(pit)*dist,t[2]+Math.cos(yaw)*Math.cos(pit)*dist);cam.lookAt(...t);R.render(sc,cam)}
+ function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;dist=w/h<1?1.9:1.45;cam.updateProjectionMatrix();draw()}
+ new ResizeObserver(size).observe(cv);
+ cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.01;pit=Math.max(-.3,Math.min(1.2,pit+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];draw()});
+ cv.addEventListener("pointerup",()=>drag=null);
+ const sl=$("l7");sl.addEventListener("input",()=>{lift=+sl.value;$("l7v").textContent=lift;draw()});
+ let an=null;$("p7").addEventListener("click",()=>{if(an){cancelAnimationFrame(an);an=null;return}const t0=performance.now();const s=n=>{lift=Math.round((1-Math.cos((n-t0)/7000*Math.PI*2))/2*200);sl.value=lift;$("l7v").textContent=lift;draw();an=requestAnimationFrame(s)};an=requestAnimationFrame(s)});
+ $("s7").addEventListener("click",()=>{sleeve=!sleeve;$("s7").textContent=sleeve?"Brez prevleke":"Prevleka";draw()});
  size();
 }
 }
