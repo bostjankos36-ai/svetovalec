@@ -63,7 +63,7 @@ nav a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);
 @media(max-width:900px){nav{position:static}}
 </style>
 <nav><div class="w scroll">
-<a href="#v10s">Različica 10</a><a href="#v8s">Različica 8</a><a href="#v7s">Različica 7</a><a href="#v5s">Različica 5</a><a href="#v4s">Različica 4</a><a href="#v3s">Različica 3</a><a href="#v02">Varianta 0.2</a><a href="#varnost">Varnost</a><a href="#prototip">Prototip 1</a><a href="#predlog">Novi predlog</a><a href="#nacrt">Načrt</a><a href="#kosovnica">Kosovnica</a><a href="#vezava">Vezava</a><a href="#izdelava">Izdelava</a><a href="#stabilnost">Stabilnost</a><a href="#stoli">Izbor stolov</a><a href="#raziskava">Raziskava</a>
+<a href="#v10s">Različica 10</a><a href="#v8s">Različica 8</a><a href="#v7s">Različica 7</a><a href="#v6s">Različica 6</a><a href="#v5s">Različica 5</a><a href="#v4s">Različica 4</a><a href="#v3s">Različica 3</a><a href="#v02">Varianta 0.2</a><a href="#varnost">Varnost</a><a href="#prototip">Prototip 1</a><a href="#predlog">Novi predlog</a><a href="#nacrt">Načrt</a><a href="#kosovnica">Kosovnica</a><a href="#vezava">Vezava</a><a href="#izdelava">Izdelava</a><a href="#stabilnost">Stabilnost</a><a href="#stoli">Izbor stolov</a><a href="#raziskava">Raziskava</a>
 </div></nav>
 
 <style>
@@ -100,13 +100,14 @@ dialog#plk .bar{height:56px;display:flex;gap:10px;align-items:center;padding:0 1
 @media(max-width:860px){.pc{grid-template-columns:minmax(0,1fr)}.verd{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>
-#v7s .g2,#v5s .g2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
-#v7c,#v5c{width:100%;height:min(60vh,480px);border-radius:14px;background:linear-gradient(var(--pn),var(--bg));touch-action:none;cursor:grab;display:block}
+#v6s .g2,#v7s .g2,#v5s .g2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+#v6s .btn[aria-pressed="true"]{background:var(--tl);color:#fff}
+#v6c,#v7c,#v5c{width:100%;height:min(60vh,480px);border-radius:14px;background:linear-gradient(var(--pn),var(--bg));touch-action:none;cursor:grab;display:block}
 #v5d{width:100%;height:auto;background:var(--bg);border-radius:12px;display:block;border:1px solid var(--ln)}
 #v5d text{font:12px "Source Sans 3";fill:var(--ink)}#v5d .o{fill:none;stroke:var(--ink);stroke-width:1.6}#v5d .t{fill:none;stroke:var(--ink);stroke-width:.8}
 #v5d .m{fill:none;stroke:var(--tl);stroke-width:2}#v5d .d{stroke:var(--red);stroke-width:1;fill:none}#v5d .dt{fill:var(--red);font-size:11px}#v5d .c{stroke:var(--mut);stroke-dasharray:6 2 1 2;stroke-width:.7}
 .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vs>div{background:var(--pn);border-radius:12px;padding:14px 16px}.vs h4{margin:0 0 6px;font:700 18px Archivo}
-@media(max-width:860px){#v7s .g2,#v5s .g2,.vs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){#v6s .g2,#v7s .g2,#v5s .g2,.vs{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>
 #v10s .g2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
@@ -502,6 +503,117 @@ dialog#plk .bar{height:56px;display:flex;gap:10px;align-items:center;padding:0 1
 <p class="small">»Ocena« pomeni okvirno ceno brez konkretne ponudbe. Novi pomiki stekla z motorjem za zadnja vrata stanejo v ZDA okoli 34–76 $. Rabljen z avtoodpada je navadno precej cenejši. Pri nakupu preveri, da je kabelski (ne škarjasti) in da ima motor dve žici, brez elektronike za zaščito pred priprtjem.</p>
 </div></section>
 
+<section id="v6s"><div class="w">
+<h2>Različica 6: izpopolnjena 0.2, aktuator na levi, zamenljiva baterija Einhell, stikalo na naslonu za roko</h2>
+<p>Ostane zamisel iz izdaje 0.2: vzglavnik stola z dvema palicama, prečni nosilec in aktuator 12 V s hodom 200 mm. Aktuator ni več na sredini, ampak na levi strani (gledano sede), tik za levo palico. Spodnje uho je pritrjeno nizko na hrbet naslona, zato ni več težave z višino. Baterija Einhell Power X-Change se vtakne v podnožje v ohišju in se zamenja brez orodja. Stikalo GOR/DOL in gobica za izklop v sili sta na levem naslonu za roko, povezana s tankim kablom.</p>
+<div class="g2">
+<div>
+<canvas id="v6c" aria-label="3D model razbremenilnega stola v6"></canvas>
+<div class="ctl"><label for="l6">Dvig: <b id="l6v">0</b> mm</label><input id="l6" type="range" min="0" max="200" value="0" style="flex:1;min-width:140px;accent-color:var(--tl);height:44px">
+<button class="btn" id="p6" type="button">Predvajaj</button><button class="btn" id="o6" type="button">Odpri ohišje</button><button class="btn" id="b6" type="button">Zamenjaj baterijo</button></div>
+<div class="ctl" role="group" aria-label="Material ohišja"><span class="small">Ohišje:</span><button class="btn" data-m="les" type="button" aria-pressed="true">Les</button><button class="btn" data-m="karbon" type="button">Karbon</button><button class="btn" data-m="tisk" type="button">3D tisk</button><button class="btn" data-m="alu" type="button">Aluminij</button></div>
+<p class="small">Model zavrtiš s prstom. Gumb za baterijo pokaže, kako jo izvlečeš navzdol.</p>
+</div>
+<div>
+<h3>Kaj je drugače kot v 0.2</h3>
+<ol>
+<li><b>Aktuator na levi</b>, 90 mm od sredine, takoj za levo palico. Zadaj na sredini ostane prostor za glavo in blazino.</li>
+<li><b>Spodnje uho nizko na hrbtu naslona.</b> Aktuator s hodom 200 mm je v uvlečenem stanju dolg okoli 305–375 mm, zato je spodnji nosilec toliko pod prečko. Tako odpade napaka z višino 340 mm iz 0.2.</li>
+<li><b>Dve puši PTFE, dolgi 80 mm,</b> na vrhu naslona. Podaljšata vodenje palic, zato se pri potisku s strani nič ne zatika, palici pa ostaneta vodeni tudi pri polnem dvigu.</li>
+<li><b>Zamenljiva baterija Einhell 18 V</b> v podnožju z varovalko. Izvlečeš jo navzdol in napolniš z običajnim polnilnikom.</li>
+<li><b>Stikalo na levem naslonu za roko:</b> momentno GOR/DOL in gobica. Po kablu teče le 12 V za aktuator.</li>
+<li><b>Počasen aktuator</b> (5–7 mm/s) z vgrajenima končnima stikaloma in omejitvijo toka na pretvorniku.</li>
+</ol>
+</div>
+</div>
+<h3>Risba (mere v mm)</h3>
+<div style="border:1px solid var(--ln);border-radius:12px;padding:10px;margin:8px 0 16px;background:#fff"><svg viewBox="0 0 760 470" role="img" aria-label="Pogled od zadaj in od strani na v6" style="width:100%;height:auto;font:12px 'Source Sans 3',sans-serif">
+<defs><marker id="a6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 8,4 0,8z" fill="#b5422c"/></marker></defs>
+<text x="20" y="16" font-weight="700" fill="#1d2a30">Pogled od zadaj · 1 : 5</text>
+<g fill="none" stroke="#1d2a30" stroke-width="1.4">
+<rect x="90" y="200" width="300" height="240" stroke="#888" stroke-dasharray="6 3"/>
+<rect x="150" y="40" width="180" height="120" fill="#e9ecee"/>
+<line x1="186" y1="168" x2="186" y2="250" stroke-width="4" stroke="#6b757d"/><line x1="294" y1="168" x2="294" y2="250" stroke-width="4" stroke="#6b757d"/>
+<rect x="180" y="152" width="12" height="48" fill="#f2f2ee"/><rect x="288" y="152" width="12" height="48" fill="#f2f2ee"/>
+<rect x="164" y="160" width="150" height="12" fill="#d4dade"/>
+<rect x="174" y="172" width="12" height="16" fill="#8a939a"/>
+<rect x="171" y="188" width="18" height="165" fill="#b9c0c5"/><rect x="157" y="245" width="10" height="45" fill="#b9c0c5"/>
+<rect x="166" y="353" width="28" height="14" fill="#8a939a"/>
+<rect x="157" y="160" width="140" height="262" stroke="#c89f6a" stroke-width="2" stroke-dasharray="8 4"/>
+<rect x="230" y="320" width="48" height="54" fill="#d2462b" stroke="none"/><rect x="226" y="312" width="56" height="9" fill="#111"/>
+<rect x="200" y="260" width="24" height="24" fill="#1a9aa3" stroke="none"/>
+</g>
+<g stroke="#b5422c" fill="#b5422c" stroke-width="1">
+<line x1="186" y1="455" x2="294" y2="455" marker-start="url(#a6)" marker-end="url(#a6)"/><text x="240" y="450" text-anchor="middle" stroke="none">palici 100–180</text>
+<line x1="180" y1="34" x2="240" y2="34" marker-start="url(#a6)" marker-end="url(#a6)"/><text x="250" y="38" stroke="none">e = 90</text><line x1="240" y1="34" x2="240" y2="40" stroke-dasharray="2 2"/>
+<line x1="130" y1="166" x2="130" y2="360" marker-start="url(#a6)" marker-end="url(#a6)"/><text x="124" y="250" text-anchor="end" stroke="none">305–375</text><text x="124" y="265" text-anchor="end" stroke="none">uvlečeno</text>
+<line x1="350" y1="168" x2="350" y2="200" marker-start="url(#a6)" marker-end="url(#a6)"/><text x="356" y="190" stroke="none">PTFE 80</text>
+<line x1="157" y1="410" x2="297" y2="410" marker-start="url(#a6)" marker-end="url(#a6)"/><text x="227" y="405" text-anchor="middle" stroke="none">ohišje 230</text>
+<line x1="310" y1="160" x2="310" y2="422" marker-start="url(#a6)" marker-end="url(#a6)"/><text x="316" y="300" stroke="none">415</text>
+</g>
+<g font-size="11" fill="#1d2a30"><text x="335" y="100">vzglavnik stola</text><text x="336" y="157">prečka Al 40×20</text><text x="20" y="318">aktuator 12 V,</text><text x="20" y="332">hod 200</text><text x="20" y="346">(levo, gledano sede)</text><text x="242" y="352" fill="#fff" font-weight="700">PXC</text><text x="228" y="276" fill="#1a9aa3">12 V</text><text x="100" y="432" fill="#888">naslon stola</text></g>
+<text x="440" y="22" font-weight="700" fill="#1d2a30">Pogled od strani · 1 : 5</text>
+<g fill="none" stroke="#1d2a30" stroke-width="1.4">
+<rect x="560" y="200" width="22" height="240" stroke="#888" stroke-dasharray="6 3"/>
+<rect x="584" y="40" width="18" height="120" fill="#e9ecee"/>
+<line x1="573" y1="160" x2="573" y2="250" stroke-width="4" stroke="#6b757d"/>
+<rect x="566" y="168" width="12" height="32" fill="#f2f2ee"/>
+<rect x="553" y="160" width="20" height="12" fill="#d4dade"/>
+<rect x="537" y="188" width="10" height="165" fill="#b9c0c5"/><line x1="542" y1="172" x2="542" y2="188" stroke-width="3"/><line x1="542" y1="166" x2="560" y2="166" stroke-width="3"/>
+<rect x="538" y="353" width="22" height="10" fill="#8a939a"/>
+<rect x="520" y="160" width="40" height="262" stroke="#c89f6a" stroke-width="2" stroke-dasharray="8 4"/>
+<rect x="524" y="320" width="12" height="54" fill="#d2462b" stroke="none"/>
+</g>
+<g stroke="#b5422c" fill="#b5422c" stroke-width="1"><line x1="520" y1="440" x2="560" y2="440" marker-start="url(#a6)" marker-end="url(#a6)"/><text x="540" y="458" text-anchor="middle" stroke="none">78</text>
+<line x1="620" y1="160" x2="620" y2="120" marker-start="url(#a6)" marker-end="url(#a6)"/><text x="626" y="144" stroke="none">hod 200 ↑</text></g>
+<g font-size="11" fill="#1d2a30"><text x="440" y="400">baterija se</text><text x="440" y="414">izvleče navzdol</text><text x="610" y="60">vzglavnik</text><text x="600" y="320">kabel do stikala</text><text x="600" y="334">na naslonu za roko</text></g>
+</svg></div>
+<div class="g2">
+<div class="card">
+<h3>Ali se bo levi potisk zatikal?</h3>
+<p>Aktuator potiska 90 mm od sredine, zato skuša prečko zasukati. Palici se v pušah nagneta in drgneta. Poenostavljeno se zatakne, ko je odmik <b>e ≥ l / (2μ)</b>, kjer je l dolžina vodenja in μ trenje.</p>
+<ul>
+<li><b>Samo puši stola:</b> l ≈ 40 mm, μ ≈ 0,25 → meja 80 mm. Odmik 90 mm je čez mejo, zato bi se lahko zatikalo.</li>
+<li><b>S pušama PTFE 80 mm:</b> l ≈ 120 mm, μ ≈ 0,1–0,15 → meja 400–600 mm. Odmik 90 mm je daleč pod mejo.</li>
+</ul>
+<p class="small">To je moj poenostavljen račun za oceno, ne izmerjena vrednost. Palici namaži s silikonsko mastjo.</p>
+</div>
+<div class="card">
+<h3>Vezava</h3>
+<p>Einhell PXC 18 V → podnožje z varovalko 5 A → pretvornik XL4016 (12 V, tok 3 A) → <b>4-žilni kabel do naslona za roko</b>: +12 V → gobica → momentno stikalo DPDT (ON-OFF-ON) → nazaj po dveh žilah do aktuatorja. Aktuator ima vgrajeni končni stikali, zato dodatnih ni treba.</p>
+<p class="small">Gobica prekine +12 V do stikala, zato aktuator takoj obstane. Ko tipko spustiš, se ustavi sam.</p>
+</div>
+</div>
+<h3>Primerni aktuatorji</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Aktuator</th><th>Hitrost</th><th>Sila</th><th>Dolžina uvlečeno</th><th>Cena</th><th>Ocena za v6</th></tr></thead><tbody>
+<tr><td><a href="https://eu.robotshop.com/products/p16-linear-actuator-200mm-2561-12v-limit-switches">Actuonix P16-200-256-12-S</a></td><td>4,8 mm/s</td><td>majhna</td><td>preveri na podatkovnem listu</td><td>88 €</td><td>Priporočam: tanek, počasen, s končnima stikaloma; majhna sila je za glavo varnejša.</td></tr>
+<tr><td>Splošni 12 V, 200 mm, z vgrajenima končnima stikaloma</td><td>5–7 mm/s</td><td>500–1500 N</td><td>hod + 105 do 175 mm</td><td>30–60 € (ocena)</td><td>Poceni in samozaporen, a premočan: tok obvezno omeji na pretvorniku.</td></tr>
+</tbody></table></div>
+<h3>Materiali ohišja: primerjava</h3>
+<p>Ohišje pokrije aktuator, pretvornik in podnožje baterije: 230 × 415 × 78 mm, okoli 0,19 m² stene. Spodaj je odprtina za baterijo. Mase so izračunane iz te površine.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Material</th><th>Debelina</th><th>Masa ohišja</th><th>Material ≈ €</th><th>Orodje</th><th>Čas</th><th>Videz</th><th>Ocena</th></tr></thead><tbody id="m6"></tbody></table></div>
+<h3>Načini izdelave: primerjava</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Način</th><th>Kaj potrebuješ</th><th>Natančnost</th><th>Cena</th><th>Za kaj je dober</th></tr></thead><tbody>
+<tr><td>Ročno doma</td><td>vbodna žaga, vrtalnik, brusni papir, lepilo, vijaki</td><td>± 1–2 mm</td><td>najnižja</td><td>les, ABS, aluminij do 1,5 mm</td></tr>
+<tr><td>Laserski ali CNC razrez (storitev)</td><td>risba DXF (lahko jo pripravim)</td><td>± 0,2 mm</td><td>20–60 € (ocena)</td><td>vezan les, akril, aluminij; točne luknje in utori</td></tr>
+<tr><td>3D tisk doma</td><td>tiskalnik, rezalnik (slicer) na računalniku</td><td>± 0,3 mm</td><td>samo filament</td><td>mali deli: držalo stikala, objemke, pokrovčki, nosilec podnožja</td></tr>
+<tr><td>3D tisk kot storitev</td><td>datoteka STL (lahko jo pripravim), naročilo po spletu</td><td>± 0,3 mm</td><td>60–120 € za celo ohišje (ocena)</td><td>če nimaš tiskalnika; za celo ohišje v več kosih</td></tr>
+<tr><td>Karbonske plošče</td><td>diamantni rez ali žaga, maska FFP3, mokro rezanje, kotniki in lepilo</td><td>± 0,5 mm</td><td>najvišja</td><td>lahka, toga ravna ohišja</td></tr>
+<tr><td>Karbon laminiran na kalup</td><td>kalup (3D tisk ali pena), tkanina, epoksi, vakuum ali valjček</td><td>odvisno od kalupa</td><td>visoka, veliko dela</td><td>zaobljene oblike; za prototip pretirano</td></tr>
+</tbody></table></div>
+<div class="card" style="margin:12px 0">
+<h3>Priporočilo</h3>
+<ul>
+<li><b>Ohišje iz vezanega lesa (breza 6 mm)</b> ali plošče ABS. Je poceni, obdela se doma, vijaki držijo, popravila so preprosta.</li>
+<li><b>Male dele natisni v PETG:</b> držalo stikala na naslonu za roko, objemke prečke, pokrovček baterije. Za podnožje Einhell obstajajo že pripravljeni modeli za tisk.</li>
+<li><b>Karbon samo za videz.</b> Pravi karbon je tu dražji, prah pri rezanju je nevaren, razlika v masi pa je okoli 0,3 kg. Isti videz dobiš s karbonsko folijo na lesu ali tisku.</li>
+</ul>
+</div>
+<h3>Kosovnica in cene</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Del</th><th>Specifikacija</th><th>≈ €</th><th>Vir</th></tr></thead><tbody id="b6t"></tbody></table></div>
+<p><b id="b6s"></b></p>
+<p class="small">Ni za pas za trup: palice vzglavnika tega ne prenesejo. Za razbremenitev trupa ostaneta v3 ali v4. Pred uporabo izmeri, koliko palici ostaneta v pušah pri polnem dvigu (vsaj 40 mm ali 3 × premer palice). Če sta prekratki, ju nadomesti z jeklenima cevema enakega premera.</p>
+</div></section>
 <section id="v5s"><div class="w">
 <h2>Različica 5: ves mehanizem je v vzglavniku, pogon z elektromotorjem ali pnevmatsko, upravljalnik na kablu</h2>
 <p>Vzglavnik postane samostojna enota. Spodaj je fiksno ohišje 280 × 340 × 90 mm, ki se z dvema objemkama pritrdi na obstoječi palici vzglavnika stola. V ohišju so dve vodili Ø12, voziček s štirimi linearnimi pušami, pogon in vsa elektrika. Blazina je pritrjena na voziček skozi dve reži v sprednji steni in se dvigne za 200 mm. Gor in dol upravljaš z ročnim upravljalnikom na spiralnem kablu. Ko tipko spustiš, se vzglavnik ustavi.</p>
@@ -1037,6 +1149,7 @@ footer{background:var(--tlbg);padding:26px 0;font-size:14px;color:var(--mut)}
 <script src="v3model.js"></script>
 <script src="v5model.js"></script>
 <script src="v7model.js"></script>
+<script src="v6model.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -1284,6 +1397,34 @@ let an=null;$("p10").addEventListener("click",()=>{if(an){cancelAnimationFrame(a
 calc();
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const M6=[["Vezan les, breza","6 mm","≈ 0,8 kg","15","žaga, vrtalnik","4–6 h","topel, lak ali olje","★★★★★ najlažje doma"],["3D tisk PETG","2 mm + rebra","≈ 0,6 kg","15 filament / 60–120 storitev","tiskalnik ali storitev","25–35 h tiska","enoten, poljubna barva","★★★★ za male dele odlično"],["3D tisk PETG-CF ali ASA","2 mm","≈ 0,55 kg","25–30","tiskalnik s kaljeno šobo","25–35 h","mat, karbonski videz","★★★ togo, a dražje"],["Karbonske plošče","1,5–2 mm","≈ 0,45 kg","90–480","diamantni rez, maska FFP3","6–8 h","vrhunski","★★ drago, prah"],["Aluminij","1,5 mm","≈ 0,8 kg","20","žaga, krivilnik","4–6 h","tehničen","★★★ trpežno, težje krivljenje"],["Plošča ABS","3 mm","≈ 0,6 kg","15","žaga, fen za krivljenje","3–5 h","gladek, plastičen","★★★★ poceni in lahko"]];
+$("m6").innerHTML=M6.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+const B6=[["Aktuator 12 V, hod 200 mm, s končnima stikaloma","npr. Actuonix P16-200-256-12-S",88,"https://eu.robotshop.com/products/p16-linear-actuator-200mm-2561-12v-limit-switches"],["Podnožje za baterijo Einhell PXC z žicama","z varovalko",11,"https://www.ebay.de/itm/356251234511"],["Pretvornik XL4016 z omejitvijo toka","12 V, 3 A",10,"https://electrokit.com/en/dc-dc-omvandlare-1.2-35v-8a"],["Puši PTFE Ø ×80 + nosilna plošča Al","po premeru palic",15,"ocena"],["Prečka Al 40×20, L 250 + 2 objemki","",12,"ocena"],["Nosilca ušes aktuatorja (zgoraj, spodaj)","jeklo 3 mm",8,"ocena"],["Stikalo DPDT ON-OFF-ON momentno + gobica","v držalu na naslonu za roko",12,"ocena"],["Kabel 4 × 0,5 mm², 1,5 m + uvodnice","",5,"ocena"],["Ohišje iz vezanega lesa 6 mm + vijaki","",15,"ocena"],["Mali deli iz PETG (držalo stikala, pokrovčki)","3D tisk",8,"ocena"]];
+$("b6t").innerHTML=B6.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3].startsWith('http')?`<a href="${r[3]}">povezava</a>`:r[3]}</td></tr>`).join('');
+$("b6s").textContent=`Skupaj ≈ ${B6.reduce((a,r)=>a+r[2],0)} € (brez baterije in polnilnika Einhell)`;
+const cv=$("v6c");
+if(window.THREE&&window.buildV6){
+ const T=THREE,R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.02,20);
+ sc.add(new T.HemisphereLight(0xffffff,0x8899aa,.8));const dl=new T.DirectionalLight(0xffffff,.8);dl.position.set(-1,2,-1.5);sc.add(dl);const fl=new T.DirectionalLight(0xffffff,.35);fl.position.set(1,.5,1);sc.add(fl);
+ const md=buildV6(T,sc);let yaw=2.7,pit=.25,dist=2.1,drag=null,lift=0,mat='les',open=false,bat=0;
+ function draw(){md.set({lift,mat,open,bat});const t=[-.05,-.1,-.1];cam.position.set(t[0]+Math.sin(yaw)*Math.cos(pit)*dist,t[1]+Math.sin(pit)*dist,t[2]+Math.cos(yaw)*Math.cos(pit)*dist);cam.lookAt(...t);R.render(sc,cam)}
+ function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;dist=w/h<1?2.7:2.1;cam.updateProjectionMatrix();draw()}
+ new ResizeObserver(size).observe(cv);
+ cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.01;pit=Math.max(-.3,Math.min(1.2,pit+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];draw()});
+ cv.addEventListener("pointerup",()=>drag=null);
+ const sl=$("l6");sl.addEventListener("input",()=>{lift=+sl.value;$("l6v").textContent=lift;draw()});
+ let an=null;$("p6").addEventListener("click",()=>{if(an){cancelAnimationFrame(an);an=null;return}const t0=performance.now();const s=n=>{lift=Math.round((1-Math.cos((n-t0)/7000*Math.PI*2))/2*200);sl.value=lift;$("l6v").textContent=lift;draw();an=requestAnimationFrame(s)};an=requestAnimationFrame(s)});
+ $("o6").addEventListener("click",()=>{open=!open;$("o6").textContent=open?"Zapri ohišje":"Odpri ohišje";draw()});
+ let ba=null;$("b6").addEventListener("click",()=>{if(ba)return;const t0=performance.now();const s=n=>{const u=Math.min(1,(n-t0)/3000);bat=Math.round(Math.sin(u*Math.PI)*150);draw();ba=u<1?requestAnimationFrame(s):null};ba=requestAnimationFrame(s)});
+ document.querySelectorAll('#v6s [data-m]').forEach(b=>b.addEventListener("click",()=>{mat=b.dataset.m;document.querySelectorAll('#v6s [data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
+ size();
+}
+}
+</script><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
