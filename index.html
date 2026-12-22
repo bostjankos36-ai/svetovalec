@@ -291,6 +291,18 @@
   .okr-opr { list-style: none; margin: 0 0 .8rem; padding: 0; }
   .okr-opr li { padding: .35rem 0; border-top: 1px solid var(--crta); }
   .okr-opr li b { display: block; font-size: .82rem; color: var(--list); }
+  /* Vprašajte Claude */
+  .cl-domov { display: flex; gap: .7rem; align-items: center; width: 100%; margin: 0 0 1rem; padding: .8rem 1rem; font-size: 1.05rem; text-align: left; }
+  .cl-domov .ik { flex: none; width: 1.8rem; height: 1.8rem; }
+  .cl-domov small { display: block; font-weight: 400; color: #55605c; }
+  #clPogovor > div { scroll-margin-top: 7rem; max-width: 92%; width: fit-content; margin: 0 0 .8rem; padding: .7rem .9rem; border-radius: 8px; background: #fff; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #clPogovor > .jaz { margin-left: auto; background: var(--galica-t); }
+  #clPogovor img, #clPredogled img { display: block; max-width: 100%; max-height: 12rem; border-radius: 6px; margin-bottom: .4rem; }
+  #clPrimeri { margin-bottom: 1rem; }
+  #clPrimeri[hidden] { display: none; }
+  #clPrimeri button { text-align: left; }
+  #clObrazec .gumbi { margin-top: .6rem; }
+  #clObrazec button:disabled { opacity: .55; cursor: default; }
 </style>
 </head>
 <body>
@@ -1087,6 +1099,7 @@
   <section>
     <div class="vreme" id="vreme" hidden></div>
     <div class="vreme" id="domRoki" hidden></div>
+    <button class="cl-domov" type="button" data-t="claude"><span class="ik" id="clIkona" aria-hidden="true"></span><span><span data-sl="Vprašajte Claude">Vprašajte Claude</span><small data-sl="Vprašanje ali slika lista, odgovor po podatkih svetovalca">Vprašanje ali slika lista, odgovor po podatkih svetovalca</small></span></button>
     <div class="ploscice" id="ploscice"></div>
   </section>
 </main>
@@ -1208,6 +1221,38 @@
     </div>
     <ul id="zapSeznam"></ul>
     <p class="namig" data-sl="Zapiski so shranjeni na tem telefonu. Shranite jih tudi v varnostno kopijo (Nastavitve).">Zapiski so shranjeni na tem telefonu. Shranite jih tudi v varnostno kopijo (Nastavitve).</p>
+  </section>
+</main>
+
+<main id="claude-str" role="tabpanel" hidden>
+  <section>
+    <details class="napredno" id="clNast" style="margin:0 0 1rem">
+      <summary data-sl="Ključ API in zasebnost">Ključ API in zasebnost</summary>
+      <form id="clKljucObrazec">
+        <label for="clKljuc" data-sl="Vaš ključ Claude API">Vaš ključ Claude API</label>
+        <input type="password" id="clKljuc" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" style="width:100%; font:inherit; padding:.65rem .7rem; border:2px solid var(--crta); border-radius:6px">
+        <div class="gumbi" style="margin-top:.6rem"><button type="submit" data-sl="Shrani">Shrani</button><button type="button" id="clKljucBrisi" data-sl="Izbriši">Izbriši</button></div>
+      </form>
+      <p class="namig" id="clKljucStanje" aria-live="polite"></p>
+      <p class="namig">Ključ ustvarite v <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Claude Console</a>. Uporaba se plačuje po porabi, zato tam nastavite mesečno omejitev. Ključ ostane samo v tem brskalniku: ni v varnostni kopiji in ga ne vnašajte na tujem telefonu.</p>
+      <p class="namig">Vprašanje in slika se pošljeta podjetju Anthropic, ki ju lahko hrani do 30 dni ali dlje, če to zahtevajo varnost ali predpisi. Če je spodaj kljukica, se pošljejo tudi dnevnik (brez stroškov), roki, kraj in vreme. Zapiski se ne pošljejo.</p>
+    </details>
+    <div id="clPogovor" role="log" aria-live="polite"></div>
+    <div class="gumbi" id="clPrimeri"></div>
+    <form id="clObrazec">
+      <label for="clVprasanje" data-sl="Vaše vprašanje">Vaše vprašanje</label>
+      <textarea id="clVprasanje" rows="3" maxlength="4000"></textarea>
+      <div id="clPredogled"></div>
+      <label style="display:flex; gap:.5rem; align-items:center; font-weight:400; margin-top:.5rem"><input type="checkbox" id="clPodatki" checked> <span data-sl="Upoštevaj moj dnevnik, kraj in vreme">Upoštevaj moj dnevnik, kraj in vreme</span></label>
+      <div class="gumbi">
+        <button type="submit" id="clPoslji" style="background:var(--galica); color:#fff" data-sl="Vprašaj">Vprašaj</button>
+        <button type="button" id="clSlikaGumb" data-sl="Dodaj sliko">Dodaj sliko</button>
+        <button type="button" id="clNov" data-sl="Nov pogovor">Nov pogovor</button>
+        <input type="file" id="clDat" accept="image/*" hidden aria-label="Slika rastline">
+      </div>
+      <p class="namig" id="clStanje" aria-live="polite"></p>
+    </form>
+    <p class="opozorilo">Claude se lahko zmoti, tudi pri prepoznavi bolezni s slike. Pred škropljenjem preverite register FFS in etiketo sredstva: ta vedno velja.</p>
   </section>
 </main>
 
@@ -2706,13 +2751,24 @@ const IK = {
   klet: 'M7 3h10c2 4 2 14 0 18H7C5 17 5 7 7 3zM5.6 8h12.8M5.6 16h12.8M12 3v18',
   obnova: 'M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5',
   baza: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
-  okr: 'M7 15h10l-1.5 6h-7zM12 15V9M12 12c-1-3-4-4-6-3 1 3 4 4 6 3zM12 9c0-3 2-5 5-5 0 3-2 5-5 5z'
+  okr: 'M7 15h10l-1.5 6h-7zM12 15V9M12 12c-1-3-4-4-6-3 1 3 4 4 6 3zM12 9c0-3 2-5 5-5 0 3-2 5-5 5z',
+  claude: 'M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5'
 };
 const ikona = k => `<span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${IK[k]}"/></svg></span>`;
 
 /* ===== NASTAVITVE: jezik, lokacija, pisava, vreme ===== */
-const RAZLICICA = '20. 12. 2026';
+const RAZLICICA = '22. 12. 2026';
 const PREVOD = {
+  "Vprašajte Claude": ["Ask Claude", "Claude fragen", "Pitajte Claudea", "Chiedi a Claude", "Kérdezze Claude-ot"],
+  "Vprašanje ali slika lista, odgovor po podatkih svetovalca": ["A question or leaf photo, answered from this app's data", "Frage oder Blattfoto, Antwort aus den Daten dieser App", "Pitanje ili slika lista, odgovor prema podacima aplikacije", "Domanda o foto di una foglia, risposta dai dati dell'app", "Kérdés vagy levélfotó, válasz az alkalmazás adataiból"],
+  "Vprašajte o vinogradu, vrtu ali živini ali dodajte sliko rastline.": ["Ask about your vineyard, garden or animals, or add a plant photo.", "Fragen Sie zu Weinberg, Garten oder Tieren oder fügen Sie ein Pflanzenfoto hinzu.", "Pitajte o vinogradu, vrtu ili stoci ili dodajte sliku biljke.", "Chiedete di vigneto, orto o animali, o aggiungete la foto di una pianta.", "Kérdezzen a szőlőről, kertről vagy állatokról, vagy adjon hozzá növényfotót."],
+  "Ključ API in zasebnost": ["API key and privacy", "API-Schlüssel und Datenschutz", "API ključ i privatnost", "Chiave API e privacy", "API-kulcs és adatvédelem"],
+  "Vaš ključ Claude API": ["Your Claude API key", "Ihr Claude-API-Schlüssel", "Vaš Claude API ključ", "La vostra chiave API Claude", "Az Ön Claude API-kulcsa"],
+  "Vaše vprašanje": ["Your question", "Ihre Frage", "Vaše pitanje", "La vostra domanda", "Kérdése"],
+  "Upoštevaj moj dnevnik, kraj in vreme": ["Use my diary, location and weather", "Mein Tagebuch, Ort und Wetter berücksichtigen", "Uzmi u obzir moj dnevnik, mjesto i vrijeme", "Considera diario, località e meteo", "Vegye figyelembe a naplómat, a helyet és az időjárást"],
+  "Vprašaj": ["Ask", "Fragen", "Pitaj", "Chiedi", "Kérdezés"],
+  "Dodaj sliko": ["Add photo", "Foto hinzufügen", "Dodaj sliku", "Aggiungi foto", "Fotó hozzáadása"],
+  "Nov pogovor": ["New chat", "Neues Gespräch", "Novi razgovor", "Nuova chat", "Új beszélgetés"],
   "Vinograd": ["Vineyard", "Weinberg", "Vinograd", "Vigneto", "Szőlő"],
   "Sadovnjak": ["Orchard", "Obstgarten", "Voćnjak", "Frutteto", "Gyümölcsös"],
   "Vrt": ["Garden", "Garten", "Vrt", "Orto", "Kert"],
@@ -2957,6 +3013,7 @@ const STRANI = [
 ];
 NASLOVI.dnevnik = ['Dnevnik', 'Vsi zapisi na enem mestu: dela, pridelek, stroški, škropljenja. S tiskom in statistiko.'];
 NASLOVI.domov = ['Svetovalec', 'Kaj je na vrsti ta mesec. Tapnite meni za podrobnosti.'];
+NASLOVI.claude = ['Vprašajte Claude', 'Vprašajte o vinogradu, vrtu ali živini ali dodajte sliko rastline.'];
 const STRAN = Object.fromEntries(STRANI.map(r => [r[0], r]));
 /* Priročnik: ena stran s poglavji (strani, ki niso več v vrstici zavihkov) */
 const PRIROCNIK = { 'vin-pri': ['vin-gnoj', 'rez', 'obnova', 'klet', 'vin-zap'], 'sad-pri': ['sad-gnoj', 'sad-rez', 'sad-baza', 'sad-zap'], 'vrt-pri': ['vrt-gnoj', 'vrt', 'vrt-zap'],
@@ -3163,13 +3220,14 @@ function prikaziPlosco(plosca, p) {
   if (plosca === 'nastavitve-str') prikaziNastavitve();
   if (plosca === 'dnevnik-str') prikaziZapise();
   if (plosca === 'zapiski') prikaziZapiske(p);
+  if (plosca === 'claude-str') prikaziClaude();
   if (plosca === 'zobv' || plosca === 'klet') document.querySelectorAll(`#${plosca} .rok`).forEach(r => r.innerHTML = gumbKoledar(r.dataset.n, naslednjiRok(+r.dataset.m, +r.dataset.d)));
 }
 function zavihek(t) {
   t = STARE[t] || t;
   let pogl = '';   // stara povezava na poglavje odpre priročnik s tem poglavjem
   if (POGLAVJE[t]) { pogl = t; t = POGLAVJE[t]; }
-  const POSEBNE = { domov: 'domov', dnevnik: 'dnevnik-str', nastavitve: 'nastavitve-str' };   // strani zunaj glavnih menijev
+  const POSEBNE = { domov: 'domov', dnevnik: 'dnevnik-str', nastavitve: 'nastavitve-str', claude: 'claude-str' };   // strani zunaj glavnih menijev
   if (!POSEBNE[t] && (!STRAN[t] || !vidna(t))) t = 'domov';   // skrito področje ali stran se ne odpre
   trenutna = t;
   const [, g, , , , plosca, p] = STRAN[t] || [t, '', '', '', '', POSEBNE[t]];
@@ -3264,7 +3322,7 @@ $('nIkona').onclick = async () => {
 };
 $('nBrisi').onclick = () => {
   if (!confirm(T('Izbrišem vse podatke na tem telefonu? Tega ni mogoče razveljaviti.'))) return;
-  [...KLJUCI, 'vreme'].forEach(k => localStorage.removeItem(k));
+  [...KLJUCI, 'vreme', CL_KLJUC].forEach(k => localStorage.removeItem(k));
   location.href = location.pathname;
 };
 
@@ -3299,6 +3357,141 @@ async function prikaziVreme() {
       ${r1(d.temperature_2m_max[i])}° / ${r1(d.temperature_2m_min[i])}°<div class="mm">${d.precipitation_sum[i] ? st(Math.round(d.precipitation_sum[i] * 10) / 10) + ' mm' : '&nbsp;'}</div></div>`).join('')}</div>` +
     [...opoz.values()].map(([n, o, t]) => `<p class="vreme-opoz"><strong>${n}</strong> (${dan(t)}): ${o}</p>`).join('');
 }
+/* ===== VPRAŠAJTE CLAUDE: pogovor prek Claude API neposredno iz brskalnika =====
+   Ključ vnese uporabnik sam; shranjen je samo v tem brskalniku, namenoma ni v KLJUCI (varnostna kopija) in nikoli v kodi. */
+const CL_KLJUC = 'claude-kljuc';
+const CL_PRIMERI = ['Kaj naj postorim ta teden?', 'Kdaj po zadnjem škropljenju poteče karenca?', 'Katero skupino FRAC naj izberem naslednjič?'];
+let clSporocila = [], clKont = '', clSlika = null, clDela = false;   // clKont: nazadnje poslani podatki iz dnevnika
+$('clIkona').outerHTML = ikona('claude');
+/* stalna navodila in podatki svetovalca; besedilo je vsakič enako, da ga API lahko predpomni */
+let clNavodila = '';
+const clSistem = () => clNavodila ||= `Si pomočnik v aplikaciji Svetovalec za slovenske vinogradnike, vrtičkarje in male kmete. Bereš ga na telefonu, zato odgovarjaj kratko: najprej odgovor, nato razlog. Piši v jeziku vprašanja, v navadnem besedilu brez oznak Markdown; za sezname uporabi vrstice, ki se začnejo z »– «.
+
+Sredstva za varstvo rastlin:
+– Imena sredstev, karence, skupine FRAC/IRAC, razmike in največje število uporab navajaj samo iz podatkov spodaj. Če jih tam ni, povej, da jih svetovalec nima, in napoti na register FFS (UVHVVR) in etiketo. Ne ugibaj in ne dopolnjuj po spominu.
+– Odmerkov v podatkih ni. Ne navajaj jih: uporabnik jih prebere z etikete in vnese v kalkulator (Vinograd → Varstvo).
+– Sredstvo je lahko dovoljeno samo za določeno rastlino. Ne prenašaj podatka z ene rastline na drugo.
+– Ko priporočiš sredstvo, spomni, da velja etiketa. Zaporedoma ne priporočaj iste skupine z enim mestom delovanja.
+– Roki v podatkih_uporabnika so že izračunani; uporabi jih, namesto da jih računaš znova.
+
+Slike: povej, kaj vidiš, naštej najverjetnejše vzroke in kako zanesljiva je ocena, ter kaj naj uporabnik še preveri. Ob sumu na zlato trsno rumenico, hrušev ožig ali drugo karantensko bolezen svetuj, naj sum prijavi fitosanitarni inšpekciji ali javni službi zdravstvenega varstva rastlin. Pri bolnih živalih ali zastrupitvah napoti k veterinarju oziroma zdravniku (112).
+
+Meseci v podatkih so okvirni za nižine severovzhodne Slovenije. V seznamih po mesecih je prvi element januar; številke mesecev so 0 = januar do 11 = december.
+
+<podatki_svetovalca>
+${JSON.stringify({
+  trta_faze: FAZE.map(f => ({ faza: f.id, ime: f.ime, okvirni_cas: FAZE_K.find(k => k.id === f.id)?.cas, voda_l_na_ha: f.voda, program: PROGRAM[f.id] })),
+  bolezni_opis_polj: 'nevarnost: 12 znakov jan–dec, 0 ni, 1 možna, 2 največja; sredstva: [snov, skupina FRAC/IRAC, primeri sredstev, karenca (velja za prvo sredstvo), največ uporab, opomba]; razmik_dni: [od, do]',
+  bolezni: Object.entries(BOL).flatMap(([p, sez]) => sez.map(([ime, kje, nevarnost, ukrep]) => { const d = BOL_FFS[p + ':' + ime] || {};
+    return { podrocje: MENIJI[p][0], ime, kje, nevarnost, ukrep, navodilo: d.cas, razmik_dni: d.r, razmik_po_snovi: d.rs, sredstva: d.s }; })),
+  vinograd_po_mesecih: OPRAVILA.map(([delo, gnojenje]) => ({ delo, gnojenje })),
+  sadje_in_poljscine_opis_polj: '[ime, razdalja, meseci sajenja ali setve, meseci pobiranja, podrobnosti, bolezni in škodljivci]', sadje: BAZA.sad, poljscine: BAZA.njiva,
+  vrtnine_opis_polj: '[ime, setev, sajenje, razdalja v cm, opomba]', vrtnine: RASTLINE,
+  gnojenje: GNOJ, klet_po_mesecih: KLET, zivina_po_mesecih: ZIV })}
+</podatki_svetovalca>`;
+/* podatki uporabnika: datum vedno, ostalo samo s kljukico; stroški in zapiski se ne pošiljajo */
+function clKontekst() {
+  const x = { danes: isoDanes() };
+  if ($('clPodatki').checked) {
+    if (NAST.kraj) Object.assign(x, { kraj: imeLokacije(), lega: LEGA[NAST.regija] });
+    x.dnevnik = vsiZapisi().slice(0, 100).map(z => ({ datum: z.d, podrocje: MENIJI[z.p]?.[0], delo: z.v, opis: z.o || undefined, kolicina: z.k ? `${z.k} ${z.e}` : undefined, skupina: z.f, karenca: z.kar }));
+    x.roki = roki().map(r => ({ datum: fmt(r.d), podrocje: MENIJI[r.p]?.[0], rok: r.t }));
+    try { const v = JSON.parse(localStorage.getItem('vreme')); if (v && v.lat === NAST.lat && v.lon === NAST.lon && Date.now() - v.t < 864e5) x.vremenska_napoved = v.d; } catch (e) {}
+  }
+  return JSON.stringify(x);
+}
+function clDodaj(kdo, besedilo, slika) {
+  const d = document.createElement('div');
+  d.className = kdo;
+  if (slika) d.append(Object.assign(new Image(), { src: slika, alt: 'Poslana slika' }));
+  d.append(besedilo);
+  $('clPogovor').append(d);
+  return d;
+}
+function clPredogled(slika) {
+  clSlika = slika;
+  $('clPredogled').replaceChildren();
+  if (!slika) return;
+  const b = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Odstrani sliko', onclick: () => clPredogled(null) });
+  $('clPredogled').append(Object.assign(new Image(), { src: slika, alt: 'Izbrana slika' }), b);
+}
+function clZaseden(da) {
+  clDela = da;
+  ['clPoslji', 'clNov', 'clSlikaGumb'].forEach(id => $(id).disabled = da);
+}
+function prikaziClaude() {
+  const ima = !!localStorage.getItem(CL_KLJUC);
+  $('clKljucStanje').textContent = ima ? 'Ključ je shranjen v tem brskalniku.' : 'Za začetek vnesite svoj ključ API.';
+  $('clKljucBrisi').hidden = !ima;
+  if (!ima) $('clNast').open = true;
+  $('clPrimeri').hidden = !!clSporocila.length;
+}
+const clNapaka = (r, o) => r.status === 401 ? 'Ključ API ni veljaven ali pa ga ta račun ne sme uporabljati v brskalniku. Preverite ga zgoraj.'
+  : r.status === 429 ? 'Preveč vprašanj ali dosežena omejitev porabe. Poskusite čez nekaj minut.'
+  : r.status === 413 ? 'Sporočilo je preveliko. Začnite nov pogovor ali izberite manjšo sliko.'
+  : r.status >= 500 ? 'Claude je trenutno preobremenjen. Poskusite znova čez minuto.'
+  : 'Claude je zavrnil zahtevo: ' + (o?.error?.message || r.status);
+CL_PRIMERI.forEach(t => $('clPrimeri').append(Object.assign(document.createElement('button'), { type: 'button', textContent: t, onclick: () => { $('clVprasanje').value = t; $('clVprasanje').focus(); } })));
+$('clKljucObrazec').onsubmit = e => {
+  e.preventDefault();
+  const k = $('clKljuc').value.trim();
+  if (!/^sk-ant-[\w-]{20,}$/.test(k)) { $('clKljucStanje').textContent = 'To ni ključ Claude API. Začne se s »sk-ant-«.'; return; }
+  try { localStorage.setItem(CL_KLJUC, k); } catch (err) { $('clKljucStanje').textContent = 'Shranjevanje ni uspelo: v brskalniku ni prostora.'; return; }
+  $('clKljuc').value = ''; $('clNast').open = false; $('clStanje').textContent = ''; prikaziClaude(); $('clVprasanje').focus();
+};
+$('clKljucBrisi').onclick = () => { localStorage.removeItem(CL_KLJUC); prikaziClaude(); };
+$('clNov').onclick = () => { clSporocila = []; clKont = ''; clPredogled(null); $('clPogovor').replaceChildren(); $('clStanje').textContent = ''; prikaziClaude(); };
+$('clSlikaGumb').onclick = () => $('clDat').click();
+/* sliko pomanjša na največ 1568 px in shrani kot nov JPEG: manj prenosa, brez podatkov o lokaciji (EXIF) */
+$('clDat').onchange = async e => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  try {
+    const b = await createImageBitmap(f), m = Math.min(1, 1568 / Math.max(b.width, b.height)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(b.width * m)); c.height = Math.max(1, Math.round(b.height * m));
+    c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
+    clPredogled(c.toDataURL('image/jpeg', .85)); $('clStanje').textContent = '';
+  } catch (err) { $('clStanje').textContent = 'Slike ni bilo mogoče prebrati. Izberite fotografijo JPG ali PNG.'; }
+};
+$('clObrazec').onsubmit = async e => {
+  e.preventDefault();
+  if (clDela) return;
+  const q = $('clVprasanje').value.trim(), slika = clSlika, kljuc = localStorage.getItem(CL_KLJUC), opis = t => $('clStanje').textContent = t;
+  if (!kljuc) { $('clNast').open = true; $('clKljuc').focus(); return opis('Najprej vnesite ključ API.'); }
+  if (!q && !slika) { $('clVprasanje').focus(); return opis('Vpišite vprašanje ali dodajte sliko.'); }
+  const kont = clKontekst(), vsebina = [];
+  if (kont !== clKont) vsebina.push({ type: 'text', text: `<podatki_uporabnika>${kont}</podatki_uporabnika>` });
+  if (slika) vsebina.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: slika.split(',')[1] } });
+  vsebina.push({ type: 'text', text: q || 'Kaj je na sliki in kaj naj naredim?' });
+  const nova = [...clSporocila, { role: 'user', content: vsebina }], mehur = clDodaj('jaz', q, slika);
+  $('clVprasanje').value = ''; clPredogled(null); $('clPrimeri').hidden = true;
+  clZaseden(true); opis('Claude razmišlja … To lahko traja do minute.');
+  try {
+    let r, o;
+    try {
+      r = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST', signal: AbortSignal.timeout(180000),
+        headers: { 'content-type': 'application/json', 'x-api-key': kljuc, 'anthropic-version': '2026-10-21',
+          'anthropic-beta': 'server-side-fallback-2026-07-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+        body: JSON.stringify({ model: 'claude-opus-5-6', max_tokens: 16000, output_config: { effort: 'medium' }, fallbacks: 'default',
+          cache_control: { type: 'ephemeral' }, system: [{ type: 'text', text: clSistem(), cache_control: { type: 'ephemeral' } }], messages: nova })
+      });
+      o = await r.json().catch(() => null);
+    } catch (err) { throw new Error(err.name === 'TimeoutError' ? 'Odgovora ni bilo v treh minutah. Poskusite znova.' : 'Ni povezave s Claudom. Preverite internet in poskusite znova.'); }
+    if (!r.ok) throw new Error(clNapaka(r, o));
+    const besedilo = (o?.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim();
+    if (o?.stop_reason === 'refusal') throw new Error('Claude na to vprašanje ne more odgovoriti. Poskusite ga zastaviti drugače.');
+    if (!besedilo) throw new Error('Claude ni vrnil odgovora. Poskusite znova.');
+    clSporocila = [...nova, { role: 'assistant', content: o.content }]; clKont = kont;   // celoten odgovor (tudi bloki razmišljanja) gre nespremenjen v naslednje vprašanje
+    clDodaj('claude', besedilo + (o.stop_reason === 'max_tokens' ? '\n\n(Odgovor je bil predolg in je prekinjen.)' : '')).scrollIntoView({ block: 'nearest' });
+    opis('');
+  } catch (err) {   // neuspelo vprašanje se vrne v polje, pogovor ostane, kot je bil
+    mehur.remove(); $('clVprasanje').value = q; clPredogled(slika); opis(err.message);
+    $('clPrimeri').hidden = !!clSporocila.length;
+  } finally { clZaseden(false); }
+};
+
 uporabiPisavo(); uporabiJezik(); uporabiImam();
 $('bolDatum').value = $('bolDatum').max = isoDanes();
 new Set(Object.values(PRIROCNIK).flat().map(c => STRAN[c][5])).forEach(id => {   // vsebina plošče v eno zložljivo poglavje
