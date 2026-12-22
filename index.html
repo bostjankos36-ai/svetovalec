@@ -2089,6 +2089,15 @@ Object.assign(BOL_FFS['vin:' + BOLEZNI.pero], { r: [7, 10], cas: 'Razmik 7–10 
 Object.assign(BOL_FFS['vin:' + BOLEZNI.oidij], { r: [12, 12], rs: { 'Žveplo': [5, 6] }, cas: 'Razmik največ 12 dni, pri žveplu 5–6 dni. V toplem in suhem vremenu razmik ne sme biti daljši. Triazoli (FRAC 3) in spiroksamin (5) skupaj največ 3-krat v sezoni.' });
 
 const malo = f => veckratna(f) || /^(UN|11A|31)/.test(f);
+/* največ uporab: število v besedilu, npr. »največ 3-krat« (0 = ni podatka, glejte etiketo); uporabe v dnevniku: isti dan šteje enkrat, tudi pri več boleznih */
+const najvecUporab = u => +(String(u || '').match(/(\d+)-krat/)?.[1] || 0);
+const dneviUporabe = (p, n, leto) => new Set(skropljenja().filter(z => z.p === p && z.n === n && z.d.startsWith(leto)).map(z => z.d));
+function stevecUporab(p, n, u) {
+  const k = dneviUporabe(p, n, isoDanes().slice(0, 4)).size, naj = najvecUporab(u);
+  if (!k) return '';
+  const polno = naj && k >= naj;
+  return `<div class="opis"${polno ? ' style="color:var(--grozd); font-weight:600"' : ''}>Letos v dnevniku: ${k}-krat${naj ? ` (največ ${naj}-krat)` : ''}.${polno ? (k > naj ? ' Največje število uporab je preseženo.' : ' Največje število uporab je doseženo, izberite drugo sredstvo.') : ''}</div>`;
+}
 const BOL_STRAN = { vin: 'trta', sad: 'sad-bol', vrt: 'vrt-bol', njiva: 'njiva-bol' };
 /* kartica bolezni: mesečni trak, navodilo in ob kliku sredstva z gumbom Zabeleži; naj = snovi, priporočene za fazo */
 function bolKartica(p, [ime, kje, n, kaj], zdaj, naj = [], odprto = false) {
@@ -2104,7 +2113,7 @@ function bolKartica(p, [ime, kje, n, kaj], zdaj, naj = [], odprto = false) {
     ${sez.length ? `<ul>${sez.map(([[sn, f, sr, k, u, op], i]) => `<li class="${ista(f) ? 'ista' : naj.includes(sn) ? 'naj' : ''}"><div class="frac">${f}</div><div><details style="margin:0"><summary><strong>${sn}</strong> <span class="opis">· karenca ${k}</span></summary><dl class="ffs">
         <dt>Sredstvo</dt><dd>${sr}</dd><dt>Karenca</dt><dd>${k}</dd><dt>Največ uporab</dt><dd>${u}</dd>
         <dt>Odpornost (rezistenca)</dt><dd>${f === '—' ? 'Ni podatka.' : malo(f) ? 'Majhna nevarnost: deluje na več mestih ali biološko.' : 'Večja nevarnost: deluje na enem mestu. Menjavajte skupine: ne škropite zaporedoma z isto skupino.'}</dd>
-        ${op ? `<dt>Opomba</dt><dd>${op}</dd>` : ''}</dl></details>${ista(f) ? '<div class="opis">Ista skupina kot zadnjič. Raje izberite drugo.</div>' : ''}</div>
+        ${op ? `<dt>Opomba</dt><dd>${op}</dd>` : ''}</dl></details>${ista(f) ? '<div class="opis">Ista skupina kot zadnjič. Raje izberite drugo.</div>' : ''}${stevecUporab(p, sn, u)}</div>
         <button type="button" data-zab="${i}">Zabeleži</button></li>`).join('')}</ul>
       <p class="namig">Primeri sredstev (vir: Tehnološka navodila za IP 2026, ${BOL_VIR[p]}). Številka v okencu je skupina FRAC (glive) ali IRAC (žuželke). »Zabeleži« zapiše škropljenje v Dnevnik z datumom zgoraj. Druga sredstva preverite v registru FFS, velja etiketa.</p>`
     : d.cas ? '' : '<p>Za to v uradnih navodilih nismo preverili sredstev. Preverite register FFS za svojo rastlino.</p>'}</details></div>`;
@@ -2113,11 +2122,13 @@ function bolKartica(p, [ime, kje, n, kaj], zdaj, naj = [], odprto = false) {
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-zab]');
   if (!g) return;
-  const c = g.closest('.bol'), p = c.dataset.p, ime = c.dataset.ime, [sn, f, sr, k] = BOL_FFS[p + ':' + ime].s[+g.dataset.zab];
+  const c = g.closest('.bol'), p = c.dataset.p, ime = c.dataset.ime, [sn, f, sr, k, u] = BOL_FFS[p + ':' + ime].s[+g.dataset.zab];
   const v = g.closest('main').querySelector('.bol-datum')?.value, d = /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : isoDanes();
+  const naj = najvecUporab(u), dnevi = dneviUporabe(p, sn, d.slice(0, 4)).add(d).size;
+  if (naj && dnevi > naj && !confirm(`To bi bila ${dnevi}. uporaba (${sn}) v letu ${d.slice(0, 4)}, dovoljenih je največ ${naj}. Preverite etiketo. Vseeno zapišem v dnevnik?`)) return;
   zapisi.push({ d, p, v: 'Škropljenje', o: `${ime}: ${sn} (${sr.split(',')[0].split(' (')[0]})`, b: ime, n: sn, f, kar: k, k: '', e: '', s: '' });
   zShrani();
-  c.outerHTML = bolKartica(p, BOL[p].find(b => b[0] === ime), new Date().getMonth(), p === 'vin' ? NAJ[faza().id] : [], true);
+  document.querySelectorAll(`.bol[data-p="${p}"]`).forEach(x => x.outerHTML = bolKartica(p, BOL[p].find(b => b[0] === x.dataset.ime), new Date().getMonth(), p === 'vin' ? NAJ[faza().id] : [], x === c || x.querySelector('details').open));   // ista snov je lahko pri več boleznih
   osvezi();
 });
 /* odpre kartico bolezni na vidni strani (npr. iz koledarja opravil) */
@@ -2757,7 +2768,7 @@ const IK = {
 const ikona = k => `<span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${IK[k]}"/></svg></span>`;
 
 /* ===== NASTAVITVE: jezik, lokacija, pisava, vreme ===== */
-const RAZLICICA = '22. 12. 2026';
+const RAZLICICA = '22. 12. 2026 (2)';
 const PREVOD = {
   "Vprašajte Claude": ["Ask Claude", "Claude fragen", "Pitajte Claudea", "Chiedi a Claude", "Kérdezze Claude-ot"],
   "Vprašanje ali slika lista, odgovor po podatkih svetovalca": ["A question or leaf photo, answered from this app's data", "Frage oder Blattfoto, Antwort aus den Daten dieser App", "Pitanje ili slika lista, odgovor prema podacima aplikacije", "Domanda o foto di una foglia, risposta dai dati dell'app", "Kérdés vagy levélfotó, válasz az alkalmazás adataiból"],
@@ -3212,6 +3223,7 @@ let trenutna = '';
 /* izris vsebine plošče, ki jo je treba ob odprtju osvežiti */
 function prikaziPlosco(plosca, p) {
   if (plosca === 'sezona') { kolPodrocje = p; prikaziKoledar(); }
+  if (plosca === 'trta') prikaziVinBol();
   if (plosca === 'bolezni') prikaziBolezni(p);
   if (plosca === 'gnoj') prikaziGnoj(p);
   if (plosca === 'baza') prikaziBazo(p);
@@ -3372,6 +3384,7 @@ Sredstva za varstvo rastlin:
 – Odmerkov v podatkih ni. Ne navajaj jih: uporabnik jih prebere z etikete in vnese v kalkulator (Vinograd → Varstvo).
 – Sredstvo je lahko dovoljeno samo za določeno rastlino. Ne prenašaj podatka z ene rastline na drugo.
 – Ko priporočiš sredstvo, spomni, da velja etiketa. Zaporedoma ne priporočaj iste skupine z enim mestom delovanja.
+– Upoštevaj uporabe_letos: snovi, ki je že dosegla največje število uporab, ne priporočaj več.
 – Roki v podatkih_uporabnika so že izračunani; uporabi jih, namesto da jih računaš znova.
 
 Slike: povej, kaj vidiš, naštej najverjetnejše vzroke in kako zanesljiva je ocena, ter kaj naj uporabnik še preveri. Ob sumu na zlato trsno rumenico, hrušev ožig ali drugo karantensko bolezen svetuj, naj sum prijavi fitosanitarni inšpekciji ali javni službi zdravstvenega varstva rastlin. Pri bolnih živalih ali zastrupitvah napoti k veterinarju oziroma zdravniku (112).
@@ -3395,6 +3408,8 @@ function clKontekst() {
   if ($('clPodatki').checked) {
     if (NAST.kraj) Object.assign(x, { kraj: imeLokacije(), lega: LEGA[NAST.regija] });
     x.dnevnik = vsiZapisi().slice(0, 100).map(z => ({ datum: z.d, podrocje: MENIJI[z.p]?.[0], delo: z.v, opis: z.o || undefined, kolicina: z.k ? `${z.k} ${z.e}` : undefined, skupina: z.f, karenca: z.kar }));
+    x.uporabe_letos = [...new Set(skropljenja().map(z => z.p + ':' + z.n))].map(k => { const [p, n] = k.split(':'), s = Object.entries(BOL_FFS).filter(([b]) => b.startsWith(p + ':')).flatMap(([, d]) => d.s || []).find(r => r[0] === n);
+      return { podrocje: MENIJI[p]?.[0], snov: n, stevilo: dneviUporabe(p, n, isoDanes().slice(0, 4)).size, najvec: s?.[4] }; }).filter(u => u.stevilo);
     x.roki = roki().map(r => ({ datum: fmt(r.d), podrocje: MENIJI[r.p]?.[0], rok: r.t }));
     try { const v = JSON.parse(localStorage.getItem('vreme')); if (v && v.lat === NAST.lat && v.lon === NAST.lon && Date.now() - v.t < 864e5) x.vremenska_napoved = v.d; } catch (e) {}
   }
@@ -3471,7 +3486,8 @@ $('clObrazec').onsubmit = async e => {
     let r, o;
     try {
       r = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST', signal: AbortSignal.timeout(180000),
+        method: 'POST', signal: AbortSignal.timeout?.(180000),   // starejši brskalniki: brez časovne omejitve
+       
         headers: { 'content-type': 'application/json', 'x-api-key': kljuc, 'anthropic-version': '2026-10-21',
           'anthropic-beta': 'server-side-fallback-2026-07-01', 'anthropic-dangerous-direct-browser-access': 'true' },
         body: JSON.stringify({ model: 'claude-opus-5-6', max_tokens: 16000, output_config: { effort: 'medium' }, fallbacks: 'default',
@@ -3479,6 +3495,7 @@ $('clObrazec').onsubmit = async e => {
       });
       o = await r.json().catch(() => null);
     } catch (err) { throw new Error(err.name === 'TimeoutError' ? 'Odgovora ni bilo v treh minutah. Poskusite znova.' : 'Ni povezave s Claudom. Preverite internet in poskusite znova.'); }
+    if (r.status === 401) $('clNast').open = true;
     if (!r.ok) throw new Error(clNapaka(r, o));
     const besedilo = (o?.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim();
     if (o?.stop_reason === 'refusal') throw new Error('Claude na to vprašanje ne more odgovoriti. Poskusite ga zastaviti drugače.');
