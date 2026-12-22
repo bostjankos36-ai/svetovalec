@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Razbremenilni stol v3–v10</title>
-<meta name="claude:search" content="Tehnična dokumentacija razbremenilnega stola. Glavni del je mehansko stojalo v10 revizija B: prilagodljiva sestavna risba, kosovnica z razrezom, trdnostni in stabilnostni izračun, zahteve za izdelavo, prevzemni preizkus in analiza tveganj. Arhiv vsebuje starejše različice s 3D modeli, risbami in kalkulatorji.">
+<title>Razbremenilni stol v6</title>
+<meta name="claude:search" content="Tehnična dokumentacija razbremenilnega stola. Nosilna različica v6 revizija B je električni vzglavnik z aktuatorjem na levi: 3D model, prilagodljiva sestavna risba, kosovnica, izračun, vezava, razvojni načrt in prevzemni preizkus. V arhivu so v10 B (mehansko stojalo) in starejše različice.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -238,11 +238,225 @@ details.ar section{border:0;padding:4px 0 34px;background:none!important}details
 @media(max-width:600px){.dt td{font-size:15px}}
 </style>
 <main>
+<style>
+#v6b{width:100%;height:min(66vh,540px);background:linear-gradient(var(--pn),var(--bg));touch-action:none;cursor:grab;display:block}
+.par select{font:600 17px var(--fb);padding:8px 10px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.kljuk{list-style:none;padding:0;margin:0}.kljuk label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);min-height:44px;align-items:start}
+.kljuk input{width:22px;height:22px;margin:2px 0;accent-color:var(--tl)}
+</style>
 <header class="top eng"><div class="w g">
 <div>
-<h1>Razbremenilni stol: mehansko stojalo v10, revizija B</h1>
+<h1>Razbremenilni stol v6: električni vzglavnik, revizija B</h1>
+<p class="lead">v6 je nosilna različica za nadaljnji razvoj in izdelavo. Aktuator ostane na levi, baterija Einhell se zamenja brez orodja, stikalo in gobica sta na levem naslonu za roko.</p>
+<p>Revizija B spremeni vodenje: vzglavnik drsi po dveh lastnih palicah Ø16 za naslonom, ne več po palicah v naslonu. Pri prvotni rešitvi sta prečka in puši zasedali isti prostor, palici pa bi morali segati približno 320 mm v naslon.</p>
+<p class="stat"><b>Stanje: načrt za prototip, ni izdelan ali preizkušen.</b> v6 dviguje in podpira glavo. Trupa ne razbremeni in nanj ne spada noben pas ali zanka.</p>
+<table class="dt" style="margin-top:18px"><tbody>
+<tr><td>Hod</td><td id="b_hod">–</td></tr>
+<tr><td>Aktuator</td><td>12 V, 750 N, vgradna dolžina hod + 105 mm</td></tr>
+<tr><td>Potrebna sila aktuatorja</td><td id="b_sila">–</td></tr>
+<tr><td>Omejitev toka in s tem sile</td><td id="b_tok">–</td></tr>
+<tr><td>Hitrost pri 8 V</td><td id="b_hit">–</td></tr>
+<tr><td>Masa modula brez baterije in vzglavnika</td><td id="b_masa">–</td></tr>
+<tr><td>Strošek brez baterije</td><td id="b_cena">–</td></tr>
+</tbody></table>
+</div>
+<div>
+<canvas id="v6b" aria-label="Interaktivni 3D model v6 revizija B"></canvas>
+<div class="ctl"><label for="b_l">Dvig: <b id="b_lv">0</b> mm</label><input id="b_l" type="range" min="0" max="200" value="0"><button class="btn" id="b_p" type="button">Predvajaj</button><button class="btn" id="b_o" type="button">Zapri ohišje</button><button class="btn" id="b_b" type="button">Zamenjaj baterijo</button></div>
+<p class="small">Model zavrtiš s prstom ali miško. Prikazan je pogled od zadaj, privzete mere.</p>
+</div>
+</div></header>
+<nav><div class="w scroll"><a href="#pregled">Ugotovitve</a><a href="#razvoj">Razvoj</a><a href="#mere">Vhodne mere</a><a href="#risba">Risba</a><a href="#kosi">Kosovnica</a><a href="#racun">Izračun</a><a href="#elektrika">Elektrika</a><a href="#tehnologija">Izdelava</a><a href="#preizkus">Preizkus</a><a href="#tveganja">Tveganja</a><a href="#primerjava">Primerjava</a><a href="#arhiv">Arhiv</a></div></nav>
+
+<section id="pregled" class="eng"><div class="w">
+<h2>Osem ugotovitev o prvotni v6 in popravki v reviziji B</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Ugotovitev</th><th>Zakaj je to težava</th><th>Popravek v reviziji B</th></tr></thead><tbody>
+<tr><td><b>Prečka in puši se prekrivata</b></td><td>Puši PTFE segata 62 mm nad naslon (na risbi 80 mm), prečka in objemki pa so v spodnji legi na isti višini.</td><td>Vodilna bloka sta za naslonom, nosilec vzglavnika gre prosto nad njim.</td></tr>
+<tr><td><b>Palici sta prekratki</b></td><td>Pri vodenju 120 mm in hodu 200 mm mora palica v spodnji legi segati 320 mm v naslon. V modelu sega 200 mm.</td><td>Lastni palici Ø16 dolžine hod + 225 mm. Notranjost naslona ni pomembna.</td></tr>
+<tr><td><b>Račun zatikanja je zajel samo bočni odmik</b></td><td>Glava pritiska pred palicama, aktuator potiska za njima. Skupni krak je zato skoraj dvakrat večji od navedenih 90 mm.</td><td>Vodenje 160 mm, račun s krakom v obeh smereh.</td></tr>
+<tr><td><b>Omejitev toka 3 A ne varuje</b></td><td>Aktuator 750 N pri 3 A razvije polnih 750 N. Omejitev bi torej dovolila 76 kg.</td><td>Tok je izračunan iz potrebne sile, okoli 1,1 A. Nastavi se s tehtnico.</td></tr>
+<tr><td><b>Pri 12 V je dvig prehiter</b></td><td>Izmed preverjenih aktuatorjev GLA-Q40 teče brez bremena 10 mm/s, cilj je 5–7 mm/s.</td><td>Pretvornik je nastavljen na 8 V.</td></tr>
+<tr><td><b>Baterija nima zaščite pred izpraznitvijo</b></td><td>V vezavi je ni bilo. Ali jo ima sama baterija, ni potrjeno.</td><td>Dodan modul za izklop pri 15 V.</td></tr>
+<tr><td><b>Mere ohišja niso veljale za pravi aktuator</b></td><td>Aktuator z motorjem ob strani je širok 87 mm, v modelu le okoli 46 mm.</td><td>Ohišje je narisano po merah iz podatkovnega lista.</td></tr>
+<tr><td><b>Ni bilo zaščite stisnih točk</b></td><td>Med spuščanjem se reža nad naslonom zapira.</td><td>V spodnji legi ostane reža 25 mm, prostor zakrije mehka prevleka, gib teče le ob pritisnjeni tipki.</td></tr>
+</tbody></table></div>
+<p><b>Kdaj lahko ostaneš pri palicah v naslonu:</b> če izmeriš vsaj 320 mm proste globine pod vrhom naslona, gladki palici brez zarez in trden okvir okoli njiju. V tem primeru je modul lažji, a odvisen od stola.</p>
+</div></section>
+
+<section id="razvoj" class="eng"><div class="w">
+<h2>Razvojni načrt: naslednja faza se začne, ko je prejšnja potrjena</h2>
+<div class="dva">
+<div><h3>Faze</h3><ul class="kljuk" id="b_faze"></ul></div>
+<div><h3>Meritve pred naročilom</h3><ul class="kljuk" id="b_mer"></ul>
+<p class="small">Kljukice in vpisane mere se shranijo samo v tem brskalniku.</p></div>
+</div>
+<h3>Dnevnik sprememb</h3>
+<table><thead><tr><th>Revizija</th><th>Datum</th><th>Sprememba</th></tr></thead><tbody>
+<tr><td>A</td><td>december 2026</td><td>aktuator levo, menjava baterije, stikalo na naslonu za roko</td></tr>
+<tr><td>B</td><td>22. 12. 2026</td><td>lastno vodilo, novi izračuni, delavniške mere, omejitev sile, preizkusi</td></tr>
+</tbody></table>
+</div></section>
+
+<section id="mere" class="eng"><div class="w">
+<h2>Vpiši svoje meritve: risba, kosovnica in izračun se prilagodijo</h2>
+<form id="fb" class="par">
+<label for="bH">Hod (mm)<select id="bH"><option>100</option><option>150</option><option selected>200</option></select></label>
+<label for="bT">Debelina naslona pri vrhu (mm)<input id="bT" type="number" value="110" min="40" max="180"></label>
+<label for="bW">Razmik palic vzglavnika (mm)<input id="bW" type="number" value="140" min="60" max="200"></label>
+<label for="bD">Premer palic vzglavnika (mm)<input id="bD" type="number" value="12" min="8" max="20"></label>
+<label for="bM">Masa uporabnika (kg)<input id="bM" type="number" value="70" min="35" max="150"></label>
+<label for="bV">Masa vzglavnika (kg)<input id="bV" type="number" value="1" min="0.2" max="4" step="0.1"></label>
+<label for="bF">Dodatni potisk pod glavo (N)<input id="bF" type="number" value="25" min="0" max="50" step="5"></label>
+<label for="bU">Trenje palica – blok μ<input id="bU" type="number" value="0.2" min="0.05" max="0.4" step="0.05"></label>
+</form>
+<div class="rez" id="b_rez" aria-live="polite"></div>
+<p class="small">Teža glave je ocenjena na 7 % telesne mase. Trenje 0,2 je privzetek za suh POM na jeklu, zato ga preveri na preizkusni mizi. Dodatni potisk naj začetnik pusti pri 0–25 N.</p>
+<p class="stat"><b>Omejitev toka ne meri sile na glavi.</b> Nastavljena je za aktuator in vključuje trenje. Če vodilo teče lažje od predpostavke, dobi glava večji delež. Zato na mizi izmeri trenje, vpiši pravo vrednost in tok zmanjšaj na najmanj, pri katerem se vzglavnik z glavo še dvigne.</p>
+</div></section>
+
+<section id="risba" class="eng"><div class="w">
+<h2>Sestavna risba in delavniške mere</h2>
+<p class="small">Mere so v mm. Višina 0 je vrh naslona. Pogleda in prerez so v istem merilu, na telefonu risbo pomakni vstran.</p>
+<div class="list scroll" tabindex="0" aria-label="Sestavna risba v6 B, pomik vstran"><svg id="b_ris" viewBox="0 0 1180 1000" role="img" aria-label="Risba v6 B: pogled od zadaj, pogled od strani, prerez, nosilec vzglavnika in vodilni blok"></svg></div>
+</div></section>
+
+<section id="kosi" class="eng"><div class="w">
+<h2>Kosovnica z merami za izdelavo</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Poz.</th><th>Del</th><th>Material, mera</th><th>Kol.</th><th>Masa (kg)</th><th>≈ €</th></tr></thead><tbody id="b_kos"></tbody></table></div>
+<p><b id="b_kosS"></b></p>
+<p class="small">Cene so moje okvirne ocene brez ponudb. Mase kovinskih delov in POM so izračunane iz mer, masa aktuatorja je iz podatkovnega lista, drugo je ocena.</p>
+<h3>Aktuator: izbira</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tip</th><th>Sila</th><th>Hitrost</th><th>Vgradna dolžina</th><th>Tok</th><th>Presoja</th></tr></thead><tbody>
+<tr><td><b><a href="https://cdn.shopify.com/s/files/1/0759/7909/6340/files/GLA-Q40-12V-750N_Linear-Actuator_Summary-Specifications_01-11-23.pdf">Gimson GLA-Q40-12V-750N</a></b></td><td>750 N</td><td>10 mm/s prazen, 7 mm/s polno breme</td><td>hod + 105 mm</td><td>0,4 A prazen, 3,0 A polno breme, do 11 A blokiran</td><td><b>Osnova načrta.</b> Popoln podatkovni list, končni stikali, uho Ø6,5, 1,1 kg pri hodu 200 mm.</td></tr>
+<tr><td><a href="https://eu.robotshop.com/products/p16-linear-actuator-200mm-2561-12v-limit-switches">Actuonix P16-200-256-12-S</a></td><td>300 N</td><td>4,8 mm/s</td><td>ni navedena pri trgovcu</td><td>ni naveden pri trgovcu</td><td>Lažji in počasnejši, 90,47 €, trenutno le po naročilu. Pred izbiro pridobi podatkovni list.</td></tr>
+</tbody></table></div>
+<p class="small">Aktuator GLA-Q40 ne prenese bočnih sil, zato ga na obeh koncih drži sornik, ki se prosto vrti. Dovoljen je 10-odstoten čas delovanja, največ 2 minuti skupaj.</p>
+</div></section>
+
+<section id="racun" class="eng"><div class="w">
+<h2>Izračun: zatikanje, sila, palici in pritrditev</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Preverba</th><th>Enačba</th><th>Rezultat</th><th>Merilo</th><th>Ocena</th></tr></thead><tbody id="b_rac"></tbody></table></div>
+<p class="small">Oznake: e bočni odmik aktuatorja, f razdalja od palic do sredine blazine, l dolžina vodenja, h višina sredine vzglavnika nad zgornjim blokom pri polnem dvigu. Primer A je naslon glave s 150 N, primer B nepredviden vlek ali udarec s 400 N; obe sili sta moji predpostavki. Račun je poenostavljen in ne nadomešča pregleda strojnika.</p>
+</div></section>
+
+<section id="elektrika" class="eng"><div class="w">
+<h2>Električna vezava: tok omeji silo, gobica prekine napajanje</h2>
+<div class="list scroll" tabindex="0" aria-label="Električna shema, pomik vstran"><svg id="b_el" viewBox="0 0 1100 300" role="img" aria-label="Baterija 18 V, varovalka 3 A, zaščita 15 V, pretvornik 8 V, gobica, stikalo, aktuator"></svg></div>
+<div class="dva">
+<div><h3>Nastavitev pretvornika</h3><ol>
+<li>Brez aktuatorja nastavi izhod na 8,0 V.</li>
+<li>Omejitev toka nastavi na najmanj in priključi aktuator.</li>
+<li>Aktuator naj navpično pritiska na osebno tehtnico pod trdnim okvirjem.</li>
+<li>Tok počasi povečuj, dokler tehtnica ne kaže <b id="b_teh">–</b>. Takrat naj se aktuator ustavi.</li>
+<li>Ponovi trikrat, vijak zapečati z lakom in vrednost zapiši na ohišje.</li></ol></div>
+<div><h3>Kabli in priklopi</h3><table><tbody>
+<tr><td>Baterija – pretvornik</td><td>1,0 mm², varovalka 3 A ob bateriji</td></tr>
+<tr><td>Pretvornik – naslon za roko – aktuator</td><td>4 × 0,5 mm², gibki</td></tr>
+<tr><td>Gobica</td><td>kontakt NC, vsaj 5 A DC, pred stikalom</td></tr>
+<tr><td>Stikalo</td><td>DPDT (ON)-OFF-(ON), vzmetno, vsaj 5 A DC</td></tr>
+<tr><td>Uvodnice</td><td>z razbremenitvijo vleka na obeh koncih</td></tr>
+</tbody></table></div>
+</div>
+<p class="small">Omejitev toka je nastavljiva zaščita in lahko odpove. Zato ostajajo še trije neodvisni ukrepi: vzmetno stikalo, gobica in dejstvo, da glava le leži na blazini. Brez trakov okoli glave ali vratu.</p>
+</div></section>
+
+<section id="tehnologija" class="eng"><div class="w">
+<h2>Izdelava: tolerance, spoji in vrstni red</h2>
+<div class="dva">
+<div><h3>Zahteve</h3><table><tbody>
+<tr><td>Netolerirane mere</td><td>ISO 2768-m</td></tr>
+<tr><td>Vodilni palici</td><td>Ø16 h9, C45 kromirano, Rp0,2 ≥ 355 MPa po potrdilu</td></tr>
+<tr><td>Izvrtini v POM</td><td>Ø16,2 +0,1, oba bloka vrtaj vpeta skupaj</td></tr>
+<tr><td>Razmik palic</td><td>140 ± 0,1 v blokih in nosilcu</td></tr>
+<tr><td>Vzporednost palic</td><td>0,2 mm na 200 mm</td></tr>
+<tr><td>Sornika aktuatorja</td><td>Ø6 h9 z varovalnim obročkom</td></tr>
+<tr><td>Robovi</td><td>posneti 1 × 45°, deli ob glavi zaobljeni R3</td></tr>
+</tbody></table></div>
+<div><h3>Spoji</h3><table><thead><tr><th>Spoj</th><th>Vijak</th><th>Moment</th></tr></thead><tbody>
+<tr><td>Blok na nosilno ploščo</td><td>4× M6×50 na blok, podložka</td><td>5 Nm</td></tr>
+<tr><td>Objemka na nosilec</td><td>M5 8.8, matica z varovanjem</td><td>5 Nm</td></tr>
+<tr><td>Plošča na naslon</td><td>4× M6 skozi, protiplošči 40×200×3</td><td>5 Nm</td></tr>
+<tr><td>Ohišje</td><td>8× lesni vijak 3×16</td><td>ročno</td></tr>
+</tbody></table><p class="small">Momenti so nizki zaradi POM, aluminija in oblazinjenja. So izhodišče tega načrta, ne kataloška vrednost.</p></div>
+</div>
+<h3>Vrstni red dela</h3>
+<ol>
+<li>Opravi meritve in jih vpiši. Odpri naslon od zadaj in ugotovi, kje je trden okvir ali vezana plošča.</li>
+<li>Naroči aktuator, palici in objemki. Preveri dobavljene mere, šele nato vrtaj plošči.</li>
+<li>Bloka POM vpni skupaj in izvrtaj luknji za palici v enem vpetju.</li>
+<li>Izvrtaj nosilno ploščo in nosilec vzglavnika po risbi.</li>
+<li>Vodilo sestavi na mizi brez aktuatorja. Nosilec mora po celem hodu teči z roko, tudi če potiskaš na levi strani.</li>
+<li>Vgradi aktuator s sornikoma. V spodnji in zgornji legi mora ostati vsaj 1 mm prostega giba do trka palic ali nosilca.</li>
+<li>Poveži elektriko, nastavi napetost in tok po zgornjem postopku.</li>
+<li>Opravi mizne preizkuse 1–6.</li>
+<li>Ploščo pritrdi na naslon s protiploščama v notranjosti. Vijaki ne smejo segati v oblazinjenje proti hrbtu.</li>
+<li>Dodaj ohišje, prevleko in vzglavnik, nato opravi preizkuse 7–10.</li>
+</ol>
+<h3>Ohišje</h3>
+<p>Priporočam vezano ploščo breza 6 mm. Doma se najlaže obdela, vijaki v njej držijo.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Kos</th><th>Mera (mm)</th><th>Kol.</th><th>Opomba</th></tr></thead><tbody id="b_ohi"></tbody></table></div>
+<p class="small">Notranja globina 90 mm je privzeta. Potrdi jo, ko imaš v rokah baterijo in podnožje. Primerjava materialov (3D tisk, ABS, karbon) je v arhivu pri reviziji A.</p>
+</div></section>
+
+<section id="preizkus" class="eng"><div class="w">
+<h2>Prevzemni preizkus: deset točk, nato prva uporaba</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Preizkus</th><th>Potek</th><th>Merilo</th><th>Izmerjeno</th></tr></thead><tbody>
+<tr><td>1. Ročni tek</td><td>brez aktuatorja, dvig s tehtnico na mestu aktuatorja</td><td id="p1">–</td><td><span class="polje">&nbsp;</span> N</td></tr>
+<tr><td>2. Prazen tek</td><td>20 ciklov s premorom, da ne presežeš 10 % časa delovanja</td><td>brez zatikanja, tok ≤ 0,8 A</td><td><span class="polje">&nbsp;</span> A</td></tr>
+<tr><td>3. Hitrost</td><td>čas celotnega hoda navzgor</td><td id="p3">–</td><td><span class="polje">&nbsp;</span> s</td></tr>
+<tr><td>4. Omejitev sile</td><td>aktuator pritiska na tehtnico</td><td id="p4">–</td><td><span class="polje">&nbsp;</span> kg</td></tr>
+<tr><td>5. Izklop v sili</td><td>pritisni gobico med gibom, trikrat</td><td>premik po pritisku ≤ 5 mm, brez samodejnega zagona</td><td><span class="polje">&nbsp;</span> mm</td></tr>
+<tr><td>6. Spust tipke</td><td>v obe smeri, trikrat</td><td>premik ≤ 5 mm</td><td><span class="polje">&nbsp;</span> mm</td></tr>
+<tr><td>7. Navpično breme</td><td>20 kg na vzglavniku, 10 minut, polni dvig</td><td>brez zdrsa in trajne deformacije</td><td><span class="polje">&nbsp;</span> mm</td></tr>
+<tr><td>8. Vodoravno breme</td><td>150 N nazaj na sredini vzglavnika, polni dvig</td><td>premik ≤ 15 mm, vrne se</td><td><span class="polje">&nbsp;</span> mm</td></tr>
+<tr><td>9. Stisne točke</td><td>penast valj Ø25 povsod okoli nosilca</td><td>nikjer se ne ukleščijo prsti ali lasje</td><td><span class="polje">&nbsp;</span></td></tr>
+<tr><td>10. Segrevanje</td><td>2 minuti gibanja, nato 18 minut mirovanja</td><td>motor in pretvornik na dotik topla, ne vroča</td><td><span class="polje">&nbsp;</span></td></tr>
+</tbody></table></div>
+<p>Datum: <span class="polje">&nbsp;</span> &nbsp; Preizkusil: <span class="polje">&nbsp;</span> &nbsp; Nastavljeni tok: <span class="polje">&nbsp;</span> A</p>
+<h3>Prva uporaba</h3>
+<ol><li>Zraven naj bo druga oseba. Začni z dvigom 20–30 mm.</li><li>Glava naj le leži na blazini. Če se nagneš naprej, mora sila takoj izginiti.</li><li>Ob bolečini, mravljinčenju ali vrtoglavici se nagni naprej in prenehaj.</li><li>Pred uporabo se posvetuj z zdravnikom ali fizioterapevtom.</li></ol>
+<h3>Vzdrževanje</h3>
+<p>Vsak mesec obriši palici in preveri vijake. Vsakih šest mesecev ponovi preizkuse 4, 5 in 8. Po padcu stola ali zatikanju ponovi vse. Baterijo hrani zunaj stola, če ga dalj časa ne uporabljaš.</p>
+</div></section>
+
+<section id="tveganja" class="eng"><div class="w">
+<h2>Analiza tveganj</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Odpoved</th><th>Posledica</th><th>Ukrep</th><th>Preverba</th></tr></thead><tbody>
+<tr><td>Stikalo se zatakne v smeri gor</td><td>vzglavnik potiska glavo</td><td>gobica na istem naslonu, omejitev toka, glava ni pripeta</td><td>preizkusa 4 in 5</td></tr>
+<tr><td>Omejitev toka odpove</td><td>sila do 750 N ali več</td><td>varovalka 3 A, gobica, prost umik glave</td><td>polletni preizkus 4</td></tr>
+<tr><td>Prsti ali lasje med nosilcem in naslonom</td><td>ukleščenje</td><td>reža 25 mm, prevleka, gib le ob pritisnjeni tipki</td><td>preizkus 9</td></tr>
+<tr><td>Trenje je manjše od računskega</td><td>na glavo pride skoraj vsa nastavljena sila</td><td>tok nastavi po izmerjenem trenju, glava ni pripeta</td><td>preizkusa 1 in 4</td></tr>
+<tr><td>Zatikanje vodila</td><td>sunkovit gib</td><td>vodenje 160 mm, vrtanje v enem vpetju</td><td>preizkusa 1 in 2</td></tr>
+<tr><td>Plošča se iztrga iz naslona</td><td>modul pade</td><td>vijaki skozi okvir, protiplošči</td><td>preizkus 8</td></tr>
+<tr><td>Kratek stik baterije</td><td>požar, opeklina</td><td>varovalka tik ob podnožju, zaščiten kabel, uvodnice</td><td>pregled pred vklopom</td></tr>
+<tr><td>Kdo obesi pas ali zanko na vzglavnik</td><td>preobremenitev vratu in vodila</td><td>opozorilo na ohišju: »Samo za naslon glave«</td><td>pregled</td></tr>
+</tbody></table></div>
+<p class="small">Reža 25 mm je najmanjša vrednost za prste po <a href="https://cdn.standards.iteh.ai/samples/22598/44d1054ccf4f41e1adefb8020dbaaa13/ISO-13854-1996.pdf">ISO 13854</a> (izdaja 1996; veljavno izdajo 2017 preveri). Naprava je lasten prototip in ni medicinski pripomoček.</p>
+</div></section>
+<section id="primerjava" class="eng"><div class="w">
+<h2>Primerjava različic: katera kaj zmore</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Različica</th><th>Razbremeni</th><th>Pogon</th><th>Kaj omeji silo</th><th>Masa</th><th>≈ €</th><th>Presoja</th></tr></thead><tbody>
+<tr><td><b>6 B</b> električni vzglavnik</td><td>glava</td><td>aktuator 12 V</td><td>nastavljen tok</td><td id="sM">–</td><td id="sE">–</td><td><b>Nosilna različica.</b> V razvoju in izdelavi.</td></tr>
+<tr><td><b>10 B</b> stojalo</td><td>trup</td><td>plinski dvig stola</td><td>uporabnik po tehtnici</td><td id="cM">–</td><td id="cE">–</td><td>V arhivu. Edina čisto mehanska rešitev za trup, potrebno je varjenje.</td></tr>
+<tr><td><b>8</b> plinska vzmet</td><td>glava</td><td>blokirna vzmet</td><td>sila vzmeti</td><td>1,6 kg</td><td>146</td><td>Rezerva za v6, če bi se motor izkazal za neprimernega.</td></tr>
+<tr><td><b>7</b> pomik stekla</td><td>glava</td><td>motor 4–6 V</td><td>omejitev toka</td><td>1,8 kg</td><td>91</td><td>Poceni, sila odvisna od nastavitve.</td></tr>
+<tr><td><b>6 A</b> aktuator levo</td><td>glava</td><td>aktuator 12 V</td><td>omejitev toka</td><td>ni podatka</td><td>184</td><td>Nadomešča jo 6 B.</td></tr>
+<tr><td><b>5</b> vzglavnik</td><td>glava</td><td>vreteno ali zrak</td><td>motor ali tlak</td><td>2,0–2,3 kg</td><td>168 / 313</td><td>Dodelana, a z več deli.</td></tr>
+<tr><td><b>4</b> pnevmatika</td><td>trup</td><td>zrak, Ø50</td><td>tlak</td><td>ni podatka</td><td>488 + stolp</td><td>Draga in zapletena.</td></tr>
+<tr><td><b>3</b> natični modul</td><td>trup</td><td>aktuator 1500 N</td><td>omejitev toka</td><td>19 kg</td><td>v PDF</td><td>Rezerva, če hočeš zvezno nastavljanje.</td></tr>
+<tr><td><b>0.2</b> vzglavnik</td><td>glava</td><td>aktuator 12 V</td><td>ni omejitve</td><td>3–4 kg</td><td>ni podatka</td><td>Opuščena, nadomešča jo 6 B.</td></tr>
+<tr><td><b>Prototip 2</b></td><td>trup in vrat</td><td>aktuator 1500 N</td><td>tok, vzmet</td><td>24 kg s stolom</td><td>411</td><td>Opusti: motor vleče na vratu.</td></tr>
+</tbody></table></div>
+<p class="small">Različice 9 v gradivu ni. Cene so seštevki kosovnic v tem dokumentu in večinoma ocene.</p>
+</div></section>
+<section id="arhiv" class="eng"><div class="w">
+<h2>Arhiv starejših različic</h2>
+<p>Risbe, 3D modeli, kalkulatorji in kosovnice so ohranjeni. Odpri različico, ki te zanima.</p>
+<details class="ar"><summary>Različica 10 B: mehansko stojalo za razbremenitev trupa</summary><div class="g10"><div class="eng" id="v10s"><div class="w g">
+<div>
+<h2>Razbremenilni stol: mehansko stojalo v10, revizija B</h2>
 <p class="lead">Pregled je pokazal, da stojala v10 po prvi risbi ni mogoče nastaviti po višini in da se prazno prelahko prevrne nazaj. Revizija B to popravi: steber je pomaknjen naprej, roka je v celoti na notranji cevi, noge so močnejše, vsaka mera pa ima izračun.</p>
-<p>Predlagam, da nadaljuješ s to različico. Nima motorja, ki bi lahko vlekel premočno, silo pa ves čas vidiš na tehtnici.</p>
+<p>Različica je v arhivu, ker se razvija v6. Ohranjena je kot rešitev za razbremenitev trupa, ki je v6 ne omogoča.</p>
 <p class="stat"><b>Stanje: načrt za prototip.</b> Ni še izdelano ali preizkušeno. Mere stola so privzete. Pred razrezom vpiši svoje meritve, nosilne zvare pa naj naredi in pregleda usposobljen varilec.</p>
 </div>
 <table class="dt"><tbody>
@@ -256,10 +470,10 @@ details.ar section{border:0;padding:4px 0 34px;background:none!important}details
 <tr><td>Material</td><td>S235, cevi 60×60×3 in 50×50×3</td></tr>
 <tr><td>Pogon</td><td>plinski dvig stola, brez elektrike</td></tr>
 </tbody></table>
-</div></header>
-<nav><div class="w scroll"><a href="#pregled">Ugotovitve</a><a href="#mere">Vhodne mere</a><a href="#risba">Risba</a><a href="#kosi">Kosovnica</a><a href="#racun">Izračun</a><a href="#tehnologija">Izdelava</a><a href="#preizkus">Preizkus</a><a href="#uporaba">Uporaba</a><a href="#tveganja">Tveganja</a><a href="#varnost">Varnost</a><a href="#primerjava">Primerjava</a><a href="#arhiv">Arhiv različic</a></div></nav>
+</div></div>
 
-<section id="pregled" class="eng"><div class="w">
+
+<section id="v10-pregled" class="eng"><div class="w">
 <h2>Deset pomanjkljivosti revizije A in kako so odpravljene</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>Ugotovitev</th><th>Zakaj je to težava</th><th>Popravek v reviziji B</th></tr></thead><tbody>
 <tr><td><b>Opora roke je bila na zunanjem stebru</b></td><td>Roka je na notranji cevi, opora pa na zunanji. Višine zato ni bilo mogoče spremeniti.</td><td>Opore ni več. Roka je privarjena na notranjo cev z ojačitvijo 100×100×6.</td></tr>
@@ -276,7 +490,7 @@ details.ar section{border:0;padding:4px 0 34px;background:none!important}details
 <p><b>Popravljeno tudi v starejših različicah:</b> pri prototipu 2 je bila za 80-kilogramskega uporabnika navedena nastavitev 60–70 kg. Po istem računu, kot ga dokument uporablja drugje (60 % mase + 10 %), je pravilno okoli 53 kg. Naslov tamkajšnje kosovnice je obljubljal 260–400 €, vsota vrstic pa je 411 €.</p>
 </div></section>
 
-<section id="mere" class="eng"><div class="w">
+<section id="v10-mere" class="eng"><div class="w">
 <h2>Vpiši svoje meritve: risba, kosovnica in izračun se prilagodijo</h2>
 <form id="fm" class="par">
 <label for="pD">Ø podnožja stola s kolesci (mm)<input id="pD" type="number" value="700" min="500" max="900" step="5"></label>
@@ -294,13 +508,13 @@ details.ar section{border:0;padding:4px 0 34px;background:none!important}details
 <p class="small">Sila 400 N je podatek ene trgovske ponudbe za dvig razreda 4, ne podatek za tvoj stol. Izmeriš jo tako: osebno tehtnico postavi na prazen sedež, pritisni ročico in počasi tišči navzdol. Odčitek v kg pri enakomernem spuščanju pomnoži z 9,81. Delež 0,85 je ocena, preostanek nosijo noge.</p>
 </div></section>
 
-<section id="risba" class="eng"><div class="w">
+<section id="v10-risba" class="eng"><div class="w">
 <h2>Sestavna risba v treh pogledih s tremi detajli</h2>
 <p class="small">Pogledi so v medsebojnem merilu in se narišejo iz vpisanih mer. Mere so v mm. Na telefonu risbo pomakni vstran.</p>
 <div class="list scroll" tabindex="0" aria-label="Sestavna risba, pomik vstran"><svg id="ris" viewBox="0 0 1180 1000" role="img" aria-label="Sestavna risba stojala v10 B: stranski pogled, pogled od zadaj, tloris, prerez teleskopa, spoj noge in obešalo"></svg></div>
 </div></section>
 
-<section id="kosi" class="eng"><div class="w">
+<section id="v10-kosi" class="eng"><div class="w">
 <h2>Kosovnica z razrezom in masami</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>Poz.</th><th>Del</th><th>Material, mera</th><th>Kol.</th><th>Rez (mm)</th><th>Masa (kg)</th><th>≈ €</th></tr></thead><tbody id="tk"></tbody></table></div>
 <p><b id="tks"></b></p>
@@ -309,7 +523,7 @@ details.ar section{border:0;padding:4px 0 34px;background:none!important}details
 <p id="rez"></p>
 </div></section>
 
-<section id="racun" class="eng"><div class="w">
+<section id="v10-racun" class="eng"><div class="w">
 <h2>Trdnostni izračun: običajna raba in omahnitev uporabnika</h2>
 <p>Primer A je nastavljena sila v pasu, primer B pa cela masa uporabnika. Oba sta pomnožena z dinamičnim faktorjem. Merilo je varnost do meje plastičnosti S235 (235 MPa): vsaj 3 pri A in vsaj 2 pri B.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Element</th><th>Enačba</th><th>Odpornost</th><th>A</th><th>B</th><th>Varnost A / B</th></tr></thead><tbody id="tr"></tbody></table></div>
@@ -318,7 +532,7 @@ details.ar section{border:0;padding:4px 0 34px;background:none!important}details
 <p class="small">Oznake: F sila, a krak roke 600 mm, W odpornostni moment, B svetla širina. Račun je poenostavljen in statičen. Ne zajema utrujanja, napak v zvarih, luknje za zatič, udarca in zdrsa kolesa. Pri kolesih je odštet odmik osi 28 mm. Ne nadomešča pregleda strojnika.</p>
 </div></section>
 
-<section id="tehnologija" class="eng"><div class="w">
+<section id="v10-tehnologija" class="eng"><div class="w">
 <h2>Izdelava: tolerance, zvari, vijaki in vrstni red</h2>
 <div class="dva">
 <div>
@@ -363,7 +577,7 @@ details.ar section{border:0;padding:4px 0 34px;background:none!important}details
 </ol>
 </div></section>
 
-<section id="preizkus" class="eng"><div class="w">
+<section id="v10-preizkus" class="eng"><div class="w">
 <h2>Prevzemni preizkus z bremenom, preden se obesi človek</h2>
 <p>Breme so vreče peska ali posode z vodo, največ 50 mm nad tlemi. Med preizkusom nihče ne stoji pod roko. Vrednosti so merila tega načrta. Kdor potrebuje normiran preizkus, naj uporabi ISO 10535 za dvigala za osebe.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Preizkus</th><th>Breme in potek</th><th>Merilo</th><th>Izmerjeno</th></tr></thead><tbody>
@@ -385,7 +599,7 @@ details.ar section{border:0;padding:4px 0 34px;background:none!important}details
 <tr><td>Po padcu ali preobremenitvi</td><td>izloči iz uporabe, zamenjaj pas in spojke, ponovi celoten preizkus</td></tr>
 </tbody></table></div>
 </div></section>
-<section id="uporaba" class="eng"><div class="w"><h2>Uporaba: sedež spuščaš po korakih in bereš tehtnico</h2><p>Obešalo je med uporabo na stalni višini. Ko spustiš sedež, zgornji del telesa ostane v pasu, teža medenice in nog pa razteza ledveni del. Noge so ves čas na tleh.</p><div class="dva">
+<section id="v10-uporaba" class="eng"><div class="w"><h2>Uporaba: sedež spuščaš po korakih in bereš tehtnico</h2><p>Obešalo je med uporabo na stalni višini. Ko spustiš sedež, zgornji del telesa ostane v pasu, teža medenice in nog pa razteza ledveni del. Noge so ves čas na tleh.</p><div class="dva">
 <div class="card">
 <h3>Uporaba</h3>
 <ol>
@@ -449,7 +663,7 @@ details.ar section{border:0;padding:4px 0 34px;background:none!important}details
 <li><a href="https://www.pfeiffer-vacuum.com/global/de/knowledge/vacuum-technology/mechanical-components-in-vacuum/connections">Momenti privijanja po VDI 2230 (Pfeiffer Vacuum)</a></li>
 <li><a href="https://webstore.ansi.org/preview-pages/ISO/preview_ISO+10535-2021.pdf">ISO 10535:2021, dvigala za osebe (predogled)</a></li>
 </ul>
-</div></section><section id="tveganja" class="eng"><div class="w">
+</div></section><section id="v10-tveganja" class="eng"><div class="w">
 <h2>Analiza tveganj: kaj lahko odpove in kaj to prepreči</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>Odpoved</th><th>Posledica</th><th>Konstrukcijski ukrep</th><th>Preverba</th></tr></thead><tbody>
 <tr><td>Uporabnik omahne ali zdrsne s sedeža</td><td>cela masa v pasu, pritisk na prsni koš in pazduhi</td><td>primer B v izračunu, sprostilni škopec, druga oseba v prostoru</td><td>preizkusa 3 in 7</td></tr>
@@ -464,40 +678,7 @@ details.ar section{border:0;padding:4px 0 34px;background:none!important}details
 </tbody></table></div>
 <p>Pas iz prototipa 1 uporabi le, če skupaj s šivi in kovinskimi sponkami prestane preizkus 3. Na fotografijah so v poti naramnic vidne plastične zaponke. Boljša izbira je pas za dvigalo za osebe z navedeno nosilnostjo.</p>
 </div></section>
-<section id="varnost"><div class="w"><div class="warn">
-<h2>Varnost najprej: motor, ki vleče za vrat, ne sme imeti proste roke</h2>
-<p>Aktuator zmore 1500 N (≈150 kg). Toliko ne sme nikoli priti na vrat. Zato se vratna zanka (Glissonova zanka) <b>ne pripne togo</b> na dvižni nosilec. Pred njo je vzmetni omejevalnik sile, ki pri največ ≈12 kg popusti, pod njo pa zaponka, ki jo odpneš z eno roko.</p>
-<ul class="rules">
-<li><b>Nikoli sam.</b> Ob uporabi naj bo v prostoru druga oseba.</li>
-<li><b>Drži za pomik.</b> Stikalo gor/dol je vzmetno (ON)-OFF-(ON): ko ga spustiš, se gib ustavi.</li>
-<li><b>Izklop v sili</b> (rdeča goba) je na dosegu desne roke in prekine celotno napajanje.</li>
-<li><b>Aktuator je samozaporen.</b> Ob izpadu toka obstane, zato mora biti hitra sprostitev na pasu in zanki.</li>
-<li><b>Tokovna omejitev</b> na pretvorniku nastavljena tako, da aktuator ne preseže izmerjene sile (glej Vezava).</li>
-<li><b>Počasi:</b> izberi aktuator s 5–7 mm/s. 20 cm se dvigne v pol minute.</li>
-<li><b>Zavrti, zakleni, zavri:</b> nagib stola zaklenjen, kolesca zavorna ali zamenjana z drsniki.</li>
-<li><b>Posvet z zdravnikom ali fizioterapevtom</b> pred uporabo. Vratna trakcija ima kontraindikacije.</li>
-</ul>
-<p class="small" style="margin-top:14px">To je dokumentacija za lasten prototip, ne za medicinski pripomoček. Za prodajo ali uporabo na drugih ljudeh bi naprava v EU potrebovala certificiranje kot medicinski pripomoček.</p>
-</div></div></section><section id="primerjava" class="eng"><div class="w">
-<h2>Primerjava različic: katera kaj zmore</h2>
-<div class="scroll"><table class="stack"><thead><tr><th>Različica</th><th>Razbremeni</th><th>Pogon</th><th>Kaj omeji silo</th><th>Masa</th><th>≈ €</th><th>Presoja</th></tr></thead><tbody>
-<tr><td><b>10 B</b> stojalo</td><td>trup</td><td>plinski dvig stola</td><td>uporabnik po tehtnici</td><td id="cM">–</td><td id="cE">–</td><td><b>Nadaljuj s to.</b> Najmanj načinov odpovedi, potrebno je varjenje.</td></tr>
-<tr><td><b>8</b> plinska vzmet</td><td>glava</td><td>blokirna vzmet</td><td>sila vzmeti</td><td>1,6 kg</td><td>146</td><td>Najboljša za samo glavo.</td></tr>
-<tr><td><b>7</b> pomik stekla</td><td>glava</td><td>motor 4–6 V</td><td>omejitev toka</td><td>1,8 kg</td><td>91</td><td>Poceni, sila odvisna od nastavitve.</td></tr>
-<tr><td><b>6</b> aktuator levo</td><td>glava</td><td>aktuator 12 V</td><td>omejitev toka</td><td>ni podatka</td><td>184</td><td>Uporabno, če palici ostaneta dovolj v pušah.</td></tr>
-<tr><td><b>5</b> vzglavnik</td><td>glava</td><td>vreteno ali zrak</td><td>motor ali tlak</td><td>2,0–2,3 kg</td><td>168 / 313</td><td>Dodelana, a z več deli.</td></tr>
-<tr><td><b>4</b> pnevmatika</td><td>trup</td><td>zrak, Ø50</td><td>tlak</td><td>ni podatka</td><td>488 + stolp</td><td>Draga in zapletena.</td></tr>
-<tr><td><b>3</b> natični modul</td><td>trup</td><td>aktuator 1500 N</td><td>omejitev toka</td><td>19 kg</td><td>v PDF</td><td>Rezerva, če hočeš zvezno nastavljanje.</td></tr>
-<tr><td><b>0.2</b> vzglavnik</td><td>glava</td><td>aktuator 12 V</td><td>ni omejitve</td><td>3–4 kg</td><td>ni podatka</td><td>Opusti, nadomesti jo 6.</td></tr>
-<tr><td><b>Prototip 2</b></td><td>trup in vrat</td><td>aktuator 1500 N</td><td>tok, vzmet</td><td>24 kg s stolom</td><td>411</td><td>Opusti: motor vleče na vratu.</td></tr>
-</tbody></table></div>
-<p class="small">Različice 9 v gradivu ni. Cene so seštevki kosovnic v tem dokumentu in večinoma ocene.</p>
-<h3>Priporočeni naslednji koraki</h3>
-<ol><li>Izmeri stol in uporabnika ter preveri silo plinskega dviga. To traja nekaj minut in ne stane nič.</li><li>Zamisel preizkusi na izposojenem ali rabljenem dvigalu za osebe s primernim pasom, ob fizioterapevtu. Tako izveš, ali razbremenitev sploh pomaga, še preden kupiš jeklo.</li><li>Šele nato naroči razrez in varjenje.</li></ol>
-</div></section>
-<section id="arhiv" class="eng"><div class="w">
-<h2>Arhiv starejših različic</h2>
-<p>Risbe, 3D modeli, kalkulatorji in kosovnice so ohranjeni. Odpri različico, ki te zanima.</p>
+</div></details>
 <details class="ar"><summary>Različica 8: blokirna plinska vzmet za glavo</summary><section id="v8s"><div class="w">
 <h2>Različica 8: brez motorja in baterije. Dvig poganja plinska vzmet z blokado, sila je vnaprej omejena</h2>
 <p>Pri v8 sem izbral rešitev, ki pri vratu odpravi glavno tveganje vseh prejšnjih različic: motor, ki lahko vleče močneje, kot je varno. Blazino dviguje <b>blokirna plinska vzmet</b>, kakršna je v pisarniških stolih in nastavljivih posteljah. Njena sila je fiksna in ne more zrasti. Ko spustiš ročico pod naslonom za roke, vzmet obstane in drži položaj. Ko ročico pritisneš, se blazina giblje pod silo vzmeti. Če se nagneš naprej, glava zapusti blazino in sila na vrat takoj izgine. Elektrike ni, zato ni baterije, polnjenja, varovalke ali tokovne omejitve.</p>
@@ -726,8 +907,8 @@ details.ar section{border:0;padding:4px 0 34px;background:none!important}details
 <p><b id="b7s"></b></p>
 <p class="small">»Ocena« pomeni okvirno ceno brez konkretne ponudbe. Novi pomiki stekla z motorjem za zadnja vrata stanejo v ZDA okoli 34–76 $. Rabljen z avtoodpada je navadno precej cenejši. Pri nakupu preveri, da je kabelski (ne škarjasti) in da ima motor dve žici, brez elektronike za zaščito pred priprtjem.</p>
 </div></section></details>
-<details class="ar"><summary>Različica 6: aktuator na levi, baterija Einhell</summary><section id="v6s"><div class="w">
-<h2>Različica 6: izpopolnjena 0.2, aktuator na levi, zamenljiva baterija Einhell, stikalo na naslonu za roko</h2>
+<details class="ar"><summary>Različica 6 A: prvotna zasnova, primerjava ohišij in postopkov</summary><section id="v6s"><div class="w">
+<p class="stat"><b>Zamenjana z revizijo B.</b> Vodenje, omejitev toka 3 A in mere ohišja v tem poglavju ne veljajo več.</p><h2>Različica 6: izpopolnjena 0.2, aktuator na levi, zamenljiva baterija Einhell, stikalo na naslonu za roko</h2>
 <p>Ostane zamisel iz izdaje 0.2: vzglavnik stola z dvema palicama, prečni nosilec in aktuator 12 V s hodom 200 mm. Aktuator ni več na sredini, ampak na levi strani (gledano sede), tik za levo palico. Spodnje uho je pritrjeno nizko na hrbet naslona, zato ni več težave z višino. Baterija Einhell Power X-Change se vtakne v podnožje v ohišju in se zamenja brez orodja. Stikalo GOR/DOL in gobica za izklop v sili sta na levem naslonu za roko, povezana s tankim kablom.</p>
 <div class="g2">
 <div>
@@ -1122,7 +1303,21 @@ details.ar section{border:0;padding:4px 0 34px;background:none!important}details
 </div>
 <p class="small">Privzete vrednosti so primer, ne tvoj stol. Pravilo »v puši ostane vsaj 40 mm ali 3×ØD« je moj predlog za varno vpetje, ne standard.</p>
 </div></section></details>
-<details class="ar"><summary>Prototip 1 in 2: fotografije, načrt, vezava, stabilnost</summary><section id="prototip"><div class="w">
+<details class="ar"><summary>Prototip 1 in 2: fotografije, načrt, vezava, stabilnost</summary><section id="varnost"><div class="w"><div class="warn">
+<h2>Varnost najprej: motor, ki vleče za vrat, ne sme imeti proste roke</h2>
+<p>Aktuator zmore 1500 N (≈150 kg). Toliko ne sme nikoli priti na vrat. Zato se vratna zanka (Glissonova zanka) <b>ne pripne togo</b> na dvižni nosilec. Pred njo je vzmetni omejevalnik sile, ki pri največ ≈12 kg popusti, pod njo pa zaponka, ki jo odpneš z eno roko.</p>
+<ul class="rules">
+<li><b>Nikoli sam.</b> Ob uporabi naj bo v prostoru druga oseba.</li>
+<li><b>Drži za pomik.</b> Stikalo gor/dol je vzmetno (ON)-OFF-(ON): ko ga spustiš, se gib ustavi.</li>
+<li><b>Izklop v sili</b> (rdeča goba) je na dosegu desne roke in prekine celotno napajanje.</li>
+<li><b>Aktuator je samozaporen.</b> Ob izpadu toka obstane, zato mora biti hitra sprostitev na pasu in zanki.</li>
+<li><b>Tokovna omejitev</b> na pretvorniku nastavljena tako, da aktuator ne preseže izmerjene sile (glej Vezava).</li>
+<li><b>Počasi:</b> izberi aktuator s 5–7 mm/s. 20 cm se dvigne v pol minute.</li>
+<li><b>Zavrti, zakleni, zavri:</b> nagib stola zaklenjen, kolesca zavorna ali zamenjana z drsniki.</li>
+<li><b>Posvet z zdravnikom ali fizioterapevtom</b> pred uporabo. Vratna trakcija ima kontraindikacije.</li>
+</ul>
+<p class="small" style="margin-top:14px">To je dokumentacija za lasten prototip, ne za medicinski pripomoček. Za prodajo ali uporabo na drugih ljudeh bi naprava v EU potrebovala certificiranje kot medicinski pripomoček.</p>
+</div></div></section><section id="prototip"><div class="w">
 <h2>Prototip 1 deluje, a je pretežak in jeklo dela stol nestabilen</h2>
 <div class="ph">
 <figure><img src="img/a.jpg" alt="Prototip od strani, z vratno zanko na loku"><figcaption>Lok z vratno zanko na trakovih z zateznim mehanizmom</figcaption></figure>
@@ -1278,8 +1473,187 @@ details.ar section{border:0;padding:4px 0 34px;background:none!important}details
 </div></section></details>
 </div></section>
 </main>
-<footer><div class="w">Razbremenilni stol, stojalo v10 revizija B in arhiv. Dokumentacija za lastno izdelavo, december 2026. To ni medicinski pripomoček in ni medicinski nasvet.</div></footer>
+<footer><div class="w">Razbremenilni stol v6 revizija B in arhiv. Dokumentacija za lastno izdelavo, december 2026. To ni medicinski pripomoček in ni medicinski nasvet.</div></footer>
 
+<script>
+{
+const $=i=>document.getElementById(i), G=9.81, f=(x,d=0)=>x.toFixed(d).replace('.',',');
+const KEY='stol-v6b';let mem={};try{mem=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const shrani=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}};
+const POLJA=['bH','bT','bW','bD','bM','bV','bF','bU'];
+for(const i of POLJA)if(mem[i]!=null&&mem[i]!=='')$(i).value=mem[i];
+if(!$('bH').value)$('bH').value='200';
+const v=i=>{const e=$(i),x=parseFloat(e.value);if(e.tagName==='SELECT')return x;return Number.isFinite(x)?Math.min(+e.max,Math.max(+e.min,x)):+e.defaultValue};
+// mere (mm): x levo(-)/desno(+) gledano od zadaj, y nad vrhom naslona, z nazaj od hrbtne ploskve naslona
+const E=105, ZV=28, RV=140, BL=160, YB=-20, YN=25, TN=8;
+
+function racun(){
+ const H=v('bH'),T=v('bT'),W=v('bW'),D=v('bD'),M=v('bM'),mv=v('bV'),Fd=v('bF'),mu=v('bU');
+ const Lp=H+225, Lpl=H+130, Zn=T/2+25, Nz=50+Zn, Nx=Math.max(250,W+60), Hoh=H+195;
+ const mp=Math.PI*64*Lp*7.85e-6, mpl=240*Lpl*5*2.7e-6, mn=Nx*Nz*TN*2.7e-6, mb=200*40*40*1.41e-6, ma={100:.93,150:1.02,200:1.1}[H];
+ const Aoh=(279*Hoh+2*90*Hoh+2*267*90)*1e-6, mo=Aoh*.006*650;
+ const k=[
+ [1,'Nosilna plošča',`Al 5754, 240×${Lpl}×5`,1,mpl,14],
+ [2,'Vodilni blok','POM-C, 200×40×40, 2× Ø16,2 na razmiku 140',2,mb,9],
+ [3,'Vodilna palica',`C45 kromirana Ø16 h9, L ${Lp}`,2,mp,9],
+ [4,'Nosilec vzglavnika',`Al 6082, ${Nx}×${f(Nz)}×${TN}`,1,mn,12],
+ [5,'Prirobnična objemka Ø16','tip SHF16, za vodilni palici',2,.06,4],
+ [6,`Prirobnična objemka Ø${f(D)}`,'za palici obstoječega vzglavnika',2,.05,4],
+ [7,'Linearni aktuator',`GLA-Q40-12V-750N, hod ${H}, vgradno ${H+105}`,1,ma,75],
+ [8,'Zgornji nosilec ušesa','Al U 30×30×3, L 25, sornik Ø6',1,.03,4],
+ [9,'Spodnji nosilec ušesa','jeklo 3 mm, vilice, sornik Ø6',1,.08,6],
+ [10,'Podnožje baterije Einhell PXC','z žicama in držalom varovalke 3 A',1,.12,14],
+ [11,'Pretvornik CC/CV XL4016','izhod 8 V, nastavljiva omejitev toka',1,.08,10],
+ [12,'Zaščita pred podnapetostjo','izklop 15 V',1,.03,8],
+ [13,'Stikalo DPDT, gobica in držalo','vzmetno stikalo, NC gobica, PETG',1,.15,18],
+ [14,'Kabel 4 × 0,5 mm² z uvodnicami','1,5 m, gibki',1,.12,6],
+ [15,'Ohišje','breza 6 mm, razrez spodaj',1,mo,15],
+ [16,'Vijaki in 2 protiplošči','M5, M6, jeklo 40×200×3',1,.55,10],
+ [17,'Mehka prevleka','elastično blago, snemljivo',1,.05,6]];
+ const ms=k.reduce((a,r)=>a+r[3]*r[4],0), eur=k.reduce((a,r)=>a+r[3]*r[5],0);
+ // sila
+ const gib=2*mp+mn+2*.06+2*.05+.03+mv, Fg=.07*M*G, Fb=Fg+gib*G+Fd;
+ const fr=ZV+T/2+40, kr=Math.hypot(E,fr), psi=2*mu*kr/BL, Fa=psi<1?Fb/(1-psi):Infinity;
+ const Fl=Math.ceil(Fa*1.15/5)*5, I=.4+2.6*Fl/750, hit=10*8/12-.004*Fa, cas=H/hit;
+ const h=H+YN-YB+TN+110, Wp=Math.PI*4096/32, Ip=Math.PI*65536/64;
+ const sig=F=>F*h/2/Wp, pov=150*h**3/(3*210000*2*Ip), izv=400*(h+BL/2+60)/(Lpl-40)/2;
+ return {H,T,W,D,M,mv,Fd,mu,Lp,Lpl,Zn,Nz,Nx,Hoh,k,ms,eur,gib,Fg,Fb,fr,kr,psi,Fa,Fl,I,hit,cas,h,sig,pov,izv,Fgl:Fl-gib*G};
+}
+
+function izpis(r){
+ const kon=Number.isFinite(r.Fa), box=(t,b,s,bad)=>`<div${bad?' class="bad"':''}><span>${t}</span><b>${b}</b><span>${s}</span></div>`;
+ const slab=!kon||r.psi>.5||r.Fl>400;
+ $('b_rez').innerHTML=box('Potrebna sila aktuatorja',kon?f(r.Fa)+' N':'zatikanje',`breme ${f(r.Fb)} N + trenje`,slab)
+ +box('Nastavitev toka',kon?f(r.I,2)+' A':'–',kon?`ustavi se pri ${f(r.Fl)} N`:'zmanjšaj trenje',slab)
+ +box('Čas dviga',kon?f(r.cas)+' s':'–',kon?`${f(r.hit,1)} mm/s pri 8 V`:'',kon&&r.hit>7)
+ +box('Največ na glavo',kon?f(r.Fgl)+' N':'–',`če trenja ni; glava tehta ${f(r.Fg)} N`,slab||r.Fgl>200)
+ +box('Delež trenja',kon?f(r.psi*100)+' %':'≥ 100 %','naj bo ≤ 50 %',r.psi>.5);
+ $('b_hod').textContent=r.H+' mm';$('b_sila').textContent=kon?'≈ '+f(r.Fa)+' N':'vodilo se zatika';
+ $('b_tok').textContent=kon?`${f(r.I,2)} A, ustavi se pri ≈ ${f(r.Fl)} N`:'–';$('b_hit').textContent=kon?`≈ ${f(r.hit,1)} mm/s, ${f(r.cas)} s za cel hod`:'–';
+ $('b_masa').textContent=$('sM').textContent=`≈ ${f(r.ms,1)} kg`;$('b_cena').textContent=`≈ ${r.eur} € (ocena)`;$('sE').textContent=r.eur;
+ $('b_teh').textContent=$('p4').textContent=kon?`${f(r.Fl/G)} kg (${f(r.Fl)} N)`:'–';
+ $('p1').textContent=kon?`≤ ${f((r.gib*G)/(1-r.psi)*1.2)} N, brez zatikanja`:'–';$('p3').textContent=kon?`${f(r.H/7)}–${f(r.H/5)} s`:'–';
+ $('b_kos').innerHTML=r.k.map(q=>`<tr><td>${q[0]}</td><td>${q[1]}</td><td>${q[2]}</td><td>${q[3]}</td><td>${f(q[3]*q[4],2)}</td><td>${q[3]*q[5]}</td></tr>`).join('');
+ $('b_kosS').textContent=`Skupaj ≈ ${r.eur} €, masa ≈ ${f(r.ms,1)} kg (brez baterije, polnilnika in obstoječega vzglavnika)`;
+ const Re=355,sA=Re/r.sig(150),sB=Re/r.sig(400),ok=(b)=>b?'<span class="ok-">ustreza</span>':'<span class="no-">ne ustreza</span>';
+ const R=[['Breme navpično','F = 0,07·m·g + m gibljivih delov·g + dodatni potisk',`${f(r.Fg)} + ${f(r.gib*G)} + ${f(r.Fd)} = ${f(r.Fb)} N`,'–',null],
+ ['Krak dvojice','k = √(e² + f²)',`√(${E}² + ${f(r.fr)}²) = ${f(r.kr)} mm`,'–',null],
+ ['Zatikanje vodila','ψ = 2·μ·k / l',f(r.psi,2),'≤ 0,50',r.psi<=.5],
+ ['Sila aktuatorja','F_a = F / (1 − ψ)',kon?f(r.Fa)+' N':'ni omejena','≤ 375 N (polovica nazivne)',r.Fa<=375],
+ ['Omejitev toka','I = 0,4 + 2,6·F / 750',kon?f(r.I,2)+' A':'–','sila za 15 % nad potrebno',null],
+ ['Največja sila na glavo','F_g = F_omejitve − m gibljivih delov·g',kon?`${f(r.Fgl)} N (${f(r.Fgl/G)} kg)`:'–','≤ 200 N, moja meja; čim manj',r.Fgl<=200],
+ ['Palici, primer A','σ = F·h / (2·W), W = 402 mm³',`${f(r.sig(150))} MPa, varnost ${f(sA,1)}`,'varnost ≥ 3',sA>=3],
+ ['Palici, primer B','enako, F = 400 N',`${f(r.sig(400))} MPa, varnost ${f(sB,1)}`,'varnost ≥ 1,5',sB>=1.5],
+ ['Upogib palic pri 150 N','u = F·h³ / (3·E·2·I)',f(r.pov,1)+' mm (brez zračnosti)','≤ 5 mm',r.pov<=5],
+ ['Izvlek vijaka v naslonu, primer B','F_v = M / (razmik · 2)',f(r.izv)+' N na vijak','vijak skozi okvir s protiploščo',null]];
+ $('b_rac').innerHTML=R.map(q=>`<tr><td>${q[0]}</td><td>${q[1]}</td><td>${q[2]}</td><td>${q[3]}</td><td>${q[4]==null?'–':ok(q[4])}</td></tr>`).join('');
+ $('b_ohi').innerHTML=[['Hrbtna stena',`279 × ${r.Hoh}`,1,'snemljiva, 8 vijakov'],['Stranica',`90 × ${r.Hoh}`,2,'v levi prezračevalne reže'],['Pokrov zgoraj','267 × 90',1,'utora za palici Ø18 in izrez 45×45 za aktuator'],['Dno','267 × 90',1,'odprtina za baterijo in palici, mera po podnožju']].map(q=>`<tr>${q.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+}
+
+function risba(r){
+ const o=[],s=.55,p=(t,c)=>o.push(`<${t} class="${c}"/>`);
+ const R=(x,y,w,h,c='k',e='')=>o.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c}" ${e}/>`);
+ const Ln=(a,b,c,d,q='t')=>p(`line x1="${a}" y1="${b}" x2="${c}" y2="${d}"`,q), Kr=(x,y,q,c='k')=>p(`circle cx="${x}" cy="${y}" r="${q}"`,c);
+ const T=(x,y,t,c='',an='start')=>o.push(`<text x="${x}" y="${y}" class="${c}" text-anchor="${an}">${t}</text>`);
+ const mm='marker-start="url(#pb)" marker-end="url(#pb)"';
+ const mV=(x,a,b,t,od)=>{o.push(`<line x1="${x}" y1="${a}" x2="${x}" y2="${b}" class="m" ${mm}/>`);if(od!=null){const q=x>od?4:-4;Ln(od,a,x+q,a,'m');Ln(od,b,x+q,b,'m')}const y=(a+b)/2;o.push(`<text x="${x-4}" y="${y}" transform="rotate(-90 ${x-4} ${y})" text-anchor="middle" class="mt">${t}</text>`)};
+ const mH=(a,b,y,t,od)=>{o.push(`<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" class="m" ${mm}/>`);if(od!=null){const q=y>od?4:-4;Ln(a,od,a,y+q,'m');Ln(b,od,b,y+q,'m')}T((a+b)/2,y-4,t,'mt','middle')};
+ const Pz=(n,x,y,tx,ty)=>{Ln(tx,ty,x,y);Kr(tx,ty,1.8);Kr(x,y,10,'pz');T(x,y+4,n,'pt')};
+ o.push('<defs><marker id="pb" viewBox="0 0 10 6" refX="10" refY="3" markerWidth="9" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 3L0 6z" fill="var(--tl)"/></marker></defs>');
+ R(8,8,1164,984,'t');
+ const Y0=345,Y=y=>Y0-y*s,yS=5-(r.H+105),yP=YN+TN-r.Lp,pod=YB-r.Lpl;
+ // od zadaj
+ {const X=x=>255+x*s,P=(x,y,w,h,c,e)=>R(X(x),Y(y+h),w*s,h*s,c,e);
+ T(110,36,'Pogled od zadaj, brez ohišja, spuščeno','b');
+ P(-240,-560,480,560,'h');T(X(150),Y(-540),'naslon stola','v');
+ P(-150,YN+TN+30,300,190,'h');P(-150,YN+TN+30+r.H,300,190,'h');T(X(0),Y(170),'vzglavnik','v','middle');T(X(0),Y(145+r.H),'dvignjen','v','middle');
+ P(-120,pod,240,r.Lpl,'k');
+ for(const q of[-70,70])P(q-8,yP,16,r.Lp,'kf');
+ for(const q of[YB-40,YB-160])P(-82,q,200,40,'k');
+ for(const q of[-70,70]){Ln(X(q-8),Y(YB),X(q-8),Y(YB-160),'h');Ln(X(q+8),Y(YB),X(q+8),Y(YB-160),'h')}
+ P(-125,YN,r.Nx,TN,'kf');for(const q of[-70,70])P(q-20,YN-10,40,10,'k');for(const q of[-r.W/2,r.W/2]){P(q-r.D/2,YN,r.D,45,'kf');P(q-18,YN+TN,36,9,'k')}
+ P(-E-19,yS+45,38,r.H+31,'kf');P(-E-68,yS+25,49,113,'kf');P(-E-19,yS+10,38,35,'k');P(-E-10,yS-8,20,18,'k');P(-E-10,yS+r.H+76,20,29,'k');Kr(X(-E),Y(5),2.5);Kr(X(-E),Y(yS),2.5);
+ P(-40,YB-118,80,76,'k');T(X(0),Y(YB-84),'11, 12','','middle');P(-42,pod+8,84,22,'kf');P(-40,pod-104,80,112,'h');T(X(0),Y(pod-50),'baterija','v','middle');
+ Ln(X(0),Y(YN+30),X(0),Y(pod-115),'os');
+ mV(X(-215),Y(5),Y(yS),`${r.H+105}`,X(-E-6));mV(X(205),Y(YB),Y(YB-160),'160',X(120));mV(X(230),Y(YN+TN),Y(yP),`${r.Lp}`,X(80));
+ mH(X(-E),X(0),Y(-470),`e = ${E}`,Y(yS-8));mH(X(-70),X(70),Y(-500),'140',Y(yP));mH(X(-120),X(120),Y(-530),'240',Y(pod));
+ mV(X(-185),Y(YN+TN+220),Y(YN+TN+220+r.H),`hod ${r.H}`,X(-150));
+ Pz(4,X(-215),Y(60),X(-120),Y(YN+4));Pz(7,X(-215),Y(-330),X(-E-50),Y(yS+60));Pz(3,X(154),Y(-20),X(70),Y(-10));Pz(2,X(154),Y(-95),X(105),Y(-45));Pz(1,X(154),Y(-215),X(105),Y(-210));Pz(10,X(154),Y(-275),X(38),Y(pod+20))}
+ // od strani (levo): z v desno je nazaj
+ {const X=z=>620+z*s,P=(z,y,w,h,c)=>R(X(z),Y(y+h),w*s,h*s,c);
+ T(490,36,'Pogled od strani','b');
+ P(-r.T,-560,r.T,560,'h');T(X(-r.T/2),Y(-440),'naslon','v','middle');
+ P(-r.T/2-90,YN+TN+30,90,190,'h');P(-r.T/2-90,YN+TN+30+r.H,90,190,'h');
+ P(0,pod,5,r.Lpl,'kf');for(const q of[YB-40,YB-160])P(5,q,40,40,'k');P(ZV-8,yP,16,r.Lp,'kf');
+ P(-r.Zn,YN,r.Nz,TN,'kf');P(-r.T/2-r.D/2,YN-5,r.D,50,'kf');
+ P(2,YB-r.Hoh+5,94,r.Hoh,'h');T(X(104),Y(-300),'ohišje','v');
+ Ln(X(ZV),Y(YN+30),X(ZV),Y(-440),'os');
+ mV(X(-r.T-25),Y(YN),Y(0),'25',X(-r.T/2));mH(X(-r.T),X(0),Y(-575),f(r.T),Y(-560));mH(X(-r.T/2-45),X(ZV),Y(YN+TN+455),`${f(r.fr)}`,Y(YN+TN+420));mH(X(0),X(ZV),Y(-470),`${ZV}`,Y(pod));
+ mV(X(135),Y(YB+5),Y(YB-r.Hoh+5),`${r.Hoh}`,X(96));
+ Pz(5,X(80),Y(75),X(ZV+6),Y(YN+4));Pz(6,X(-r.T-45),Y(70),X(-r.T/2-4),Y(YN+12));Pz(15,X(120),Y(-20)-6,X(92),Y(-50))}
+ // prerez vodoravno
+ {const X=x=>255+x*s*1.15,Zy=z=>745+z*s*1.15,P=(x,z,w,d,c)=>R(X(x),Zy(z),w*s*1.15,d*s*1.15,c);
+ T(110,716,'Vodoravni prerez skozi zgornji blok','b');
+ P(-190,-14,380,14,'h');P(-120,0,240,5,'kf');P(-82,5,200,40,'k');for(const q of[-70,70])Kr(X(q),Zy(ZV),8*s*1.15,'kf');
+ P(-E-19,ZV-20.5,38,41,'kf');P(-E-68,ZV-20,49,40,'kf');Kr(X(-E),Zy(ZV),6);P(-179,2,279,94,'h');
+ mH(X(-179),X(100),Zy(118),'279',Zy(96));mV(X(125),Zy(2),Zy(96),'94',X(100));
+ T(X(135)+14,Zy(20),'Aktuator, bloka in palici');T(X(135)+14,Zy(20)+16,'so v isti ravnini, 28 mm');T(X(135)+14,Zy(20)+32,'za naslonom.');T(110,Zy(118)+24,'Motor je obrnjen navzven. Kabelska uvodnica gleda nazaj.');T(110,Zy(118)+41,'Med zunanjim blokom in cevjo aktuatorja je 4 mm prostora.')}
+ // detajl A nosilec
+ {const x=800,y=66,q=.95,X=a=>x+(a+125)*q,Z=z=>y+(50-(-0))*0+(z+r.Zn)*q;T(790,36,'Poz. 4: nosilec vzglavnika, pogled od zgoraj','b');
+ R(X(-125),Z(-r.Zn),r.Nx*q,r.Nz*q);for(const a of[-70,70])Kr(X(a),Z(ZV),8.1*q);for(const a of[-r.W/2,r.W/2])Kr(X(a),Z(-r.T/2),(r.D/2+.1)*q);Kr(X(-E),Z(ZV),3);
+ mH(X(-125),X(-125+r.Nx),Z(50)+58,`${r.Nx}`,Z(50));mH(X(-70),X(70),Z(50)+20,'140',Z(ZV));mH(X(-E),X(0),Z(50)+39,'105',Z(ZV));mH(X(-r.W/2),X(r.W/2),Z(-r.T/2)-10,f(r.W),Z(-r.T/2));
+ mV(X(-125+r.Nx)+28,Z(-r.Zn),Z(50),f(r.Nz),X(-125+r.Nx));mV(X(-125+r.Nx)+56,Z(-r.T/2),Z(ZV),f(r.T/2+ZV),X(-125+r.Nx));
+ T(800,Z(50)+80,`Al 6082, debelina ${TN}. Luknje Ø16,2 in Ø${f(r.D+.2,1)}.`);T(800,Z(50)+96,'Luknje objemk prenesi po dobavljenem delu.')}
+ // detajl B blok
+ {const x=800,y=430,q=1.05,X=a=>x+(a+82)*q;T(790,404,'Poz. 2: vodilni blok, 2 kosa','b');
+ R(x,y,200*q,40*q);for(const a of[-70,70]){Ln(X(a)-8.1*q,y,X(a)-8.1*q,y+40*q,'h');Ln(X(a)+8.1*q,y,X(a)+8.1*q,y+40*q,'h');Ln(X(a),y-6,X(a),y+40*q+6,'os')}
+ for(const a of[-40,40])for(const b of[10,30])Kr(X(a),y+b*q,3.3);
+ R(x+240,y,40*q,40*q);Kr(x+240+23*q,y+20*q,8.1*q);T(x+240,y-6,'stranski prerez','v');
+ mH(X(-82),X(-70),y+40*q+18,'12',y+40*q);mH(X(-70),X(70),y+40*q+18,'140',y+40*q);mH(X(-82),X(118),y+40*q+36,'200',y+40*q);mV(X(118)+20,y,y+40*q,'40',X(118));mH(x+240,x+240+23*q,y+40*q+18,'23',y+40*q);
+ T(800,y+100,'POM-C. Vijaki 4× Ø6,6 na ±40 in 10 mm od roba.');T(800,y+116,'Izvrtini Ø16,2 vrtaj v obeh blokih hkrati.')}
+ // detajl C višine
+ {const y=590;T(790,y,'Višine glede na vrh naslona, spuščeno','b');[['Zgornji rob nosilca',YN+TN],['Zgornji sornik',5],['Zgornji blok, vrh',YB],['Spodnji blok, dno',YB-160],['Spodnji sornik',yS],['Nosilna plošča, dno',pod],['Palica, dno',yP]].forEach(([t,z],i)=>{T(800,y+20+i*17,t);T(1010,y+20+i*17,(z>0?'+':'−')+Math.abs(z),'','end')});T(800,y+144,`Pri polnem dvigu palica sega še ${-(yP+r.H)-180} mm pod spodnji blok.`)}
+ T(790,768,'Opombe','b');['Splošne tolerance ISO 2768-m, robovi posneti.','Mere aktuatorja po podatkovnem listu GLA-Q40.','Mere stola potrdi z meritvijo pred vrtanjem.'].forEach((t,i)=>T(800,788+i*17,t));
+ R(790,840,382,152,'t');for(const y of[878,916,954])Ln(790,y,1172,y);Ln(1000,878,1000,992);T(800,864,'Razbremenilni stol v6: električni vzglavnik','b');
+ const P2=(x,y,a,b)=>{T(x,y,a,'v');T(x,y+15,b)};P2(800,892,'Vrsta risbe','sestavna z delavniškimi merami');P2(1010,892,'Revizija','B, 22. 12. 2026');P2(800,930,'Material','po kosovnici');P2(1010,930,'Masa',`≈ ${f(r.ms,1)} kg`);P2(800,968,'Merilo','grafično, mere v mm');P2(1010,968,'Stanje','prototip');
+ $('b_ris').innerHTML=o.join('');
+}
+{ // shema
+ const o=[],B=(x,y,w,h,...t)=>{o.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="k"/>`);t.forEach((q,i)=>o.push(`<text x="${x+10}" y="${y+22+i*17}"${i?'':' class="b"'}>${q}</text>`))},L=(d,c)=>o.push(`<path d="${d}" fill="none" stroke="${c}" stroke-width="2.4"/>`),r='var(--red)',c='var(--ink)';
+ B(20,90,130,76,'Einhell PXC','18 V, zamenljiva','podnožje');B(185,90,100,76,'Varovalka','3 A','ob podnožju');B(320,90,120,76,'Zaščita','izklop 15 V');B(475,90,140,76,'XL4016','8,0 V','tok po izračunu');B(665,90,110,76,'Gobica','kontakt NC');B(810,90,120,76,'Stikalo DPDT','(ON)-OFF-(ON)','vzmetno');B(965,90,115,76,'Aktuator','12 V, končni','stikali vgrajeni');
+ L('M150 115H185M285 115H320M440 115H475M615 115H665M775 115H810',r);L('M85 166V215H380V166M380 215H545V166M545 215H870V166',c);L('M930 110H965M930 145H965',c);
+ o.push('<rect x="645" y="50" width="300" height="190" class="h"/><text x="655" y="42" class="v">levi naslon za roko</text><rect x="10" y="50" width="620" height="190" class="h"/><text x="20" y="42" class="v">ohišje za naslonom</text><text x="20" y="272">Rdeče: +. Črno: skupni minus. Stikalo zamenja + in − na aktuatorju. V srednji legi je aktuator brez napetosti in stoji.</text>');
+ $('b_el').innerHTML=o.join('');
+}
+// kljukice
+const seznam=(id,pre,a)=>{$(id).innerHTML=a.map(([t,d],i)=>`<li><label for="${pre}${i}"><input type="checkbox" id="${pre}${i}"${mem[pre+i]?' checked':''}><span><b>${t}</b>${d?'<br>'+d:''}</span></label></li>`).join('');$(id).addEventListener('change',e=>{mem[e.target.id]=e.target.checked?1:0;shrani()})};
+seznam('b_faze','bf',[['1. Meritve in odprt naslon','Potrjeno, ko so vse mere vpisane in je znan trden okvir.'],['2. Vodilo na mizi','Bloka, palici in nosilec tečejo z roko, preizkus 1.'],['3. Aktuator in elektrika na mizi','Nastavljena napetost in tok, preizkusi 2–6.'],['4. Vgradnja na stol','Protiplošči, ohišje, prevleka, preizkusi 7–10.'],['5. Prva uporaba','Druga oseba zraven, kratek dvig, zapiši opažanja.'],['6. Revizija C','Popravi mere in ohišje po izkušnjah.']]);
+seznam('b_mer','bm',[['Debelina naslona pri vrhu',''],['Razmik in premer palic vzglavnika','zunanji premer s kljunastim merilom'],['Masa vzglavnika','snemi ga in stehtaj'],['Trden okvir v naslonu','lega in debelina, vsaj za 4 vijake M6'],['Prosti prostor za naslonom','vsaj 100 mm, tudi ob steni in pri nagibu'],['Širina naslona','modul je širok 279 mm in ni simetričen'],['Mere podnožja in baterije Einhell','globina določi ohišje'],['Naslon za roko','prostor za stikalo 45 × 60 mm']]);
+const vse=()=>{const r=racun();izpis(r);risba(r)};
+$('fb').addEventListener('input',e=>{mem[e.target.id]=e.target.value;shrani();vse()});$('fb').addEventListener('submit',e=>e.preventDefault());vse();
+
+addEventListener('DOMContentLoaded',()=>{
+ const cv=$('v6b');if(!(window.THREE&&window.buildV6B)){cv.outerHTML='<p class="small">3D model se ni naložil.</p>';return}
+ const T=THREE;let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.outerHTML='<p class="small">Naprava ne podpira 3D prikaza.</p>';return}
+ R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.02,20);sc.add(new T.HemisphereLight(0xffffff,0x8899aa,.8));
+ const a=new T.DirectionalLight(0xffffff,.8);a.position.set(-1,2,-1.5);sc.add(a);const b=new T.DirectionalLight(0xffffff,.35);b.position.set(1,.5,1);sc.add(b);
+ const md=buildV6B(T,sc);let yaw=2.75,pit=.22,dist=2,drag=null,lift=0,odprto=true,bat=0;
+ const draw=()=>{md.set({lift,odprto,bat});const t=[0,-.05,-.12];cam.position.set(t[0]+Math.sin(yaw)*Math.cos(pit)*dist,t[1]+Math.sin(pit)*dist,t[2]+Math.cos(yaw)*Math.cos(pit)*dist);cam.lookAt(...t);R.render(sc,cam)};
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;dist=w/h<1?2.4:2;cam.updateProjectionMatrix();draw()};
+ const ro6=new ResizeObserver(size);ro6.observe(cv);
+ cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.01;pit=Math.max(-.3,Math.min(1.2,pit+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];draw()});
+ for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>drag=null);
+ const sl=$('b_l'),nast=l=>{lift=l;sl.value=l;$('b_lv').textContent=l;draw()};sl.addEventListener('input',()=>nast(+sl.value));
+ const mir=matchMedia('(prefers-reduced-motion: reduce)').matches;let an=null,ba=null;
+ $('b_p').addEventListener('click',()=>{if(an){cancelAnimationFrame(an);an=null;$('b_p').textContent='Predvajaj';return}if(mir){nast(lift?0:200);return}$('b_p').textContent='Ustavi';const t0=performance.now();const st=n=>{nast(Math.round((1-Math.cos((n-t0)/7000*Math.PI*2))/2*200));an=requestAnimationFrame(st)};an=requestAnimationFrame(st)});
+ $('b_o').addEventListener('click',()=>{odprto=!odprto;$('b_o').textContent=odprto?'Zapri ohišje':'Odpri ohišje';draw()});
+ $('b_b').addEventListener('click',()=>{if(ba)return;const t0=performance.now();const st=n=>{const u=Math.min(1,(n-t0)/3000);bat=Math.sin(u*Math.PI)*150;draw();ba=u<1?requestAnimationFrame(st):null};ba=requestAnimationFrame(st)});
+ size();
+});
+}
+</script>
 <script>
 {
 const $=i=>document.getElementById(i), G=9.81, RE=235;
@@ -1442,6 +1816,7 @@ addEventListener('hashchange',odpri);odpri();
 <script src="v5model.js"></script>
 <script src="v7model.js"></script>
 <script src="v6model.js"></script>
+<script src="v6bmodel.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
