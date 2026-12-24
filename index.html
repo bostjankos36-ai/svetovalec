@@ -1099,7 +1099,7 @@
   <section>
     <div class="vreme" id="vreme" hidden></div>
     <div class="vreme" id="domRoki" hidden></div>
-    <button class="cl-domov" type="button" data-t="claude"><span class="ik" id="clIkona" aria-hidden="true"></span><span><span data-sl="Vprašajte Claude">Vprašajte Claude</span><small data-sl="Vprašanje ali slika lista, odgovor po podatkih svetovalca">Vprašanje ali slika lista, odgovor po podatkih svetovalca</small></span></button>
+    <button class="cl-domov" type="button" data-t="claude"><span class="ik" id="clIkona" aria-hidden="true"></span><span><span data-sl="Vprašajte svetovalca">Vprašajte svetovalca</span><small data-sl="Vprašanje ali slika lista, odgovor po podatkih svetovalca">Vprašanje ali slika lista, odgovor po podatkih svetovalca</small></span></button>
     <div class="ploscice" id="ploscice"></div>
   </section>
 </main>
@@ -1227,15 +1227,11 @@
 <main id="claude-str" role="tabpanel" hidden>
   <section>
     <details class="napredno" id="clNast" style="margin:0 0 1rem">
-      <summary data-sl="Ključ API in zasebnost">Ključ API in zasebnost</summary>
-      <form id="clKljucObrazec">
-        <label for="clKljuc" data-sl="Vaš ključ Claude API">Vaš ključ Claude API</label>
-        <input type="password" id="clKljuc" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" style="width:100%; font:inherit; padding:.65rem .7rem; border:2px solid var(--crta); border-radius:6px">
-        <div class="gumbi" style="margin-top:.6rem"><button type="submit" data-sl="Shrani">Shrani</button><button type="button" id="clKljucBrisi" data-sl="Izbriši">Izbriši</button></div>
-      </form>
+      <summary data-sl="Povezava in zasebnost">Povezava in zasebnost</summary>
+      <p class="namig">Uporabljajo se brezplačni modeli storitve <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a>. Potrebujete samo brezplačen račun, brez plačilne kartice. Omejitev je 20 vprašanj na minuto in 50 na dan.</p>
+      <div class="gumbi"><button type="button" id="clPovezi" data-sl="Poveži brezplačno">Poveži brezplačno</button><button type="button" id="clOdklopi" data-sl="Odklopi">Odklopi</button></div>
       <p class="namig" id="clKljucStanje" aria-live="polite"></p>
-      <p class="namig">Ključ ustvarite v <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Claude Console</a>. Uporaba se plačuje po porabi, zato tam nastavite mesečno omejitev. Ključ ostane samo v tem brskalniku: ni v varnostni kopiji in ga ne vnašajte na tujem telefonu.</p>
-      <p class="namig">Vprašanje in slika se pošljeta podjetju Anthropic, ki ju lahko hrani do 30 dni ali dlje, če to zahtevajo varnost ali predpisi. Če je spodaj kljukica, se pošljejo tudi dnevnik (brez stroškov), roki, kraj in vreme. Zapiski se ne pošljejo.</p>
+      <p class="namig">Vprašanje in slika se pošljeta storitvi OpenRouter in ponudniku brezplačnega modela, ki ju lahko shrani in uporabi za učenje. Če je spodaj kljukica, se pošljejo tudi dnevnik (brez stroškov), roki, kraj in vreme. Zapiski se ne pošljejo. Ne pošiljajte osebnih podatkov.</p>
     </details>
     <div id="clPogovor" role="log" aria-live="polite"></div>
     <div class="gumbi" id="clPrimeri"></div>
@@ -1252,7 +1248,7 @@
       </div>
       <p class="namig" id="clStanje" aria-live="polite"></p>
     </form>
-    <p class="opozorilo">Claude se lahko zmoti, tudi pri prepoznavi bolezni s slike. Pred škropljenjem preverite register FFS in etiketo sredstva: ta vedno velja.</p>
+    <p class="opozorilo">Umetna inteligenca se lahko zmoti, zlasti brezplačni modeli, tudi pri prepoznavi bolezni s slike. Pred škropljenjem preverite register FFS in etiketo sredstva: ta vedno velja.</p>
   </section>
 </main>
 
@@ -2768,13 +2764,14 @@ const IK = {
 const ikona = k => `<span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${IK[k]}"/></svg></span>`;
 
 /* ===== NASTAVITVE: jezik, lokacija, pisava, vreme ===== */
-const RAZLICICA = '22. 12. 2026 (2)';
+const RAZLICICA = '24. 12. 2026';
 const PREVOD = {
-  "Vprašajte Claude": ["Ask Claude", "Claude fragen", "Pitajte Claudea", "Chiedi a Claude", "Kérdezze Claude-ot"],
+  "Vprašajte svetovalca": ["Ask the advisor", "Den Berater fragen", "Pitajte savjetnika", "Chiedi al consulente", "Kérdezze a tanácsadót"],
   "Vprašanje ali slika lista, odgovor po podatkih svetovalca": ["A question or leaf photo, answered from this app's data", "Frage oder Blattfoto, Antwort aus den Daten dieser App", "Pitanje ili slika lista, odgovor prema podacima aplikacije", "Domanda o foto di una foglia, risposta dai dati dell'app", "Kérdés vagy levélfotó, válasz az alkalmazás adataiból"],
   "Vprašajte o vinogradu, vrtu ali živini ali dodajte sliko rastline.": ["Ask about your vineyard, garden or animals, or add a plant photo.", "Fragen Sie zu Weinberg, Garten oder Tieren oder fügen Sie ein Pflanzenfoto hinzu.", "Pitajte o vinogradu, vrtu ili stoci ili dodajte sliku biljke.", "Chiedete di vigneto, orto o animali, o aggiungete la foto di una pianta.", "Kérdezzen a szőlőről, kertről vagy állatokról, vagy adjon hozzá növényfotót."],
-  "Ključ API in zasebnost": ["API key and privacy", "API-Schlüssel und Datenschutz", "API ključ i privatnost", "Chiave API e privacy", "API-kulcs és adatvédelem"],
-  "Vaš ključ Claude API": ["Your Claude API key", "Ihr Claude-API-Schlüssel", "Vaš Claude API ključ", "La vostra chiave API Claude", "Az Ön Claude API-kulcsa"],
+  "Povezava in zasebnost": ["Connection and privacy", "Verbindung und Datenschutz", "Veza i privatnost", "Connessione e privacy", "Kapcsolat és adatvédelem"],
+  "Poveži brezplačno": ["Connect for free", "Kostenlos verbinden", "Poveži besplatno", "Collega gratis", "Ingyenes csatlakozás"],
+  "Odklopi": ["Disconnect", "Trennen", "Prekini vezu", "Scollega", "Leválasztás"],
   "Vaše vprašanje": ["Your question", "Ihre Frage", "Vaše pitanje", "La vostra domanda", "Kérdése"],
   "Upoštevaj moj dnevnik, kraj in vreme": ["Use my diary, location and weather", "Mein Tagebuch, Ort und Wetter berücksichtigen", "Uzmi u obzir moj dnevnik, mjesto i vrijeme", "Considera diario, località e meteo", "Vegye figyelembe a naplómat, a helyet és az időjárást"],
   "Vprašaj": ["Ask", "Fragen", "Pitaj", "Chiedi", "Kérdezés"],
@@ -3024,7 +3021,7 @@ const STRANI = [
 ];
 NASLOVI.dnevnik = ['Dnevnik', 'Vsi zapisi na enem mestu: dela, pridelek, stroški, škropljenja. S tiskom in statistiko.'];
 NASLOVI.domov = ['Svetovalec', 'Kaj je na vrsti ta mesec. Tapnite meni za podrobnosti.'];
-NASLOVI.claude = ['Vprašajte Claude', 'Vprašajte o vinogradu, vrtu ali živini ali dodajte sliko rastline.'];
+NASLOVI.claude = ['Vprašajte svetovalca', 'Vprašajte o vinogradu, vrtu ali živini ali dodajte sliko rastline.'];
 const STRAN = Object.fromEntries(STRANI.map(r => [r[0], r]));
 /* Priročnik: ena stran s poglavji (strani, ki niso več v vrstici zavihkov) */
 const PRIROCNIK = { 'vin-pri': ['vin-gnoj', 'rez', 'obnova', 'klet', 'vin-zap'], 'sad-pri': ['sad-gnoj', 'sad-rez', 'sad-baza', 'sad-zap'], 'vrt-pri': ['vrt-gnoj', 'vrt', 'vrt-zap'],
@@ -3369,9 +3366,10 @@ async function prikaziVreme() {
       ${r1(d.temperature_2m_max[i])}° / ${r1(d.temperature_2m_min[i])}°<div class="mm">${d.precipitation_sum[i] ? st(Math.round(d.precipitation_sum[i] * 10) / 10) + ' mm' : '&nbsp;'}</div></div>`).join('')}</div>` +
     [...opoz.values()].map(([n, o, t]) => `<p class="vreme-opoz"><strong>${n}</strong> (${dan(t)}): ${o}</p>`).join('');
 }
-/* ===== VPRAŠAJTE CLAUDE: pogovor prek Claude API neposredno iz brskalnika =====
-   Ključ vnese uporabnik sam; shranjen je samo v tem brskalniku, namenoma ni v KLJUCI (varnostna kopija) in nikoli v kodi. */
-const CL_KLJUC = 'claude-kljuc';
+/* ===== VPRAŠAJTE SVETOVALCA: brezplačni modeli OpenRouter neposredno iz brskalnika =====
+   Vsak uporabnik se prijavi s svojim računom (OAuth PKCE); ključ ostane samo v tem brskalniku, namenoma ni v KLJUCI (varnostna kopija) in nikoli v kodi. */
+const CL_KLJUC = 'openrouter-kljuc', CL_PKCE = 'openrouter-pkce';
+try { localStorage.removeItem('claude-kljuc'); } catch (e) {}   // stari plačljivi ključ se ne uporablja več
 const CL_PRIMERI = ['Kaj naj postorim ta teden?', 'Kdaj po zadnjem škropljenju poteče karenca?', 'Katero skupino FRAC naj izberem naslednjič?'];
 let clSporocila = [], clKont = '', clSlika = null, clDela = false;   // clKont: nazadnje poslani podatki iz dnevnika
 $('clIkona').outerHTML = ikona('claude');
@@ -3436,25 +3434,45 @@ function clZaseden(da) {
 }
 function prikaziClaude() {
   const ima = !!localStorage.getItem(CL_KLJUC);
-  $('clKljucStanje').textContent = ima ? 'Ključ je shranjen v tem brskalniku.' : 'Za začetek vnesite svoj ključ API.';
-  $('clKljucBrisi').hidden = !ima;
+  $('clKljucStanje').textContent = ima ? 'Povezano. Vprašanja so brezplačna.' : 'Za začetek tapnite »Poveži brezplačno« in se prijavite.';
+  $('clPovezi').hidden = ima; $('clOdklopi').hidden = !ima;
   if (!ima) $('clNast').open = true;
   $('clPrimeri').hidden = !!clSporocila.length;
 }
-const clNapaka = (r, o) => r.status === 401 ? 'Ključ API ni veljaven ali pa ga ta račun ne sme uporabljati v brskalniku. Preverite ga zgoraj.'
-  : r.status === 429 ? 'Preveč vprašanj ali dosežena omejitev porabe. Poskusite čez nekaj minut.'
+const clNapaka = (r, o) => r.status === 401 ? 'Povezava ni več veljavna. Zgoraj jo vzpostavite znova.'
+  : r.status === 429 ? 'Dosežena je omejitev brezplačnih vprašanj ali pa je model zaseden. Počakajte minuto; dnevna omejitev se obnovi naslednji dan.'
+  : r.status === 404 ? 'Brezplačni modeli za ta račun niso dovoljeni. V nastavitvah OpenRouter (openrouter.ai/settings/privacy) dovolite brezplačne modele.'
   : r.status === 413 ? 'Sporočilo je preveliko. Začnite nov pogovor ali izberite manjšo sliko.'
-  : r.status >= 500 ? 'Claude je trenutno preobremenjen. Poskusite znova čez minuto.'
-  : 'Claude je zavrnil zahtevo: ' + (o?.error?.message || r.status);
-CL_PRIMERI.forEach(t => $('clPrimeri').append(Object.assign(document.createElement('button'), { type: 'button', textContent: t, onclick: () => { $('clVprasanje').value = t; $('clVprasanje').focus(); } })));
-$('clKljucObrazec').onsubmit = e => {
-  e.preventDefault();
-  const k = $('clKljuc').value.trim();
-  if (!/^sk-ant-[\w-]{20,}$/.test(k)) { $('clKljucStanje').textContent = 'To ni ključ Claude API. Začne se s »sk-ant-«.'; return; }
-  try { localStorage.setItem(CL_KLJUC, k); } catch (err) { $('clKljucStanje').textContent = 'Shranjevanje ni uspelo: v brskalniku ni prostora.'; return; }
-  $('clKljuc').value = ''; $('clNast').open = false; $('clStanje').textContent = ''; prikaziClaude(); $('clVprasanje').focus();
+  : r.status >= 500 ? 'Model je trenutno preobremenjen. Poskusite znova čez minuto.'
+  : 'Zahteva je bila zavrnjena: ' + (o?.error?.message || r.status);
+/* prijava: na OpenRouter in nazaj z ?code=, ki ga zamenjamo za uporabnikov ključ */
+const b64url = a => btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+$('clPovezi').onclick = async () => {
+  try {
+    const v = b64url(crypto.getRandomValues(new Uint8Array(32)));
+    localStorage.setItem(CL_PKCE, v);
+    const c = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)));
+    location.href = `https://openrouter.ai/auth?callback_url=${encodeURIComponent(location.origin + location.pathname)}&code_challenge=${c}&code_challenge_method=S256`;
+  } catch (e) { $('clKljucStanje').textContent = 'Prijave ni bilo mogoče začeti. Poskusite v brskalniku Chrome.'; }
 };
-$('clKljucBrisi').onclick = () => { localStorage.removeItem(CL_KLJUC); prikaziClaude(); };
+async function clDokoncajPrijavo() {
+  const code = new URLSearchParams(location.search).get('code'), v = localStorage.getItem(CL_PKCE);
+  if (!code || !v) return;
+  localStorage.removeItem(CL_PKCE);
+  history.replaceState(null, '', location.pathname + '#claude');
+  zavihek('claude');
+  $('clKljucStanje').textContent = 'Povezujem …'; $('clNast').open = true;
+  try {
+    const r = await fetch('https://openrouter.ai/api/v1/auth/keys', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ code, code_verifier: v, code_challenge_method: 'S256' }) });
+    const k = (await r.json()).key;
+    if (!r.ok || !k) throw new Error();
+    localStorage.setItem(CL_KLJUC, k);
+    $('clNast').open = false; prikaziClaude();
+  } catch (e) { $('clKljucStanje').textContent = 'Povezava ni uspela. Tapnite »Poveži brezplačno« in poskusite znova.'; }
+}
+CL_PRIMERI.forEach(t => $('clPrimeri').append(Object.assign(document.createElement('button'), { type: 'button', textContent: t, onclick: () => { $('clVprasanje').value = t; $('clVprasanje').focus(); } })));
+$('clOdklopi').onclick = () => { localStorage.removeItem(CL_KLJUC); prikaziClaude(); };
 $('clNov').onclick = () => { clSporocila = []; clKont = ''; clPredogled(null); $('clPogovor').replaceChildren(); $('clStanje').textContent = ''; prikaziClaude(); };
 $('clSlikaGumb').onclick = () => $('clDat').click();
 /* sliko pomanjša na največ 1568 px in shrani kot nov JPEG: manj prenosa, brez podatkov o lokaciji (EXIF) */
@@ -3473,35 +3491,31 @@ $('clObrazec').onsubmit = async e => {
   e.preventDefault();
   if (clDela) return;
   const q = $('clVprasanje').value.trim(), slika = clSlika, kljuc = localStorage.getItem(CL_KLJUC), opis = t => $('clStanje').textContent = t;
-  if (!kljuc) { $('clNast').open = true; $('clKljuc').focus(); return opis('Najprej vnesite ključ API.'); }
+  if (!kljuc) { $('clNast').open = true; $('clPovezi').focus(); return opis('Najprej tapnite »Poveži brezplačno«.'); }
   if (!q && !slika) { $('clVprasanje').focus(); return opis('Vpišite vprašanje ali dodajte sliko.'); }
   const kont = clKontekst(), vsebina = [];
   if (kont !== clKont) vsebina.push({ type: 'text', text: `<podatki_uporabnika>${kont}</podatki_uporabnika>` });
-  if (slika) vsebina.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: slika.split(',')[1] } });
+  if (slika) vsebina.push({ type: 'image_url', image_url: { url: slika } });
   vsebina.push({ type: 'text', text: q || 'Kaj je na sliki in kaj naj naredim?' });
   const nova = [...clSporocila, { role: 'user', content: vsebina }], mehur = clDodaj('jaz', q, slika);
   $('clVprasanje').value = ''; clPredogled(null); $('clPrimeri').hidden = true;
-  clZaseden(true); opis('Claude razmišlja … To lahko traja do minute.');
+  clZaseden(true); opis('Svetovalec razmišlja … To lahko traja do minute.');
   try {
     let r, o;
     try {
-      r = await fetch('https://api.anthropic.com/v1/messages', {
+      r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST', signal: AbortSignal.timeout?.(180000),   // starejši brskalniki: brez časovne omejitve
-       
-        headers: { 'content-type': 'application/json', 'x-api-key': kljuc, 'anthropic-version': '2026-10-21',
-          'anthropic-beta': 'server-side-fallback-2026-07-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-        body: JSON.stringify({ model: 'claude-opus-5-6', max_tokens: 16000, output_config: { effort: 'medium' }, fallbacks: 'default',
-          cache_control: { type: 'ephemeral' }, system: [{ type: 'text', text: clSistem(), cache_control: { type: 'ephemeral' } }], messages: nova })
+        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + kljuc, 'x-title': 'Svetovalec' },
+        body: JSON.stringify({ model: 'openrouter/free', max_tokens: 8000, messages: [{ role: 'system', content: clSistem() }, ...nova] })
       });
       o = await r.json().catch(() => null);
-    } catch (err) { throw new Error(err.name === 'TimeoutError' ? 'Odgovora ni bilo v treh minutah. Poskusite znova.' : 'Ni povezave s Claudom. Preverite internet in poskusite znova.'); }
-    if (r.status === 401) $('clNast').open = true;
-    if (!r.ok) throw new Error(clNapaka(r, o));
-    const besedilo = (o?.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim();
-    if (o?.stop_reason === 'refusal') throw new Error('Claude na to vprašanje ne more odgovoriti. Poskusite ga zastaviti drugače.');
-    if (!besedilo) throw new Error('Claude ni vrnil odgovora. Poskusite znova.');
-    clSporocila = [...nova, { role: 'assistant', content: o.content }]; clKont = kont;   // celoten odgovor (tudi bloki razmišljanja) gre nespremenjen v naslednje vprašanje
-    clDodaj('claude', besedilo + (o.stop_reason === 'max_tokens' ? '\n\n(Odgovor je bil predolg in je prekinjen.)' : '')).scrollIntoView({ block: 'nearest' });
+    } catch (err) { throw new Error(err.name === 'TimeoutError' ? 'Odgovora ni bilo v treh minutah. Poskusite znova.' : 'Ni povezave s storitvijo. Preverite internet in poskusite znova.'); }
+    if (r.status === 401) { localStorage.removeItem(CL_KLJUC); prikaziClaude(); }
+    if (!r.ok || o?.error) throw new Error(clNapaka(r.ok ? { status: o.error.code } : r, o));
+    const izbira = o?.choices?.[0], besedilo = (izbira?.message?.content || '').trim();
+    if (!besedilo) throw new Error('Model ni vrnil odgovora. Poskusite znova.');
+    clSporocila = [...nova, { role: 'assistant', content: besedilo }]; clKont = kont;
+    clDodaj('claude', besedilo + (izbira.finish_reason === 'length' ? '\n\n(Odgovor je bil predolg in je prekinjen.)' : '')).scrollIntoView({ block: 'nearest' });
     opis('');
   } catch (err) {   // neuspelo vprašanje se vrne v polje, pogovor ostane, kot je bil
     mehur.remove(); $('clVprasanje').value = q; clPredogled(slika); opis(err.message);
@@ -3523,6 +3537,7 @@ prikaziZdaj(); prikaziProgram(); nastaviVodo(); izracun(); prikaziVinBol();   //
 const oznaka = () => location.hash.slice(1) || 'domov';
 onhashchange = () => zavihek(oznaka());
 zavihek(oznaka());   // brez oznake: domača stran
+clDokoncajPrijavo();
 </script>
 </body>
 </html>
